@@ -1,0 +1,38 @@
+{
+ "calculator": "mace-mp",
+ "converged": true,
+ "steps": 4,
+ "fmax_target": 0.02,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 8,
+  "formula": "ClNa",
+  "energy_eV": -26.844357,
+  "energy_per_atom_eV": -3.355545,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 207.68504,
+  "volume_per_atom_A3": 25.96063,
+  "pressure_GPa": -2.4622
+ },
+ "after": {
+  "n_atoms": 8,
+  "formula": "ClNa",
+  "energy_eV": -27.046359,
+  "energy_per_atom_eV": -3.380795,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 184.30411,
+  "volume_per_atom_A3": 23.03801,
+  "pressure_GPa": -0.012
+ },
+ "volume_change_pct": -11.258,
+ "energy_change_eV_per_atom": -0.02525,
+ "lattice_A": [
+  5.69087,
+  5.69087,
+  5.69087,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "/tmp/w2c/NaCl_mace-mp.cif"
+}

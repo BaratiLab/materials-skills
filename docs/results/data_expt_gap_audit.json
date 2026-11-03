@@ -1,0 +1,36 @@
+{
+ "duplicated_formulas": 3,
+ "rows_in_duplicates": 6,
+ "conflicting_formulas": 3,
+ "tolerance": "10% of the mean",
+ "worst": [
+  {
+   "formula": "Cu0.6429S0.3571",
+   "n": 2,
+   "values": [
+    2.3,
+    0.0
+   ],
+   "spread": 2.3
+  },
+  {
+   "formula": "Cu0.1111In0.3333Se0.5556",
+   "n": 2,
+   "values": [
+    1.24,
+    0.6
+   ],
+   "spread": 0.64
+  },
+  {
+   "formula": "Se0.5Te0.5",
+   "n": 2,
+   "values": [
+    1.0,
+    1.58
+   ],
+   "spread": 0.58
+  }
+ ],
+ "advice": "average or drop conflicting labels, and keep all copies of a formula in the same split"
+}

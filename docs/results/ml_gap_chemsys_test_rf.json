@@ -1,0 +1,36 @@
+{
+ "n_train": 3683,
+ "n_test": 460,
+ "leakage": {
+  "shared_formulas": 0,
+  "shared_chemical_systems": 0,
+  "test_formulas": 460,
+  "test_chemical_systems": 460,
+  "test_fraction_in_shared_chemsys": 0.0
+ },
+ "metrics": {
+  "mean": {
+   "n": 460,
+   "mae": 1.2577,
+   "rmse": 1.6101,
+   "r2": -0.0025,
+   "spearman": null
+  },
+  "knn": {
+   "n": 460,
+   "mae": 0.6302,
+   "rmse": 1.1433,
+   "r2": 0.4945,
+   "spearman": 0.7056
+  },
+  "rf": {
+   "n": 460,
+   "mae": 0.5321,
+   "rmse": 0.9662,
+   "r2": 0.639,
+   "spearman": 0.7783
+  }
+ },
+ "skill_vs_mean_baseline": 0.5769,
+ "verdict": "model beats the mean baseline and k-NN"
+}

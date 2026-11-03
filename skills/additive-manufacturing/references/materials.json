@@ -1,0 +1,10 @@
+{
+ "_note": "Typical handbook values for room-temperature-to-melt averages, rounded. They are starting points: replace them with measured or CALPHAD values and an absorptivity measured for your powder and laser before drawing conclusions. k is an effective conductivity for the Rosenthal solution, not the room-temperature value.",
+ "316L":      {"rho": 7900, "cp": 650, "k": 24.0, "T_solidus": 1658, "T_liquidus": 1700, "L_fusion": 2.6e5, "absorptivity": 0.40, "family": "austenitic stainless steel"},
+ "17-4PH":    {"rho": 7800, "cp": 600, "k": 25.0, "T_solidus": 1677, "T_liquidus": 1713, "L_fusion": 2.6e5, "absorptivity": 0.40, "family": "precipitation-hardening stainless steel"},
+ "Ti-6Al-4V": {"rho": 4430, "cp": 750, "k": 18.0, "T_solidus": 1878, "T_liquidus": 1933, "L_fusion": 2.9e5, "absorptivity": 0.35, "family": "titanium alloy"},
+ "IN718":     {"rho": 8190, "cp": 650, "k": 22.0, "T_solidus": 1533, "T_liquidus": 1609, "L_fusion": 2.7e5, "absorptivity": 0.40, "family": "nickel superalloy"},
+ "IN625":     {"rho": 8440, "cp": 640, "k": 21.0, "T_solidus": 1563, "T_liquidus": 1623, "L_fusion": 2.8e5, "absorptivity": 0.40, "family": "nickel superalloy"},
+ "AlSi10Mg":  {"rho": 2670, "cp": 1000, "k": 140.0, "T_solidus": 830, "T_liquidus": 870, "L_fusion": 3.9e5, "absorptivity": 0.15, "family": "aluminium alloy (high reflectivity at 1 um)"},
+ "Cu":        {"rho": 8960, "cp": 420, "k": 380.0, "T_solidus": 1358, "T_liquidus": 1358, "L_fusion": 2.05e5, "absorptivity": 0.08, "family": "copper (very reflective at 1 um; green lasers absorb far better)"}
+}

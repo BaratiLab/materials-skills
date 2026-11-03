@@ -1,0 +1,12 @@
+{
+ "n_files": 23,
+ "readable": 23,
+ "valid": 1.0,
+ "unique_formula_volume": 1.0,
+ "novel_formula": null,
+ "failure_reasons": {},
+ "density_range_g_cm3": [
+  1.903,
+  5.472
+ ]
+}

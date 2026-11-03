@@ -1,0 +1,18 @@
+{
+ "model": {
+  "n": 460,
+  "mae": 0.5321,
+  "rmse": 0.9662,
+  "r2": 0.639,
+  "spearman": 0.7783
+ },
+ "mean_baseline": {
+  "n": 460,
+  "mae": 1.2577,
+  "rmse": 1.6101,
+  "r2": -0.0025,
+  "spearman": null
+ },
+ "baseline_source": "training mean supplied",
+ "skill_vs_baseline": 0.5769
+}

@@ -1,0 +1,57 @@
+{
+ "pore_diameter_A": 0.86,
+ "water_passes": false,
+ "water_kinetic_diameter_A": 2.65,
+ "ions": [
+  {
+   "species": "Li+",
+   "hydrated_diameter_A": 7.64,
+   "bare_diameter_A": 1.52,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "Na+",
+   "hydrated_diameter_A": 7.16,
+   "bare_diameter_A": 2.04,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "K+",
+   "hydrated_diameter_A": 6.62,
+   "bare_diameter_A": 2.76,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "Cs+",
+   "hydrated_diameter_A": 6.58,
+   "bare_diameter_A": 3.34,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "Mg2+",
+   "hydrated_diameter_A": 8.56,
+   "bare_diameter_A": 1.44,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "Ca2+",
+   "hydrated_diameter_A": 8.24,
+   "bare_diameter_A": 2.0,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  },
+  {
+   "species": "Cl-",
+   "hydrated_diameter_A": 6.64,
+   "bare_diameter_A": 3.62,
+   "passes_hydrated": false,
+   "passes_if_dehydrated": false
+  }
+ ],
+ "verdict": "pore closed to water"
+}

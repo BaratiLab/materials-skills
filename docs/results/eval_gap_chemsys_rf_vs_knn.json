@@ -1,0 +1,13 @@
+{
+ "n": 460,
+ "mae_a": 0.5321,
+ "mae_b": 0.6302,
+ "mae_a_minus_b": -0.0981,
+ "ci95": [
+  -0.1526,
+  -0.0455
+ ],
+ "bootstraps": 4000,
+ "verdict": "rf is better (lower MAE)",
+ "caveat": "rows are treated as independent; with grouped data (same chemical system) the interval is too narrow"
+}

@@ -1,0 +1,38 @@
+{
+ "calculator": "mace-mp",
+ "converged": true,
+ "steps": 4,
+ "fmax_target": 0.02,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 4,
+  "formula": "Cu",
+  "energy_eV": -15.976177,
+  "energy_per_atom_eV": -3.994044,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 54.69026,
+  "volume_per_atom_A3": 13.67256,
+  "pressure_GPa": -14.0644
+ },
+ "after": {
+  "n_atoms": 4,
+  "formula": "Cu",
+  "energy_eV": -16.361686,
+  "energy_per_atom_eV": -4.090422,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 47.15957,
+  "volume_per_atom_A3": 11.78989,
+  "pressure_GPa": -0.0157
+ },
+ "volume_change_pct": -13.77,
+ "energy_change_eV_per_atom": -0.096378,
+ "lattice_A": [
+  3.61291,
+  3.61291,
+  3.61291,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "/tmp/w2c/Cu_mace-mp.cif"
+}

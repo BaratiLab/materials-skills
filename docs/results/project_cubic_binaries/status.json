@@ -1,0 +1,19 @@
+{
+ "project": "Wide-gap cubic binaries",
+ "target": "experimental band gap >= 3 eV",
+ "modality": "crystal",
+ "stage": "report",
+ "candidates": 23,
+ "active": 4,
+ "dropped_by_stage": {
+  "predict": 19
+ },
+ "missing_for_advance": {},
+ "this_stage": {
+  "skills": [
+   "materials-literature-rag"
+  ],
+  "task": "Write the shortlist with provenance, caveats and the DFT or experiments that would confirm it."
+ },
+ "next_stage": null
+}

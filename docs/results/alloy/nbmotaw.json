@@ -1,0 +1,24 @@
+{
+ "alloy": "NbMoTaW",
+ "fractions": {
+  "Nb": 0.25,
+  "Mo": 0.25,
+  "Ta": 0.25,
+  "W": 0.25
+ },
+ "elements": 4,
+ "vec": 5.5,
+ "delta_pct": 2.456,
+ "dX": 0.3637,
+ "dS_mix_R": 1.3863,
+ "dS_mix_J_mol_K": 11.526,
+ "Tm_mix_K": 3157.8,
+ "density_g_cm3": 13.639,
+ "mean_atomic_mass": 138.409,
+ "rules": {
+  "size_mismatch_ok": true,
+  "vec_phase_hint": "bcc",
+  "entropy_class": "medium",
+  "solid_solution_candidate": true
+ }
+}

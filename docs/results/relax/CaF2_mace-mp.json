@@ -1,0 +1,38 @@
+{
+ "calculator": "mace-mp",
+ "converged": true,
+ "steps": 4,
+ "fmax_target": 0.02,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 12,
+  "formula": "CaF2",
+  "energy_eV": -69.704958,
+  "energy_per_atom_eV": -5.808747,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 188.74387,
+  "volume_per_atom_A3": 15.72866,
+  "pressure_GPa": -7.4576
+ },
+ "after": {
+  "n_atoms": 12,
+  "formula": "CaF2",
+  "energy_eV": -70.259807,
+  "energy_per_atom_eV": -5.854984,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 167.15631,
+  "volume_per_atom_A3": 13.92969,
+  "pressure_GPa": 0.1215
+ },
+ "volume_change_pct": -11.437,
+ "energy_change_eV_per_atom": -0.046237,
+ "lattice_A": [
+  5.5086,
+  5.5086,
+  5.5086,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "/tmp/w2c/CaF2_mace-mp.cif"
+}

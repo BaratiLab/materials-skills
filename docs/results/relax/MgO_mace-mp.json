@@ -1,0 +1,38 @@
+{
+ "calculator": "mace-mp",
+ "converged": true,
+ "steps": 3,
+ "fmax_target": 0.02,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 8,
+  "formula": "MgO",
+  "energy_eV": -47.39214,
+  "energy_per_atom_eV": -5.924017,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 86.50336,
+  "volume_per_atom_A3": 10.81292,
+  "pressure_GPa": -14.7172
+ },
+ "after": {
+  "n_atoms": 8,
+  "formula": "MgO",
+  "energy_eV": -47.862103,
+  "energy_per_atom_eV": -5.982763,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 76.86926,
+  "volume_per_atom_A3": 9.60866,
+  "pressure_GPa": 0.1513
+ },
+ "volume_change_pct": -11.137,
+ "energy_change_eV_per_atom": -0.058746,
+ "lattice_A": [
+  4.25191,
+  4.25191,
+  4.25191,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "/tmp/w2c/MgO_mace-mp.cif"
+}

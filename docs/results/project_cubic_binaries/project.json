@@ -1,0 +1,16 @@
+{
+ "name": "Wide-gap cubic binaries",
+ "target": "experimental band gap >= 3 eV",
+ "modality": "crystal",
+ "stage": "report",
+ "created": "2026-11-02",
+ "gates": {
+  "triage": [
+   "density_g_cm3>=1.5",
+   "valid_structure==True"
+  ],
+  "predict": [
+   "pred_value>=3.0"
+  ]
+ }
+}

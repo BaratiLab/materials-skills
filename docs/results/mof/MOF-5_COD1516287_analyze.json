@@ -1,0 +1,30 @@
+{
+ "formula": "Zn4H12C24O13",
+ "n_atoms": 424,
+ "metals": [
+  "Zn"
+ ],
+ "metal_atoms_per_cell": {
+  "Zn": 32
+ },
+ "organic_atoms_per_cell": {
+  "O": 104,
+  "C": 192,
+  "H": 96
+ },
+ "density_g_cm3": 0.594,
+ "volume_A3": 17222.883,
+ "void_fraction_geometric": 0.8107,
+ "accessible_fraction_probe_1.3A": 0.5255,
+ "lcd_A": 15.06,
+ "pld_A": 7.94,
+ "grid": [
+  65,
+  65,
+  65
+ ],
+ "grid_error_A": 0.4,
+ "pore_class": "microporous (<20 A)",
+ "valid_structure": true,
+ "problems": []
+}

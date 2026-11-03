@@ -1,0 +1,16 @@
+{
+ "n": 312,
+ "group": "chemsys",
+ "cv_mae": {
+  "mean": {
+   "mae_mean": 220.6381,
+   "mae_sd": 37.9508,
+   "folds": 5
+  },
+  "knn": {
+   "mae_mean": 216.3492,
+   "mae_sd": 40.5512,
+   "folds": 5
+  }
+ }
+}

@@ -1,0 +1,10 @@
+IN718  (rows: power W, columns: speed mm/s;  . conduction  K keyhole  L lack of fusion  - no melt)
+            400     600     800    1000    1200    1400    1600
+   100        .       L       L       L       L       L       L
+   150        K       .       L       L       L       L       L
+   200        K       K       .       L       L       L       L
+   250        K       K       K       K       L       L       L
+   300        K       K       K       K       K       K       K
+   350        K       K       K       K       K       K       K
+   400        K       K       K       K       K       K       K
+{"points": 49, "by_regime": {"conduction (no flag)": 3, "keyhole": 28, "lack of fusion": 18}}

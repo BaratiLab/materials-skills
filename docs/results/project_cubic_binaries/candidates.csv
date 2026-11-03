@@ -1,0 +1,24 @@
+id,modality,representation,source,status,dropped_at,drop_reason,a_relaxed_A,a_seed,density_g_cm3,energy_per_atom_eV,gap_expt_pred_std,pred_value,proto,valid_structure
+C0001,crystal,LiF,hand-written list of cubic binaries,active,,,4.07239,4.026,2.281,-4.834456,4.6407,6.0659,rocksalt,True
+C0002,crystal,NaF,hand-written list of cubic binaries,active,,,4.68758,4.634,2.421,-4.314803,4.7437,6.197,rocksalt,True
+C0003,crystal,KF,hand-written list of cubic binaries,active,,,5.41512,5.347,2.18,-4.195107,4.781,5.865,rocksalt,True
+C0004,crystal,LiCl,hand-written list of cubic binaries,dropped,predict,pred_value=2.2212 fails pred_value>=3.0,5.14313,5.130,1.802,-3.667971,3.2135,2.2212,rocksalt,True
+C0005,crystal,NaCl,hand-written list of cubic binaries,dropped,predict,pred_value=1.9556 fails pred_value>=3.0,5.69087,5.640,1.869,-3.380795,3.3132,1.9556,rocksalt,True
+C0006,crystal,KCl,hand-written list of cubic binaries,dropped,predict,pred_value=2.9341 fails pred_value>=3.0,6.38454,6.293,1.716,-3.422792,3.962,2.9341,rocksalt,True
+C0007,crystal,NaBr,hand-written list of cubic binaries,dropped,predict,pred_value=2.3601 fails pred_value>=3.0,6.00471,5.970,2.775,-3.045371,3.1795,2.3601,rocksalt,True
+C0008,crystal,KBr,hand-written list of cubic binaries,dropped,predict,pred_value=2.7498 fails pred_value>=3.0,6.70463,6.600,2.375,-3.133604,3.4602,2.7498,rocksalt,True
+C0009,crystal,NaI,hand-written list of cubic binaries,dropped,predict,pred_value=2.723 fails pred_value>=3.0,6.57056,6.470,3.176,-2.677633,2.9026,2.723,rocksalt,True
+C0010,crystal,KI,hand-written list of cubic binaries,dropped,predict,pred_value=2.7277 fails pred_value>=3.0,7.19762,7.070,2.695,-2.80582,2.8913,2.7277,rocksalt,True
+C0011,crystal,MgO,hand-written list of cubic binaries,active,,,4.25191,4.212,3.095,-5.982763,4.0182,3.9434,rocksalt,True
+C0012,crystal,CaO,hand-written list of cubic binaries,dropped,predict,pred_value=2.3986 fails pred_value>=3.0,4.84306,4.810,2.891,-6.443648,3.2589,2.3986,rocksalt,True
+C0013,crystal,SrO,hand-written list of cubic binaries,dropped,predict,pred_value=2.4173 fails pred_value>=3.0,5.21261,5.160,4.327,-6.045095,2.5131,2.4173,rocksalt,True
+C0014,crystal,MgS,hand-written list of cubic binaries,dropped,predict,pred_value=2.9128 fails pred_value>=3.0,5.20963,5.200,2.3,-4.266679,1.7807,2.9128,rocksalt,True
+C0015,crystal,CaS,hand-written list of cubic binaries,dropped,predict,pred_value=2.9503 fails pred_value>=3.0,5.73118,5.690,2.247,-5.216911,2.1191,2.9503,rocksalt,True
+C0016,crystal,GaP,hand-written list of cubic binaries,dropped,predict,pred_value=1.9968 fails pred_value>=3.0,5.50381,5.451,3.567,-4.606457,0.6982,1.9968,zincblende,True
+C0017,crystal,GaAs,hand-written list of cubic binaries,dropped,predict,pred_value=1.0961 fails pred_value>=3.0,5.73742,5.653,4.594,-4.18261,0.4889,1.0961,zincblende,True
+C0018,crystal,InP,hand-written list of cubic binaries,dropped,predict,pred_value=1.2421 fails pred_value>=3.0,5.9248,5.869,4.138,-4.269547,0.5065,1.2421,zincblende,True
+C0019,crystal,InAs,hand-written list of cubic binaries,dropped,predict,pred_value=0.2904 fails pred_value>=3.0,6.17394,6.058,4.897,-3.92161,0.2815,0.2904,zincblende,True
+C0020,crystal,ZnS,hand-written list of cubic binaries,dropped,predict,pred_value=2.5362 fails pred_value>=3.0,5.45023,5.409,3.534,-3.51027,1.1502,2.5362,zincblende,True
+C0021,crystal,ZnSe,hand-written list of cubic binaries,dropped,predict,pred_value=2.4676 fails pred_value>=3.0,5.74325,5.668,4.549,-3.0885,1.0136,2.4676,zincblende,True
+C0022,crystal,ZnTe,hand-written list of cubic binaries,dropped,predict,pred_value=1.5113 fails pred_value>=3.0,6.17294,6.100,4.879,-2.664462,0.8535,1.5113,zincblende,True
+C0023,crystal,CdTe,hand-written list of cubic binaries,dropped,predict,pred_value=1.0076 fails pred_value>=3.0,6.62907,6.480,5.061,-2.478361,0.7541,1.0076,zincblende,True

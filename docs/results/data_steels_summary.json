@@ -1,0 +1,73 @@
+{
+ "rows": 312,
+ "usable": 312,
+ "unusable": 0,
+ "unusable_examples": [],
+ "unique_formulas": 312,
+ "duplicate_rows": 0,
+ "n_elements": 14,
+ "most_common_elements": [
+  [
+   "Al",
+   312
+  ],
+  [
+   "Co",
+   312
+  ],
+  [
+   "Cr",
+   312
+  ],
+  [
+   "Fe",
+   312
+  ],
+  [
+   "Mn",
+   312
+  ],
+  [
+   "Mo",
+   312
+  ],
+  [
+   "Ni",
+   312
+  ],
+  [
+   "Si",
+   312
+  ]
+ ],
+ "chemical_systems": 12,
+ "largest_systems": [
+  {
+   "elements": "Al-C-Co-Cr-Fe-Mn-Mo-Nb-Ni-Si-Ti-V",
+   "formulas": 158
+  },
+  {
+   "elements": "Al-C-Co-Cr-Fe-Mn-Mo-Nb-Ni-Si-V",
+   "formulas": 75
+  },
+  {
+   "elements": "Al-C-Co-Cr-Fe-Mn-Mo-N-Nb-Ni-Si-V",
+   "formulas": 34
+  }
+ ],
+ "largest_system_share": 0.5064,
+ "target": {
+  "min": 1005.9,
+  "q25": 1219.475,
+  "median": 1344.2,
+  "q75": 1576.075,
+  "max": 2510.3,
+  "mean": 1420.9984,
+  "sd": 301.41,
+  "zeros": 0
+ },
+ "mean_baseline_mae": 229.3743,
+ "flags": [
+  "one chemical system holds 51% of formulas: a random split will leak it"
+ ]
+}

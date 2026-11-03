@@ -1,0 +1,25 @@
+{
+ "alloy": "CoCrFeMnNi",
+ "fractions": {
+  "Co": 0.2,
+  "Cr": 0.2,
+  "Fe": 0.2,
+  "Mn": 0.2,
+  "Ni": 0.2
+ },
+ "elements": 5,
+ "vec": 8.0,
+ "delta_pct": 1.122,
+ "dX": 0.1384,
+ "dS_mix_R": 1.6094,
+ "dS_mix_J_mol_K": 13.382,
+ "Tm_mix_K": 1801.2,
+ "density_g_cm3": 8.025,
+ "mean_atomic_mass": 56.081,
+ "rules": {
+  "size_mismatch_ok": true,
+  "vec_phase_hint": "fcc",
+  "entropy_class": "high",
+  "solid_solution_candidate": true
+ }
+}

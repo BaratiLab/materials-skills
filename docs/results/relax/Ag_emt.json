@@ -1,0 +1,38 @@
+{
+ "calculator": "emt",
+ "converged": true,
+ "steps": 2,
+ "fmax_target": 0.02,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 4,
+  "formula": "Ag",
+  "energy_eV": 0.479087,
+  "energy_per_atom_eV": 0.119772,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 78.97015,
+  "volume_per_atom_A3": 19.74254,
+  "pressure_GPa": -11.1583
+ },
+ "after": {
+  "n_atoms": 4,
+  "formula": "Ag",
+  "energy_eV": -0.001397,
+  "energy_per_atom_eV": -0.000349,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 66.97626,
+  "volume_per_atom_A3": 16.74407,
+  "pressure_GPa": 0.1845
+ },
+ "volume_change_pct": -15.188,
+ "energy_change_eV_per_atom": -0.120121,
+ "lattice_A": [
+  4.06107,
+  4.06107,
+  4.06107,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "/tmp/w2c/Ag_emt.cif"
+}

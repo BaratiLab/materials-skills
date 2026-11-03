@@ -1,0 +1,25 @@
+{
+ "alloy": "Al0.5CoCrFeNi",
+ "fractions": {
+  "Al": 0.1111,
+  "Co": 0.2222,
+  "Cr": 0.2222,
+  "Fe": 0.2222,
+  "Ni": 0.2222
+ },
+ "elements": 5,
+ "vec": 7.667,
+ "delta_pct": 4.385,
+ "dX": 0.1125,
+ "dS_mix_R": 1.5811,
+ "dS_mix_J_mol_K": 13.146,
+ "Tm_mix_K": 1767.5,
+ "density_g_cm3": 7.334,
+ "mean_atomic_mass": 53.102,
+ "rules": {
+  "size_mismatch_ok": true,
+  "vec_phase_hint": "fcc+bcc mixture",
+  "entropy_class": "high",
+  "solid_solution_candidate": true
+ }
+}

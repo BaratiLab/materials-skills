@@ -1,0 +1,15 @@
+{
+ "n_generated": 792,
+ "parseable": 1.0,
+ "charge_plausible_or_not_applicable": 1.0,
+ "valid": 1.0,
+ "unique": 1.0,
+ "novel_of_unique": 1.0,
+ "n_unique_novel": 792,
+ "n_elements_used": 11,
+ "chemical_systems": 792,
+ "unparseable_examples": [],
+ "mean_pairwise_distance": 0.5022,
+ "element_entropy_bits": 3.459,
+ "note": "validity here is a composition check; structure validity needs `cifs`. Novelty is exact reduced-formula match, so a polymorph of a known compound counts as known."
+}

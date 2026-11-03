@@ -1,0 +1,78 @@
+{
+ "calculator": "mace-mp",
+ "adsorbate": "CO",
+ "slab": "Pt.cif",
+ "reference": "1 x CO(g)",
+ "E_slab_eV": -205.76716,
+ "E_gas_ref_eV": -14.38624,
+ "n_sites_tried": 6,
+ "unique_minima": [
+  {
+   "start_site": "bridge",
+   "final_site": "bridge",
+   "E_ads_eV": -1.779,
+   "height_A": 1.63,
+   "converged": true,
+   "neighbours": [
+    [
+     "Pt",
+     2.025
+    ],
+    [
+     "Pt",
+     2.025
+    ],
+    [
+     "Pt",
+     2.986
+    ],
+    [
+     "Pt",
+     2.992
+    ]
+   ],
+   "file": "/tmp/w3/runs_Pt_mace/CO_bridge1.cif"
+  },
+  {
+   "start_site": "top",
+   "final_site": "top",
+   "E_ads_eV": -1.7656,
+   "height_A": 2.073,
+   "converged": true,
+   "neighbours": [
+    [
+     "Pt",
+     1.873
+    ]
+   ],
+   "file": "/tmp/w3/runs_Pt_mace/CO_top0.cif"
+  },
+  {
+   "start_site": "fcc",
+   "final_site": "hollow",
+   "E_ads_eV": -1.5683,
+   "height_A": 1.421,
+   "converged": true,
+   "neighbours": [
+    [
+     "Pt",
+     2.124
+    ],
+    [
+     "Pt",
+     2.124
+    ],
+    [
+     "Pt",
+     2.124
+    ]
+   ],
+   "file": "/tmp/w3/runs_Pt_mace/CO_fcc5.cif"
+  }
+ ],
+ "best": {
+  "final_site": "bridge",
+  "E_ads_eV": -1.779,
+  "file": "/tmp/w3/runs_Pt_mace/CO_bridge1.cif"
+ }
+}
