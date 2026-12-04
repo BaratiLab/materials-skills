@@ -27,5 +27,8 @@ check("the shared groups hold every skill exactly once", sorted(k for g in GROUP
 heads = re.findall(r"^### (.+)$", readme[readme.index("## What's inside"):readme.index("## Install")], re.M)
 check("README groups follow tools/skill_groups.py, in order", heads == [heading(h, t) for h, t, _, _ in GROUPS])
 check("README tables list the skills in the group order", listed == [k for g in GROUPS for k in g[3]])
+for page in ("README.md", os.path.join("docs", "index.md")):
+    text = open(os.path.join(ROOT, page)).read()
+    check(f"{page}: each group heading is followed by the shared group blurb", all(f"### {heading(h, t)}\n\n{blurb}\n" in text for h, t, blurb, _ in GROUPS))
 check("README skill tables list each skill exactly once", sorted(listed) == skills)
 print(f"\n{ok} coherence checks passed")

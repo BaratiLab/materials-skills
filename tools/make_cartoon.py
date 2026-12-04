@@ -37,7 +37,7 @@ CASES = [  # mode, request, skills, steps, result label, visual, note on the tas
      "4 candidates ranked", "fig_pipeline.png", "Gap shortlist", "office"),
 ]
 CASE_F = 165   # 5.5 s per case
-SCENES = [("morning", 240), ("ask", 150)] + [(f"case{i}", CASE_F) for i in range(len(CASES))] + [("lunch", 210), ("end", 270)]
+SCENES = [("morning", 240), ("ask", 150)] + [(f"case{i}", CASE_F) for i in range(len(CASES))] + [("lunch", 210), ("end", 180)]
 
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
@@ -452,15 +452,9 @@ def scene_end(f, n):
         a = c01((f - k * 1.2) / 8)
         b.append(icon(sk, x0 + c_ * 102, 560 + r_ * 104 + (1 - back(a)) * 40, 86, a))
     b.append(txt(W / 2, 250, 'Materials Skills', 92, 800, "#ffffff", "middle", opacity=c01((f - 10) / 14)))
-    b.append(txt(W / 2, 330, 'Materials discovery, on demand. Just ask Claude, by voice or text.', 40, 500, "#cbd5e1", "middle", opacity=c01((f - 24) / 14)))
-    cmd = 'git clone https://github.com/BaratiLab/materials-skills'
-    k = int(len(cmd) * c01((f - 40) / 50))
-    b.append(f'<rect x="{W / 2 - 700}" y="400" width="1400" height="84" rx="20" fill="#111827" stroke="#334155" stroke-width="3" opacity="{c01((f - 36) / 8):.3f}"/>')
-    b.append(txt(W / 2 - 660, 455, "$ " + cmd[:k] + ("▌" if (f // 8) % 2 == 0 else ""), 36 if len(cmd) < 60 else 27, 700, "#7dd3fc", family=MONO))
+    b.append(txt(W / 2, 340, f'Six tasks this morning. {len(order)} skills in the library.', 44, 600, "#cbd5e1", "middle", opacity=c01((f - 24) / 14)))
     b.append(txt(W / 2, 860, "Barati Farimani Lab · Carnegie Mellon University", 34, 600, "#94a3b8", "middle", opacity=c01((f - 90) / 14)))
-    if f > n - 24:
-        b.append(f'<rect width="{W}" height="{H}" fill="#000" opacity="{c01((f - (n - 24)) / 24):.3f}"/>')
-    return svg("".join(b))
+    return svg("".join(b))   # no fade to black: the tour cross-fades in from here
 
 
 def drawer(name):

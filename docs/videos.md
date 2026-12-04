@@ -2,9 +2,9 @@
 
 <video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls playsinline preload="metadata" width="100%"></video>
 
-**About two and a half minutes, in two parts.**
+**2:12, in two parts.**
 1. **A materials morning (0:00).** A cartoon materials scientist works through six jobs by asking Claude by voice or text, with no setup: which equimolar alloys should form fcc, whether 316L melts in conduction mode, a crystal relaxation checked against experiment, the pores of MOF-5, an honest band-gap split, and a gap shortlist from 23 binaries.
-2. **A tour of the library (1:01).**
+2. **A tour of the library (0:58).**
    - It opens with the two questions every number raises. **Discover:** is the candidate worth keeping? That's the seven pipeline flows. **Trust:** can the tool behind it be trusted? That's the six-rung ladder of checks.
    - Then come the 27 skills group by group: five Discover groups (by material) and the Trust group. Each card names the flow stage or ladder rung the skill fills, and shows a figure from the repository's recorded results where one exists.
 
@@ -17,7 +17,7 @@
 
 [Download](media/ms_cartoon.mp4)
 
-### Under a minute and a half: tour of the library
+### The tour of the library (1:14)
 <video src="media/ms_launch.mp4" poster="media/poster_launch.jpg" controls playsinline preload="metadata" width="100%"></video>
 
 [Download](media/ms_launch.mp4)

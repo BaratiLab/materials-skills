@@ -2,7 +2,7 @@
 Discover groups follow the pipeline's flows; the Trust group holds the simulator checks.
 tests/test_coherence.py checks that the README's tables follow this order."""
 GROUPS = [
-    ("Discover", "Run the project and the data", "The spine every flow shares: one candidates table, gates that record why each candidate was dropped, the data and the metrics.",
+    ("Discover", "Run the project and the data", "Used by every flow: the project tracker, the literature, the data and the metrics.",
      ["materials-pipeline", "materials-literature-rag", "materials-data", "materials-eval"]),
     ("Discover", "Crystals, alloys and processing", "The `crystal`, `alloy` and `process` flows: build and check structures, relax them, predict properties without leakage, and find a printing window.",
      ["crystal-structure-tools", "alloy-design", "mlip-relaxation", "crystal-property-ml", "crystal-augmentation", "crystal-text", "additive-manufacturing"]),
@@ -12,7 +12,7 @@ GROUPS = [
      ["mof-design", "membrane-nanopore", "ion-nanoconfinement"]),
     ("Discover", "Polymers and CO2 solvents", "The `polymer` flow (repeat unit, prediction, then MD) and the `solvent` flow for ionic liquids.",
      ["polymer-design", "polymer-property-ml", "polymer-md", "ionic-liquid-co2"]),
-    ("Trust", "Checking the simulator", "The lower rungs of the trust ladder: are the inputs, the functional, the force field and the simulated properties right before any number is believed?",
+    ("Trust", "Checking the simulator", "The lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.",
      ["simulation-input-lint", "xc-functional-check", "mlff-md-stability", "water-model-validation", "thermal-transport-md", "phase-field"]),
 ]
 

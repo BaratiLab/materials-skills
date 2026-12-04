@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 27 agent skills" width="100%"></p>
 
-<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a morning of six tasks by voice and text, then a tour of the 27 skills"></a></p>
-<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the 2½-minute video</a></b>: a morning with the skills, then a tour of the library<br>
+<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 27 skills"></a></p>
+<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the video (2:12)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library: the seven discovery flows, the trust ladder, and all 27 skills group by group<br>
 <sub>Preview runs at 4× speed. Download the <a href="docs/media/ms_full.mp4">full MP4</a>, or the two parts: the <a href="docs/media/ms_cartoon.mp4">cartoon</a> and the <a href="docs/media/ms_launch.mp4">library tour</a>.</sub></p>
 
 <p align="center">
@@ -12,15 +12,9 @@
 <a href="docs/use-cases.md">Which skill do I need?</a>
 </p>
 
-**Materials Skills**
+Agent skills that take a materials project from question to shortlist. **23 of the 27 (🔬)** package papers from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University, each with a step-by-step tutorial whose outputs were captured from the skill's own commands.
 
-Agent skills that take a materials project from question to shortlist, built around papers from the
-[Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Crystals, alloys, polymers, additive-manufacturing processes, catalyst surfaces, porous materials, molecular simulation and electronic structure share one spine: a discovery pipeline that finds candidates and a trust ladder that checks the tools behind each number ([how they fit](#how-the-skills-fit-together)).
-Each skill is a folder with instructions the agent follows and **tested scripts that do the numbers**. The agent orchestrates, the scripts compute, and every result comes with the check that backs it.
-The papers' learned models stay in the papers' own repositories; these skills are the deterministic layer around them: structure parsing and validation, process-window physics, phase-formation rules, leakage-free splits, baselines,
-relaxation and adsorption with a stated calculator, and bookkeeping. The skills follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
-
-**23 of the 27 skills (🔬)** package preprints from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Each comes with a step-by-step tutorial whose outputs were captured from the skill's own commands.
+Each skill is a folder of instructions the agent follows plus **tested scripts that do the numbers**: the agent orchestrates, the scripts compute. The papers' learned models stay in their own repositories. These skills are the deterministic layer around them: structure parsing and validation, process-window physics, phase-formation rules, leakage-free splits, baselines, relaxation and adsorption with a named calculator, and bookkeeping. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
 
 ## Try it in a minute
 
@@ -84,7 +78,7 @@ Every skill in this repo sits in a flow, on the ladder, or both, and a test enfo
 
 ### Discover: run the project and the data
 
-The spine every flow shares: one candidates table, gates that record why each candidate was dropped, the data and the metrics.
+Used by every flow: the project tracker, the literature, the data and the metrics.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -145,7 +139,7 @@ The `polymer` flow (repeat unit, prediction, then MD) and the `solvent` flow for
 
 ### Trust: checking the simulator
 
-The lower rungs of the trust ladder: are the inputs, the functional, the force field and the simulated properties right before any number is believed?
+The lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -159,17 +153,15 @@ The lower rungs of the trust ladder: are the inputs, the functional, the force f
 
 ## Install
 
+From the clone (see [Try it in a minute](#try-it-in-a-minute)):
+
 ```bash
-git clone https://github.com/BaratiLab/materials-skills.git
-cd materials-skills && python tests/run_all.py
-npx skills add ./ --all                  # every skill, into your agent
+npx skills add ./ --all                                  # every skill, into your agent
 npx skills add ./ --skill crystal-structure-tools        # one skill
-npx skills add ./ --list                 # see what's inside without installing
+npx skills add ./ --list                                 # see what's inside without installing
 ```
 
-## Installing groups of skills
-
-Install a whole group by naming its skills:
+Or install one group from [What's inside](#whats-inside):
 ```bash
 # Run the project and the data
 npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval
@@ -185,36 +177,30 @@ npx skills add ./ --skill polymer-design --skill polymer-property-ml --skill pol
 npx skills add ./ --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
 ```
 
-Run any skill's tests with `python skills/<skill>/tests/*.py`.
-
 ## Real results
 
-Everything below was produced by the skills' own commands; `experiments/*.sh` chains them and the outputs are in `docs/results/`.
+Everything below was produced by the skills' own commands, grouped as in [What's inside](#whats-inside). `experiments/*.sh` chains the commands ([how to re-run](experiments/README.md)), and the outputs are in `docs/results/`. What these results do not show is listed under [Scope and honesty notes](#scope-and-honesty-notes).
 
-| Check | Result |
-|---|---|
-| Matbench `expt_gap` (4604 compounds), mean-baseline MAE | 1.143 eV, matching the published dummy baseline (1.144) |
-| Random forest on composition features, random 5-fold, `expt_gap` | MAE 0.436 eV; the same split on `steels` (312 alloys): 97.1 MPa |
-| Same forest, split by chemical system, `expt_gap` | MAE 0.465 eV (5-fold) and 0.532 eV on one held-out set, k-NN 0.630; the forest wins by a paired-bootstrap interval of [-0.153, -0.046] eV |
-| `steels` split by chemical system | only 12 systems exist; the forest's MAE rises from 97 to 129 MPa and k-NN is barely better than the mean (216 against 221 MPa) |
-| 21 cubic crystals relaxed from a 5% too-large start | MACE-MP-0 lattice constants 0.98% too large on average (18 of 21 above experiment); EMT on 7 fcc metals 0.67% mean absolute error |
-| MOF-5, three experimental CIFs (COD) | 424 atoms, density 0.59 g/cm3, void fraction 0.81, largest cavity 15.1 A, pore-limiting diameter 7.9 A, identical at three grid spacings |
-| 792 equimolar alloys from 11 elements | 84 pass the fcc rule, 451 the bcc rule, 610 the size-mismatch rule alone; the Cantor alloy has VEC 8.0 and delta 1.12% |
-| Process maps, 49 settings each (100-400 W, 400-1600 mm/s) | conduction mode in 5 settings for 316L, 17-4PH and Ti-6Al-4V, 3 for IN718, 18 for AlSi10Mg with the table's absorptivity |
-| CO on eight fcc(111) metals | EMT ranks Ni > Pt > Pd > Cu > Ag > Au; MACE-MP-0 gives -0.06 eV on Ni and -2.09 eV on Pd. The two rankings are uncorrelated (Spearman 0.03) |
-| Catalyst-Agent's ORR log re-screened (227 unmodified facets, 80 oxides) | 19 materials pass the 0.9-1.1 eV *OH window, all of them in the agent's own success list; the agent's 7 other successes reach the window only after strain or doping |
-| Catalyst-Agent's CO2RR log re-screened (46 surfaces, 13 intermetallics, unmodified and modified) | 45 of 46 PASS/FAIL verdicts agree. The exception, In3Y run 3, passes in the log without a stated formation energy; the screen fails a row with a missing descriptor by design |
-| Single-site water model c34, published fresh-run values | density and compressibility pass (-0.2 %, -2.0 %), thermal expansion fails (-47 %); the repository claims no diffusion result, so none is graded |
-| PBE and revPBE exchange against exact constraints | both recover the uniform gas and mu = 0.21951; PBE stays below the Lieb-Oxford bound (max Fx 1.776 at s = 10), revPBE crosses 1.804 at s = 3.22 |
-| Cahn-Hilliard quench, 192 x 192 to t = 1000 | mass conserved exactly, area fraction 0.500; coarsening exponent 0.26 over the last 60 % of the run, still approaching the asymptotic 1/3 |
-| Poisson-Boltzmann, 0.5 M in a 3 nm slit at -0.05 C/m2 | wall potential -29.39 mV against -29.35 mV from Gouy-Chapman for a single wall; Debye length 0.43 nm, so the double layers barely overlap |
-| Crystal flow, 23 cubic binaries | 23 -> 23 -> 23 -> 4 survive a gap >= 3 eV gate; for the 8 held-out compounds with measured gaps the forest underestimates all 8 (MAE 4.5 eV against a 7.3 eV mean baseline, Spearman 0.83) |
+| Area | Check | Result |
+|---|---|---|
+| Crystals | Matbench `expt_gap` (4604 compounds), mean-baseline MAE | 1.143 eV, matching the published dummy baseline (1.144) |
+| Crystals | Random forest on composition features, random 5-fold, `expt_gap` | MAE 0.436 eV; the same split on `steels` (312 alloys): 97.1 MPa |
+| Crystals | Same forest, split by chemical system, `expt_gap` | MAE 0.465 eV (5-fold) and 0.532 eV on one held-out set, k-NN 0.630; the forest wins by a paired-bootstrap interval of [-0.153, -0.046] eV |
+| Crystals | `steels` split by chemical system | only 12 systems exist; the forest's MAE rises from 97 to 129 MPa and k-NN is barely better than the mean (216 against 221 MPa) |
+| Crystals | 21 cubic crystals relaxed from a 5% too-large start | MACE-MP-0 lattice constants 0.98% too large on average (18 of 21 above experiment); EMT on 7 fcc metals 0.67% mean absolute error |
+| Crystals | Crystal flow, 23 cubic binaries | 23 -> 23 -> 23 -> 4 survive a gap >= 3 eV gate; for the 8 held-out compounds with measured gaps the forest underestimates all 8 (MAE 4.5 eV against a 7.3 eV mean baseline, Spearman 0.83) |
+| Alloys and processing | 792 equimolar alloys from 11 elements | 84 pass the fcc rule, 451 the bcc rule, 610 the size-mismatch rule alone; the Cantor alloy has VEC 8.0 and delta 1.12% |
+| Alloys and processing | Process maps, 49 settings each (100-400 W, 400-1600 mm/s) | conduction mode in 5 settings for 316L, 17-4PH and Ti-6Al-4V, 3 for IN718, 18 for AlSi10Mg with the table's absorptivity |
+| Catalysts | CO on eight fcc(111) metals | EMT ranks Ni > Pt > Pd > Cu > Ag > Au; MACE-MP-0 gives -0.06 eV on Ni and -2.09 eV on Pd. The two rankings are uncorrelated (Spearman 0.03) |
+| Catalysts | Catalyst-Agent's ORR log re-screened (227 unmodified facets, 80 oxides) | 19 materials pass the 0.9-1.1 eV *OH window, all of them in the agent's own success list; the agent's 7 other successes reach the window only after strain or doping |
+| Catalysts | Catalyst-Agent's CO2RR log re-screened (46 surfaces, 13 intermetallics, unmodified and modified) | 45 of 46 PASS/FAIL verdicts agree. The exception, In3Y run 3, passes in the log without a stated formation energy; the screen fails a row with a missing descriptor by design |
+| Porous and ions | MOF-5, three experimental CIFs (COD) | 424 atoms, density 0.59 g/cm3, void fraction 0.81, largest cavity 15.1 A, pore-limiting diameter 7.9 A, identical at three grid spacings |
+| Porous and ions | Poisson-Boltzmann, 0.5 M in a 3 nm slit at -0.05 C/m2 | wall potential -29.39 mV against -29.35 mV from Gouy-Chapman for a single wall; Debye length 0.43 nm, so the double layers barely overlap |
+| Trust | PBE and revPBE exchange against exact constraints | both recover the uniform gas and mu = 0.21951; PBE stays below the Lieb-Oxford bound (max Fx 1.776 at s = 10), revPBE crosses 1.804 at s = 3.22 |
+| Trust | Single-site water model c34, published fresh-run values | density and compressibility pass (-0.2 %, -2.0 %), thermal expansion fails (-47 %); the repository claims no diffusion result, so none is graded |
+| Trust | Cahn-Hilliard quench, 192 x 192 to t = 1000 | mass conserved exactly, area fraction 0.500; coarsening exponent 0.26 over the last 60 % of the run, still approaching the asymptotic 1/3 |
 
 <p align="center"><img src="docs/img/fig_catalyst.png" alt="Histogram of 227 *OH adsorption energies from Catalyst-Agent's ORR log with the 0.9 to 1.1 eV window" width="49%"> <img src="docs/img/fig_water.png" alt="Single-site water model c34: density and compressibility within tolerance, thermal expansion 47 percent low" width="49%"></p>
-
-Limits, stated plainly: no DFT or experiment was run here, so the adsorption energies are not validated and the two calculators disagree; the process windows use an analytic model with table properties and are screening aids, not predictions of a build; the alloy rules are
-necessary conditions, not a phase diagram; the composition-only models cannot extrapolate to chemistries that are absent from their training data (the held-out halides show it); and unit-test fixtures are small synthetic examples by design.
-Re-run with [`experiments/README.md`](experiments/README.md).
 
 ## Dependencies
 
@@ -244,10 +230,11 @@ python skills/<skill>/tests/test_*.py        # one skill
 
 - These skills do not reproduce the papers' trained models or benchmark numbers. Each SKILL.md says which part is the paper's and which part is the script.
 - Screening rules (VEC, size mismatch, keyhole number, lack-of-fusion index, hydrated-ion sieving) are necessary conditions or locating aids. None replaces an experiment or a first-principles calculation.
+- No DFT or experiment was run for the results above. The adsorption energies are therefore unvalidated, and EMT and MACE-MP-0 disagree on them. The process windows come from an analytic model with table properties, so they are screening aids, not predictions of a build. Composition-only models cannot extrapolate to chemistries absent from their training data; the held-out halides in the crystal flow show this.
 - Energies from different calculators are never comparable; every relaxation and adsorption output names its calculator.
 - The reading list holds only papers whose titles and authors were checked against the arXiv listing. Check a paper's page before citing details from it.
 - Every number a SKILL.md attributes to a paper (accuracies, counts, conductivities, descriptor windows) was checked against the paper's arXiv abstract or its public repository; GitHub links point to public repositories.
-- Tutorials say which inputs are synthetic (generated with a known answer so the output can be checked) and which are published values; the published inputs and their sources are listed in [`experiments/data/README.md`](experiments/data/README.md).
+- Tutorials and unit tests say which inputs are synthetic (small examples generated with a known answer so the output can be checked) and which are published values. The published inputs and their sources are listed in [`experiments/data/README.md`](experiments/data/README.md).
 - `adsorption-energy-ml` writes a simplified first-shell version of CatBERTa's text; to run CatBERTa's released checkpoints, generate text with its own code.
 
 ## Repo layout
@@ -260,7 +247,9 @@ skills/<skill-name>/
 └── references/       # tables and data loaded on demand (some skills)
 _template/            # starter skill (ignored by the installer)
 tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
-tools/                # skill_groups.py holds the Discover/Trust groups (README and video); make_fit_sections.py writes each SKILL.md's 'Where this fits'; make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py regenerate all media
+tools/                # skill_groups.py: the Discover and Trust groups, used by this README and the video
+                      # make_fit_sections.py: each SKILL.md's 'Where this fits' and the flow table in docs/use-cases.md
+                      # make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py: all media
 experiments/          # shell scripts that run the real experiments with the skills' commands
 docs/                 # website: use cases, tutorials, videos, icons, figures, recorded results, media (GitHub Pages)
 ```

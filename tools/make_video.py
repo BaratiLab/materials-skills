@@ -75,14 +75,14 @@ def where(skill):
 
 PER = 3   # beats per skill card (1.5 s)
 GROUP_BEATS = 4   # beats per group title card (2 s)
-VOICE = {'request': 'Will 316L melt in conduction mode at 200 W and 800 mm/s?', 'skills': ['additive-manufacturing'], 'image': 'fig_am.png', 'result': 'Conduction mode, no flag'}
 N_SKILLS = len([d for d in os.listdir(os.path.join(ROOT, 'skills')) if os.path.exists(os.path.join(ROOT, 'skills', d, 'SKILL.md'))])
 N_PAPERS = sum(1 for _ in open(os.path.join(ROOT, 'skills', 'materials-literature-rag', 'references', 'lab_materials_corpus.csv'), encoding='utf-8-sig')) - 1
-STATS = [(str(N_SKILLS), 'skills'), (str(len(PIPE.FLOWS)), 'discovery flows'), (str(len(PIPE.CHECKS)), 'rungs of trust checks'), (str(N_PAPERS), 'lab papers indexed')]
+N_LAB = sum(1 for p, _, _ in INFO.values() if p)
+STATS = [(str(N_SKILLS), 'skills'), (str(N_LAB), 'from lab papers'), (str(N_PAPERS), 'papers indexed'), ('1', 'command to install')]
 URL = 'github.com/BaratiLab/materials-skills/tree/main'
 
-# timeline in beats (0.5 s): title 8, voice 10, structure 14, then each group's title card and its skill cards, numbers 12, end 18
-SCENES = [("title", 8), ("voice", 10), ("structure", 14)]
+# timeline in beats (0.5 s): structure 14, then each group's title card and its skill cards, numbers 12, end 18
+SCENES = [("structure", 14)]   # the cartoon's end card is the title; the tour opens on the structure
 for _g, _grp in enumerate(GROUPS):
     SCENES.append((f"group{_g}", GROUP_BEATS))
     SCENES += [(f"skill{_i}", PER) for _i, (_gg, _) in enumerate(ORDER) if _gg == _g]
@@ -202,97 +202,6 @@ def pill(txt, font, fg, bg, pad=(22, 10)):
 
 
 # ------------------------------------------------------------------------------------------------
-def scene_title(f, n):
-    t = f / FPS
-    im = background(t, "#3b82f6", 0.5, 0.3)
-    order = list(M.G)
-    rng = random.Random(3)
-    starts = [(rng.uniform(-200, W + 200), rng.uniform(-200, H + 200)) for _ in order]
-    cols, size, gap = (len(order) + 1) // 2, 92, 18
-    for i, s in enumerate(order):
-        r, c = divmod(i, cols)
-        nrow = min(cols, len(order) - r * cols)
-        x0 = (W - (nrow * size + (nrow - 1) * gap)) / 2
-        tx, ty = x0 + c * (size + gap) + size / 2, 640 + r * (size + gap) + size / 2
-        p = ease_out((f - i * 0.7) / 34)
-        sx, sy = starts[i]
-        x, y = sx + (tx - sx) * p, sy + (ty - sy) * p
-        paste_center(im, scaled(icon(s, 160), (size / 160) * (0.4 + 0.6 * p)), x, y, alpha=clamp01(p * 1.5))
-    a = clamp01((f - 22) / 14); dy = (1 - ease_out((f - 22) / 18)) * 40
-    put_text(im, NAME, F("Inter-ExtraBold.otf", 104), W / 2, 270 + dy, alpha=a, anchor="c")
-    a2 = clamp01((f - 40) / 14)
-    put_text(im, f'{N_SKILLS} agent skills: find candidates, then check the tools', F("Inter-Medium.otf", 42), W / 2, 410,
-             (203, 213, 225), alpha=a2, anchor="c")
-    a3 = clamp01((f - 62) / 14)
-    put_text(im, "BARATI FARIMANI LAB  ·  CARNEGIE MELLON UNIVERSITY", F("Inter-SemiBold.otf", 26), W / 2, 490,
-             (125, 211, 252), alpha=a3, anchor="c")
-    if f < 6:   # opening flash
-        im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(200 * (1 - f / 6)))))
-    return im
-
-
-def scene_voice(f, n):
-    t = f / FPS
-    im = background(t, "#d97757", 0.5, 0.35)
-    put_text(im, "Ask by voice or text.", F("Inter-ExtraBold.otf", 72), W / 2, 56, alpha=clamp01(f / 10), anchor="c")
-    sub = "Claude picks the skill, runs the tools and checks the answer."
-    put_text(im, sub, F("Inter-Medium.otf", 38), W / 2, 930, (203, 213, 225), alpha=clamp01((f - 60) / 14), anchor="c")
-    cy = 500
-    # left: the request, typed
-    pe = ease_out(f / 16)
-    card = rounded_card(560, 420)
-    d = ImageDraw.Draw(card)
-    card.alpha_composite(pill("VOICE", F("Inter-Bold.otf", 22), (255, 255, 255), (2, 132, 199, 255)), (60, 60))
-    font = F("Inter-Bold.otf", 36)
-    shown = int(len(VOICE["request"]) * clamp01((f - 8) / 40))
-    typed, y0, used = VOICE["request"][:shown], 130, 0
-    for k, line in enumerate(wrap(VOICE["request"], font, 480)):
-        seg = typed[used:used + len(line) + 1].strip()
-        d.text((60, y0 + k * 52), seg, font=font, fill=(15, 23, 42, 255))
-        used += len(line) + 1
-    paste_center(im, card, 330 - (1 - pe) * 360, cy, alpha=pe)
-    mx, my = 330 + 270, cy - 110
-    for k in range(3):
-        ph = ((t * 1.6 + k / 3) % 1); rr = 14 + ph * 60
-        ImageDraw.Draw(im).arc((mx - rr, my - rr, mx + rr, my + rr), -50, 50, fill=(56, 189, 248, int(200 * (1 - ph))), width=5)
-    # middle: Claude and the skills it loads
-    pm = ease_back((f - 16) / 18)
-    if f > 16:
-        hub = rounded_card(520, 420, fill=(255, 247, 237, 255))
-        hd = ImageDraw.Draw(hub)
-        ph = (t * 1.2) % 1
-        hd.ellipse((30 + 260 - 70 - 40 * ph, 30 + 100 - 70 - 40 * ph, 30 + 260 + 70 + 40 * ph, 30 + 100 + 70 + 40 * ph), outline=(217, 119, 87, int(160 * (1 - ph))), width=5)
-        hd.ellipse((30 + 260 - 70, 30 + 100 - 70, 30 + 260 + 70, 30 + 100 + 70), fill=(217, 119, 87, 255))
-        for a_ in range(8):
-            ang = a_ * math.pi / 4
-            hd.line((290, 130, 290 + 44 * math.cos(ang), 130 + 44 * math.sin(ang)), fill=(255, 255, 255, 255), width=10)
-        hd.text((290 - F("Inter-ExtraBold.otf", 40).getlength("Claude") / 2, 215), "Claude", font=F("Inter-ExtraBold.otf", 40), fill=(154, 52, 18, 255))
-        for k, sk in enumerate(VOICE["skills"]):
-            p_ = ease_back((f - 36 - k * 6) / 10)
-            ic = scaled(icon(sk, 120), 0.3 + 0.7 * p_)
-            hub.alpha_composite(ic, (int(290 - 60 * len(VOICE["skills"]) + k * 128 + (120 - ic.width) / 2), 300 + int((120 - ic.height) / 2) - 20))
-        paste_center(im, scaled(hub, max(pm, 0.05)), W / 2, cy, alpha=clamp01((f - 16) / 8))
-    # right: the result with its check
-    pr = ease_out((f - 60) / 18)
-    if f > 60:
-        res = rounded_card(560, 420)
-        p = Image.open(os.path.join(IMG, VOICE["image"])).convert("RGBA")
-        g = np.asarray(p.convert("L")); ys, xs = np.where(g < 245)
-        if len(xs):
-            p = p.crop((max(xs.min() - 10, 0), max(ys.min() - 10, 0), min(xs.max() + 10, p.width), min(ys.max() + 10, p.height)))
-        s_ = min(500 / p.width, 300 / p.height); pic = scaled(p, s_)
-        res.alpha_composite(pic, (int(30 + (560 - pic.width) / 2), 50))
-        chk = pill(VOICE["result"], F("Inter-Bold.otf", 30), (20, 83, 45), (220, 252, 231, 255), pad=(26, 12))
-        res.alpha_composite(chk, (int(30 + (560 - chk.width) / 2), 30 + 340))
-        paste_center(im, res, W - 330 + (1 - pr) * 360, cy, alpha=pr)
-    d = ImageDraw.Draw(im)
-    for x0, x1, a0 in ((630, 690, 30), (1230, 1290, 70)):
-        if f > a0:
-            al = int(255 * clamp01((f - a0) / 8))
-            d.line((x0, cy, x1, cy), fill=(203, 213, 225, al), width=6); d.polygon([(x1 + 16, cy), (x1 - 6, cy - 14), (x1 - 6, cy + 14)], fill=(203, 213, 225, al))
-    return im
-
-
 def scene_skill(i):
     g, skill = ORDER[i]
     paper, tagline, img = INFO[skill]
@@ -375,6 +284,7 @@ def scene_structure(f, n):
     t = f / FPS
     im = background(t, "#3b82f6", 0.5, 0.35)
     put_text(im, "Two questions about every number", F("Inter-ExtraBold.otf", 68), W / 2, 70, alpha=clamp01(f / 10), anchor="c")
+    put_text(im, NAME.upper(), F("Inter-SemiBold.otf", 24), 110, 30, (148, 163, 184), alpha=clamp01(f / 10))
     # left: Discover, the seven flows
     a = clamp01((f - 8) / 10)
     put_text(im, "DISCOVER", F("Inter-Black.otf", 44), 110, 210, (96, 165, 250), alpha=a)
@@ -448,7 +358,7 @@ def scene_numbers(f, n):
         paste_center(im, big, cx, 520, alpha=clamp01((f - st) / 5))
         put_text(im, lab, F("Inter-SemiBold.otf", 36), cx, 660, (226, 232, 240), alpha=clamp01((f - st - 4) / 8), anchor="c")
     a = clamp01((f - 96) / 12)
-    put_text(im, "Ask by voice or text in Claude. The tools compute. Every answer comes with its check.",
+    put_text(im, "Ask by voice or text in Claude. The agent orchestrates; the scripts compute.",
              F("Inter-Medium.otf", 36), W / 2, 830, (203, 213, 225), alpha=a, anchor="c")
     return im
 
@@ -478,7 +388,7 @@ def drawer(name):
         return scene_skill(int(name[5:]))
     if name.startswith("group"):
         return scene_group(int(name[5:]))
-    return {"title": scene_title, "voice": scene_voice, "structure": scene_structure, "numbers": scene_numbers, "end": scene_end}[name]
+    return {"structure": scene_structure, "numbers": scene_numbers, "end": scene_end}[name]
 
 
 # ------------------------------------------------------------------------------------------------
@@ -527,7 +437,7 @@ def soundtrack(path, seconds=TOTAL, sr=44100):
                 al = np.arange(int(beat / 4 * sr)) / sr
                 add(np.sin(2 * np.pi * hz(m) * al) * env(beat / 4, 0.05) * 0.06, st + q * beat / 4)
     # riser into the skill section and into the end card
-    for s0, s1 in ((SK_START - 2.0, SK_START), (seconds - 11.0, seconds - 9.0)):
+    for s0, s1 in ((seconds - 11.0, seconds - 9.0),):   # riser into the end card
         rl = np.arange(int((s1 - s0) * sr)) / sr
         noise = rng.standard_normal(len(rl)) * (rl / rl[-1]) ** 2 * 0.12
         sweep = np.sin(2 * np.pi * (200 * rl + 400 * rl ** 2 / (s1 - s0))) * (rl / rl[-1]) ** 2 * 0.05

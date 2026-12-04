@@ -2,7 +2,7 @@
 
 <video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls playsinline preload="metadata" width="100%"></video>
 
-**Watch:** a morning with the skills, then a tour of all 27 ([video page](videos.md))
+**Watch** (2:12): a cartoon morning of six tasks asked by voice and text, then a tour of the seven discovery flows, the trust ladder and all 27 skills group by group ([video page](videos.md)).
 
 # Materials Skills — Barati Farimani Lab, Carnegie Mellon University
 
@@ -19,7 +19,7 @@ cd materials-skills && npx skills add ./ --all
 
 ### Discover: run the project and the data
 
-The spine every flow shares: one candidates table, gates that record why each candidate was dropped, the data and the metrics.
+Used by every flow: the project tracker, the literature, the data and the metrics.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -80,7 +80,7 @@ The `polymer` flow (repeat unit, prediction, then MD) and the `solvent` flow for
 
 ### Trust: checking the simulator
 
-The lower rungs of the trust ladder: are the inputs, the functional, the force field and the simulated properties right before any number is believed?
+The lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -92,36 +92,11 @@ The lower rungs of the trust ladder: are the inputs, the functional, the force f
 <tr><td><img src="icons/phase-field.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/phase-field"><b><code>phase-field</code></b></a> 🔬</td><td>Cahn-Hilliard phase segregation: spinodal check, simulation, morphology statistics, coarsening exponent, surrogate comparison</td><td><a href="https://arxiv.org/abs/1803.08993">Deep learning phase segregation</a> · <a href="tutorials/phase-field.md">tutorial</a></td></tr>
 </table>
 
-## Research skills (from lab papers)
-[Use cases and pipelines](use-cases.md)
+## More
 
-- [AMGPT and the Material Database Agent (page-cited answers from your papers)](tutorials/materials-literature-rag.md)
-- [Materials Knowledge Navigation Agent (structures an agent can trust)](tutorials/crystal-structure-tools.md)
-- [AlloyBERT (descriptors and phase rules for alloy palettes)](tutorials/alloy-design.md)
-- [MOFGPT and MOFormer (geometric descriptors for frameworks)](tutorials/mof-design.md)
-- [Polymer-Agent (repeat units an agent can trust)](tutorials/polymer-design.md)
-- [TransPolymer (polymer sequences, grouped splits and baselines)](tutorials/polymer-property-ml.md)
-- [Deep reinforcement learning for graphene nanopores (geometry and sieving)](tutorials/membrane-nanopore.md)
-- [DistMLIP (relaxation with a named calculator)](tutorials/mlip-relaxation.md)
-- [Adsorb-Agent and Catalyst-Agent (adsorption sites and energies)](tutorials/catalyst-adsorption.md)
-- [Catalyst-Agent (reaction windows, limiting potentials and modification trials)](tutorials/catalyst-screening.md)
-- [CatBERTa, multimodal and explainable adsorption models (text, splits, baselines)](tutorials/adsorption-energy-ml.md)
-- [MatInformer and Crystal Twins (leakage-free baselines for crystal properties)](tutorials/crystal-property-ml.md)
-- [Agentic AM alloy evaluation and MeltpoolNet (process windows from power and speed)](tutorials/additive-manufacturing.md)
-
-- [PolyJarvis (amorphous polymer MD: cell, convergence, Tg, modulus)](tutorials/polymer-md.md)
-- [Beyond Force Metrics (force fields judged by MD stability)](tutorials/mlff-md-stability.md)
-- [MoS2 thermal transport (Green-Kubo, NEMD, interface conductance)](tutorials/thermal-transport-md.md)
-- [Agentic water models (validation against experiment)](tutorials/water-model-validation.md)
-- [IonNet (ions in charged nanochannels)](tutorials/ion-nanoconfinement.md)
-- [Agent-discovered XC functionals (constraints and benchmark errors)](tutorials/xc-functional-check.md)
-- [Deep learning phase segregation (Cahn-Hilliard statistics)](tutorials/phase-field.md)
-- [CO2 in ionic liquids (ion-grouped splits and baselines)](tutorials/ionic-liquid-co2.md)
-- [AugLiChem (crystal augmentation without leakage)](tutorials/crystal-augmentation.md)
-- [Text to Band Gap (crystal descriptions without leakage)](tutorials/crystal-text.md)
-
-## Core skills
-`materials-pipeline`, `materials-data`, `materials-eval`, `simulation-input-lint`. See the [repository README](https://github.com/BaratiLab/materials-skills/blob/main/README.md) for what each does.
+- [Which skill do I need?](use-cases.md): questions mapped to skills, the flows stage by stage, and the check each skill enforces.
+- [Videos](videos.md)
+- [Repository README](https://github.com/BaratiLab/materials-skills/blob/main/README.md): quick start, real results, dependencies, and scope notes.
 
 ## Writing your own skill
 See [CONTRIBUTING.md](https://github.com/BaratiLab/materials-skills/blob/main/CONTRIBUTING.md).
