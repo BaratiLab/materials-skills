@@ -16,7 +16,7 @@ Adsorb-Agent searches for stable adsorption configurations and Catalyst-Agent sc
 git clone https://github.com/BaratiLab/materials-skills.git
 cd materials-skills && cp -r skills/catalyst-adsorption ~/.claude/skills/   # or: npx skills add ./ --skill catalyst-adsorption
 pip install numpy ase          # optional: mace-torch
-cd skills/catalyst-adsorption
+cd skills/catalyst-adsorption && mkdir -p work
 ```
 
 ## 1. Build a Pt(111) slab

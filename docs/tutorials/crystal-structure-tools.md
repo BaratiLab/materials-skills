@@ -15,7 +15,7 @@ The Materials Knowledge Navigation Agent lets a language model navigate material
 git clone https://github.com/BaratiLab/materials-skills.git
 cd materials-skills && cp -r skills/crystal-structure-tools ~/.claude/skills/   # or: npx skills add ./ --skill crystal-structure-tools
 pip install numpy      # optional: spglib for space groups
-cd skills/crystal-structure-tools
+cd skills/crystal-structure-tools && mkdir -p work
 ```
 
 ## 1. Formula, mass and charge balance

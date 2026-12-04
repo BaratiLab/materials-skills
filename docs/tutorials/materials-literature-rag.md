@@ -8,7 +8,7 @@ AMGPT answers questions about additive manufacturing from a retrieval index, and
 
 ## Use cases
 - **Page-cited answers** from a local PDF library.
-- **A starting reading list** when you have no papers yet: 33 laboratory papers with arXiv links.
+- **A starting reading list** when you have no papers yet: 43 laboratory papers with arXiv links.
 - **Measuring retrieval** with hit-rate@k on your own questions.
 
 ## Setup

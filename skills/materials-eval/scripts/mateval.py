@@ -11,7 +11,10 @@ so "model A is better" comes with a confidence interval. `generator` scores a li
 training set, element coverage and diversity. These are the checks a crystal or MOF generator must pass before a number about its stability or properties means anything.
 """
 import argparse, csv, glob, json, math, os, re, sys
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # --help works without numpy; every command reports the missing package
+    np = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for cand in (os.path.join(HERE, "..", "..", "crystal-structure-tools", "scripts"),):
@@ -137,6 +140,7 @@ def main():
     s = sub.add_parser("generator"); s.add_argument("csv"); s.add_argument("--col", default="composition"); s.add_argument("--train", required=True); s.add_argument("--train-col", default="composition")
     s = sub.add_parser("cifs"); s.add_argument("dir"); s.add_argument("--train-formulas")
     a = ap.parse_args()
+    if np is None: sys.exit("error: numpy required: pip install numpy")
     if a.cmd == "metrics": r = metrics(read(a.csv), a.true, a.pred, a.group, a.train_mean)
     elif a.cmd == "compare": r = compare(read(a.csv), a.true, a.a, a.b, a.boot, a.seed)
     elif a.cmd == "generator": r = generator(read(a.csv), a.col, read(a.train), a.train_col)
@@ -147,3 +151,8 @@ def main():
 if __name__ == "__main__":
     try: main()
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
+    except Exception as e:
+        if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")
+        raise

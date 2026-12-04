@@ -9,7 +9,10 @@ the largest sphere that can percolate through the framework). Distances use van 
 stated in the output. These are the descriptors that MOFormer-style predictors and MOF generators are judged on (porosity, density); the numbers are geometric, not adsorption data.
 """
 import argparse, json, os, sys
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # --help works without numpy; every command reports the missing package
+    np = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for cand in (os.path.join(HERE, "..", "..", "crystal-structure-tools", "scripts"), HERE):
@@ -85,6 +88,7 @@ def main():
     for n in ("analyze", "pores"):
         s = sub.add_parser(n); s.add_argument("cif"); s.add_argument("--spacing", type=float, default=0.4); s.add_argument("--probe", type=float, default=1.3)
     a = ap.parse_args()
+    if np is None: sys.exit("error: numpy and scipy required: pip install numpy scipy")
     r = analyze(a.cif, a.spacing, a.probe)
     if a.cmd == "pores": r = {k: r[k] for k in ("formula", "lcd_A", "pld_A", "grid_error_A")}
     print(json.dumps(r, indent=1))
@@ -93,3 +97,8 @@ def main():
 if __name__ == "__main__":
     try: main()
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
+    except Exception as e:
+        if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")
+        raise

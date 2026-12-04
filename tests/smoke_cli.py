@@ -22,7 +22,7 @@ def wcsv(path, rows):
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
 scripts = {os.path.basename(os.path.dirname(os.path.dirname(f))): f for f in glob.glob(os.path.join(ROOT, "*", "scripts", "*.py"))}
-check("every skill ships exactly one script and a SKILL.md and a test", all(os.path.exists(os.path.join(ROOT, s, "SKILL.md")) and glob.glob(os.path.join(ROOT, s, "tests", "test_*.py")) for s in scripts) and len(scripts) == len(os.listdir(ROOT)) == 14)
+check("every skill ships exactly one script and a SKILL.md and a test", all(os.path.exists(os.path.join(ROOT, s, "SKILL.md")) and glob.glob(os.path.join(ROOT, s, "tests", "test_*.py")) for s in scripts) and len(scripts) == len(os.listdir(ROOT)) == 27)
 for s, f in sorted(scripts.items()):
     r = subprocess.run([sys.executable, f, "-h"], capture_output=True, text=True); check(f"{s}: --help runs", r.returncode == 0 and "usage" in r.stdout.lower())
 MAT = {"mof-design"}      # numpy + scipy
@@ -30,10 +30,12 @@ with tempfile.TemporaryDirectory() as d:
     p = lambda n: os.path.join(d, n)
     # crystal-structure-tools
     o = json.loads(run("crystal-structure-tools", "crystal.py", "formula", "Ca(OH)2", "--charge")); check("formula: Ca(OH)2 parsed as CaH2O2 with molar mass 74.09", o["formula"] == "CaH2O2" and abs(o["molar_mass_g_mol"] - 74.09) < 0.01)
-    run("crystal-structure-tools", "crystal.py", "proto", "rocksalt", "Na", "Cl", "--a", 5.64, "--out", p("nacl.cif"))
-    o = json.loads(run("crystal-structure-tools", "crystal.py", "validate", p("nacl.cif"))); check("validate: NaCl is valid and balanced", o["valid"] and o["charge"]["status"] == "balanced")
-    run("crystal-structure-tools", "crystal.py", "proto", "rocksalt", "Na", "Cl", "--a", 1.0, "--out", p("bad.cif"))
-    run("crystal-structure-tools", "crystal.py", "validate", p("bad.cif"), expect=1)
+    if have("numpy"):   # proto, validate and CIF writing need numpy
+        run("crystal-structure-tools", "crystal.py", "proto", "rocksalt", "Na", "Cl", "--a", 5.64, "--out", p("nacl.cif"))
+        o = json.loads(run("crystal-structure-tools", "crystal.py", "validate", p("nacl.cif"))); check("validate: NaCl is valid and balanced", o["valid"] and o["charge"]["status"] == "balanced")
+        run("crystal-structure-tools", "crystal.py", "proto", "rocksalt", "Na", "Cl", "--a", 1.0, "--out", p("bad.cif"))
+        run("crystal-structure-tools", "crystal.py", "validate", p("bad.cif"), expect=1)
+    else: print("SKIP crystal-structure-tools proto and validate (numpy)"); skipped += 1
     # materials-data and crystal-property-ml and materials-eval
     rows = [{"composition": f, "y": str(v)} for f, v in [("NaCl", 8.5), ("KCl", 8.4), ("LiF", 11.7), ("MgO", 7.8), ("GaAs", 1.4), ("GaP", 2.3), ("InP", 1.3), ("ZnS", 3.7), ("CdTe", 1.5), ("Si", 1.1), ("Ge", 0.7), ("CaF2", 12.0)]]
     wcsv(p("d.csv"), rows)
@@ -69,6 +71,36 @@ with tempfile.TemporaryDirectory() as d:
     if have("rdkit"):
         o = json.loads(run("polymer-design", "polymer.py", "check", "*CC(*)c1ccccc1")); check("polymer: polystyrene repeat unit is valid", o["valid"] is True)
     else: print("SKIP polymer-design (rdkit)"); skipped += 1
+    # catalyst-screening (stdlib) and the text/split parts of adsorption-energy-ml and polymer-property-ml
+    wcsv(p("e.csv"), [{"material": "Pb3Y", "facet": "111", "E_CO": "-0.7384", "E_H": "0.3791", "formation_energy_eV_atom": "-0.287"}, {"material": "Tl3La", "facet": "111", "E_CO": "-0.613", "E_H": "0.2369", "formation_energy_eV_atom": "-0.347"}])
+    o = json.loads(run("catalyst-screening", "screen.py", "screen", p("e.csv"), "--reaction", "CO2RR")); check("screen: Pb3Y passes CO2RR, Tl3La is a near miss", o["materials_with_a_passing_facet"] == ["Pb3Y"] and o["near_misses"][0]["material"] == "Tl3La")
+    o = json.loads(run("catalyst-screening", "screen.py", "orr", "--g-oh", 0.8)); check("screen: ORR limiting potential 0.80 V at dG_OH 0.8 eV", abs(o["limiting_potential_V"] - 0.8) < 1e-9)
+    wcsv(p("s.csv"), [{"adsorbate": a, "bulk": b, "miller": "111", "site": b[:2]} for a in ("*CO", "*OH", "*H", "*O", "*N") for b in ("Pt3Ni", "Pd3Cu", "Ni3Fe", "Cu3Au", "Ag3Pt")])
+    run("adsorption-energy-ml", "adsml.py", "text-table", p("s.csv"), "--out", p("t.csv")); check("adsml: CatBERTa-style text has three </s>-separated sections", next(csv.DictReader(open(p("t.csv"))))["text"].count("</s>") == 2)
+    o = json.loads(run("adsorption-energy-ml", "adsml.py", "split", p("s.csv"), "--by", "both", "--out", p("sp.csv"))); check("adsml: OOD split has no leakage", o["leakage_rows"] == 0)
+    o = json.loads(run("polymer-property-ml", "transpolymer.py", "tokenize", "*CC(*)c1ccccc1")); check("transpolymer: polystyrene tokenizes losslessly into 14 tokens", o["lossless"] and o["n_tokens"] == 14)
+    if have("rdkit") and have("numpy"):
+        wcsv(p("poly.csv"), [{"smiles": u, "y": str(i)} for i, u in enumerate(["*CC*", "*CC(C)*", "*CC(*)c1ccccc1", "*CC(*)Cl", "*CC(*)O", "*CCO*"])])
+        o = json.loads(run("polymer-property-ml", "transpolymer.py", "split", p("poly.csv"), "--k", 3, "--out", p("pf.csv"))); check("transpolymer: grouped folds over 6 polymers", o["distinct_polymers"] == 6 and sum(o["fold_sizes"]) == 6)
+    else: print("SKIP polymer-property-ml split (rdkit, numpy)"); skipped += 1
+    # the MD, electronic-structure and microstructure skills
+    o = json.loads(run("polymer-md", "polymd.py", "box", "--unit-mass", 104.15, "--units", 40, "--chains", 10, "--density", 1.05)); check("polymer-md: 10 PS 40-mers at 1.05 g/cm3 fit a 40.4 A cell", abs(o["edge_A"] - 40.38) < 0.05)
+    o = json.loads(run("xc-functional-check", "xc.py", "constraints", "--form", "pbe")); check("xc: PBE meets the uniform-gas limit and the local Lieb-Oxford bound", o["uniform_gas_limit"] and o["lieb_oxford_local_bound_1.804"])
+    o = json.loads(run("water-model-validation", "water.py", "hvap", "--e-liq", -41.5, "--e-gas", 0)); check("water: dHvap = 41.5 + RT", abs(o["hvap_kJ_mol"] - 43.979) < 1e-3)
+    wcsv(p("sz.csv"), [{"L_nm": str(L), "kappa": str(1 / (0.01 + 0.5 / L))} for L in (50, 100, 200, 400)])
+    o = json.loads(run("thermal-transport-md", "thermal.py", "size", p("sz.csv"))); check("thermal: 1/L extrapolation gives kappa_inf = 100", abs(o["kappa_inf"] - 100) < 1e-6)
+    if have("numpy"):
+        o = json.loads(run("ion-nanoconfinement", "ions.py", "debye", "--conc", 0.1)); check("ions: Debye length of 0.1 M 1:1 is 0.96 nm", abs(o["debye_length_nm"] - 0.961) < 0.005)
+        o = json.loads(run("phase-field", "phase.py", "spinodal", "--c0", 0.0)); check("phase-field: a symmetric mixture is inside the spinodal", o["inside_spinodal"])
+    else: print("SKIP numpy MD skills"); skipped += 1
+    if have("rdkit"):
+        o = json.loads(run("ionic-liquid-co2", "ilco2.py", "parse", "CCCCn1cc[n+](C)c1.F[B-](F)(F)F")); check("ionic-liquid: [BMIM][BF4] is neutral", o["neutral"])
+    else: print("SKIP ionic-liquid-co2 (rdkit)"); skipped += 1
+    if have("ase") and have("numpy"):
+        run("crystal-structure-tools", "crystal.py", "proto", "rocksalt", "Na", "Cl", "--a", 5.64, "--out", p("aug_src.cif"))
+        o = json.loads(run("crystal-augmentation", "augment.py", "augment", p("aug_src.cif"), "--out", p("aug"), "--ops", "rotate,translate")); check("augment: two children with lineage", o["children"] == 2)
+        o = json.loads(run("crystal-text", "crystext.py", "describe", p("aug_src.cif"))); check("crystal-text: description names the formula", "Formula: ClNa" in o["text"] or "Formula: NaCl" in o["text"])
+    else: print("SKIP crystal-augmentation and crystal-text (ase)"); skipped += 1
     # pipeline
     run("materials-pipeline", "pipeline.py", "init", p("proj"), "--name", "x", "--target", "y", "--modality", "porous")
     check("pipeline: a new project starts at scope", json.loads(run("materials-pipeline", "pipeline.py", "status", p("proj")))["stage"] == "scope")

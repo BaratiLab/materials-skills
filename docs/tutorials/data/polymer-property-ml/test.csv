@@ -1,0 +1,13 @@
+smiles,temperature,value,polymer,fold
+*CC(*)Cl,300,-5.9,*CC(*)Cl,0
+*CC(*)Cl,330,-5.3,*CC(*)Cl,0
+*CC(*)Cl,360,-4.7,*CC(*)Cl,0
+*CCO*,300,-5.5,*CCO*,0
+*CCO*,330,-4.9,*CCO*,0
+*CCO*,360,-4.3,*CCO*,0
+*CC(*)c1ccncc1,300,-6.15,*CC(*)c1ccncc1,0
+*CC(*)c1ccncc1,330,-5.55,*CC(*)c1ccncc1,0
+*CC(*)c1ccncc1,360,-4.95,*CC(*)c1ccncc1,0
+*Oc1ccc(*)cc1,300,-6.2,*Oc1ccc(*)cc1,0
+*Oc1ccc(*)cc1,330,-5.6,*Oc1ccc(*)cc1,0
+*Oc1ccc(*)cc1,360,-5.0,*Oc1ccc(*)cc1,0

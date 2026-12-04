@@ -1,0 +1,17 @@
+{
+ "surfaces": 46,
+ "materials": 13,
+ "verdicts_agree": 45,
+ "disagreements": [
+  {
+   "material": "In3Y",
+   "run": "3",
+   "E_CO": "-0.7729",
+   "E_H": "0.3335",
+   "formation_energy": null,
+   "log": "PASS",
+   "screen": "FAIL",
+   "reasons": "formation_energy_eV_atom missing"
+  }
+ ]
+}

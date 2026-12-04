@@ -4,7 +4,7 @@
 
 **Two minutes in two parts.**
 1. **A materials morning (0:00).** A cartoon materials scientist works through six jobs by asking Claude by voice or text, with no setup: which equimolar alloys should form fcc, whether 316L melts in conduction mode, a crystal relaxation checked against experiment, the pores of MOF-5, an honest band-gap split, and a gap shortlist from 23 binaries.
-2. **A tour of the library (1:01).** The 10 research skills one by one, then the 4 core skills, 14 in all.
+2. **A tour of the library (1:01).** The 23 research skills one by one, each with a figure from the repository's recorded results where one exists, then the 4 core skills, 27 in all.
 
 [Download the MP4](media/ms_full.mp4)
 
@@ -15,7 +15,7 @@
 
 [Download](media/ms_cartoon.mp4)
 
-### 60-second tour of the library
+### About a minute: tour of the library
 <video src="media/ms_launch.mp4" poster="media/poster_launch.jpg" controls playsinline preload="metadata" width="100%"></video>
 
 [Download](media/ms_launch.mp4)

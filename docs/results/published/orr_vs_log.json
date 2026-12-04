@@ -1,0 +1,17 @@
+{
+ "facets": 227,
+ "materials": 80,
+ "materials_passing_unmodified": 19,
+ "log_success_materials": 26,
+ "passing_but_not_in_log_success": [],
+ "log_success_not_passing_unmodified": [
+  "CaTiO3",
+  "CoAl2O4",
+  "CoGa2O4",
+  "KNbO3",
+  "PrCoO3",
+  "SmNiO3",
+  "TiO2"
+ ],
+ "note": "log successes that do not pass unmodified reached the window only after strain or doping (see the log's Run lines)"
+}

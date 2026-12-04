@@ -3,7 +3,7 @@
 
   pore     python membrane.py pore --material graphene --size 3 --out pore.xyz       carve a pore; reports area and effective diameter
   sieve    python membrane.py sieve --diameter 5.5 [--ions Na+ Cl- K+ Ca2+]          which species a pore of that effective diameter passes
-  convert  python membrane.py convert --flux 5.0e-4 --area 2.0e-18 ...               permeance and flux unit conversions (see --help)
+  convert  python membrane.py convert --flux 60 --dp-bar 10                          permeance and flux unit conversions (see --help)
   flux     python membrane.py flux crossings.csv --area-nm2 4.2 --time-ns 20 --dp-bar 100 --c-feed 0.6 [--c-perm 0.01]
   list     python membrane.py list                                                   the ion table
 
@@ -12,7 +12,10 @@ Hydrated-ion exclusion by size is the first filter in desalination screening; it
 `flux` turns water and ion crossing counts from a molecular-dynamics trajectory into permeance (L m-2 h-1 bar-1) and salt rejection with sampling uncertainty.
 """
 import argparse, csv, json, math, os, sys
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # --help works without numpy; every command reports the missing package
+    np = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ION = json.load(open(os.path.join(HERE, "..", "references", "ions.json")))
@@ -109,6 +112,7 @@ def main():
     s = sub.add_parser("flux"); s.add_argument("csv"); s.add_argument("--area-nm2", type=float, required=True); s.add_argument("--time-ns", type=float, required=True); s.add_argument("--dp-bar", type=float, required=True); s.add_argument("--c-feed", type=float, required=True); s.add_argument("--c-perm", type=float); s.add_argument("--blocks", type=int, default=4)
     sub.add_parser("list")
     a = ap.parse_args()
+    if np is None and a.cmd not in ("sieve", "convert"): sys.exit("error: numpy required: pip install numpy")
     if a.cmd == "pore":
         pos, (lx, ly) = graphene_sheet(*a.cells); centre = (lx / 2, ly / 2)
         # move the carve centre to the middle of a hexagon so the opening is symmetric
@@ -129,3 +133,8 @@ def main():
 if __name__ == "__main__":
     try: main()
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
+    except Exception as e:
+        if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")
+        raise

@@ -12,7 +12,10 @@ Models: mean (the dummy baseline), knn, ridge (numpy), rf and gbm (scikit-learn)
 chosen model, because a model that cannot beat them has learned nothing. Compositions are formula strings such as Fe2O3 or Fe0.62C0.001.
 """
 import argparse, csv, json, math, os, re, sys
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # --help works without numpy; every command reports the missing package
+    np = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EL = json.load(open(os.path.join(HERE, "..", "references", "elements.json")))
@@ -243,6 +246,7 @@ def main():
         if n == "cv": s.add_argument("--folds", type=int, default=5); s.add_argument("--group", default="none", choices=["chemsys", "formula", "none"])
         if n == "predict": s.add_argument("--exclude-self", action="store_true")
     a = ap.parse_args()
+    if np is None and a.cmd not in ("leakage",): sys.exit("error: numpy required: pip install numpy")
     if a.cmd == "featurize":
         rows = read_rows(a.csv); X, bad = matrix(rows, a.col); names = feature_names(); out = []
         for r, x in zip(rows, X):
@@ -281,3 +285,8 @@ def main():
 if __name__ == "__main__":
     try: main()
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
+    except Exception as e:
+        if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")
+        raise

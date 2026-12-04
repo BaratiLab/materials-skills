@@ -15,7 +15,7 @@ DistMLIP distributes inference of machine-learning interatomic potentials. The s
 git clone https://github.com/BaratiLab/materials-skills.git
 cd materials-skills && cp -r skills/mlip-relaxation ~/.claude/skills/   # or: npx skills add ./ --skill mlip-relaxation
 pip install numpy ase          # optional: mace-torch for MACE-MP-0 (weights download on first use)
-cd skills/mlip-relaxation
+cd skills/mlip-relaxation && mkdir -p work
 ```
 
 ## 1. What is installed?

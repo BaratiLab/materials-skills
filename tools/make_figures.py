@@ -134,5 +134,64 @@ def fig_pipeline():
     save(fig, "fig_pipeline.png")
 
 
+def fig_catalyst():
+    rows = rcsv(os.path.join(ROOT, "experiments", "data", "catalyst_agent_orr.csv")); e = np.array([float(r["E_OH"]) for r in rows])
+    cmp_ = rjson(os.path.join(RES, "published", "orr_vs_log.json")); co2 = rjson(os.path.join(RES, "published", "co2rr_vs_log.json"))
+    fig, ax = plt.subplots(figsize=(10, 5.4)); bins = np.arange(-8.1, 2.6, 0.2)
+    inwin = (e >= 0.9) & (e <= 1.1)
+    ax.hist(e[~inwin], bins=bins, color=GREY, label="outside the window"); ax.hist(e[inwin], bins=bins, color="#a16207", label="0.9 to 1.1 eV (pass)")
+    ax.axvspan(0.9, 1.1, color="#fde68a", alpha=0.6, zorder=0)
+    ax.set_xlabel("*OH adsorption energy from Catalyst-Agent's ORR log (eV)"); ax.set_ylabel("facets")
+    ax.set_title(f"{cmp_['facets']} facets of {cmp_['materials']} oxides re-screened: {cmp_['materials_passing_unmodified']} pass, all in the agent's success list", fontsize=13)
+    ax.text(0.02, 0.95, f"CO2RR log: {co2['verdicts_agree']} of {co2['surfaces']} verdicts agree", transform=ax.transAxes, va="top", fontsize=13, color=INK)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.88), frameon=False); save(fig, "fig_catalyst.png")
+
+
+def fig_phase():
+    d = np.load(os.path.join(RES, "physics", "phase_fields.npz")); f, t = d["frames"].astype(float), d["times"]; c = rjson(os.path.join(RES, "physics", "phase_coarsen_from_0.4.json"))
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.6))
+    for ax, k in zip(axes, range(3)):
+        ax.imshow(f[k], cmap="RdBu_r", vmin=-1.1, vmax=1.1); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(f"t = {t[k]:.0f}", fontsize=14)
+        for s in ax.spines.values(): s.set_visible(False)
+    fig.suptitle(f"Cahn-Hilliard quench, 192 x 192, c0 = 0: coarsening exponent {c['alpha']:.2f} late in the run (1/3 expected asymptotically)", fontsize=14, y=0.98)
+    save(fig, "fig_phase.png")
+
+
+def fig_xc():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("xc", os.path.join(ROOT, "skills", "xc-functional-check", "scripts", "xc.py")); xc = importlib.util.module_from_spec(spec); spec.loader.exec_module(xc)
+    s = np.linspace(0, 6, 601); fig, ax = plt.subplots(figsize=(9.5, 5.4))
+    for name, col in (("pbe", "#1d4ed8"), ("revpbe", "#b91c1c")):
+        fx = xc.compile_expr(*xc.FORMS[name]); r = rjson(os.path.join(RES, "published", f"xc_{name}.json"))
+        lab = f"{'PBE' if name == 'pbe' else 'revPBE'}: max Fx {r['max_Fx_on_grid']:.3f}" + (f", crosses 1.804 at s = {r['first_violation_s']}" if r["first_violation_s"] else ", within the bound")
+        ax.plot(s, [fx(x) for x in s], color=col, lw=2.6, label=lab)
+    ax.axhline(1.804, color=INK, ls="--", lw=1.4); ax.text(0.1, 1.83, "local Lieb-Oxford bound 1.804", fontsize=12)
+    ax.set_xlabel("reduced density gradient s"); ax.set_ylabel("exchange enhancement Fx(s)"); ax.set_ylim(0.95, 2.3); ax.legend(frameon=False, loc="lower right")
+    ax.set_title("Exact-constraint check on two published exchange forms"); save(fig, "fig_xc.png")
+
+
+def fig_water():
+    d = rjson(os.path.join(RES, "published", "water_c34.json")); cs = d["comparisons"]
+    lab = {"density_g_cm3": "density", "compressibility_per_bar": "compressibility", "expansion_per_K": "thermal expansion"}
+    fig, ax = plt.subplots(figsize=(9.5, 4.8)); y = np.arange(len(cs))[::-1]
+    err = [100 * x["rel_error"] for x in cs]; tol = [100 * x["tol"] for x in cs]
+    ax.barh(y, err, color=["#0f766e" if x["pass"] else "#b91c1c" for x in cs], height=0.55)
+    for yy, tt in zip(y, tol): ax.plot([-tt, tt], [yy, yy], color=INK, lw=0, marker="|", markersize=26)
+    for yy, e_ in zip(y, err): ax.text(e_ - 1.5 if e_ < 0 else e_ + 1.5, yy, f"{e_:+.1f} %", va="center", ha="right" if e_ < 0 else "left", fontsize=13)
+    ax.set_yticks(y); ax.set_yticklabels([lab.get(x["property"], x["property"]) for x in cs]); ax.axvline(0, color=GREY, lw=1); ax.set_xlim(-60, 25)
+    ax.set_xlabel("error against experiment at 298.15 K (%); ticks mark the tolerance"); ax.set_title(f"Single-site water model c34, published fresh-run values: {d['passed']} of {d['graded']} pass")
+    save(fig, "fig_water.png")
+
+
+def fig_ions():
+    rows = rcsv(os.path.join(RES, "physics", "ions_pb.csv")); j = rjson(os.path.join(RES, "physics", "ions_pb.json"))
+    x = [float(r["x_nm"]) for r in rows]; fig, ax = plt.subplots(figsize=(9.5, 5.0))
+    ax.plot(x, [float(r["c_counter_M"]) for r in rows], color="#4338ca", lw=2.6, label="counter-ions")
+    ax.plot(x, [float(r["c_anion_M"]) for r in rows], color="#b45309", lw=2.6, label="co-ions"); ax.axhline(0.5, color=GREY, ls="--", lw=1.2)
+    ax.set_xlabel("distance from the wall to the midplane of a 3 nm slit (nm)"); ax.set_ylabel("concentration (M)"); ax.legend(frameon=False)
+    ax.set_title(f"Nonlinear Poisson-Boltzmann, 0.5 M, -0.05 C/m2: wall {j['wall_potential_mV']:.1f} mV vs Gouy-Chapman {j['gouy_chapman_single_wall_mV']:.1f} mV", fontsize=13)
+    save(fig, "fig_ions.png")
+
+
 if __name__ == "__main__":
-    for f in (fig_relax, fig_adsorption, fig_ml, fig_am, fig_alloy, fig_mof, fig_membrane, fig_pipeline): f()
+    for f in (fig_relax, fig_adsorption, fig_ml, fig_am, fig_alloy, fig_mof, fig_membrane, fig_pipeline, fig_catalyst, fig_phase, fig_xc, fig_water, fig_ions): f()

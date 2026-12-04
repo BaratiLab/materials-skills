@@ -1,0 +1,19 @@
+{
+ "expression": "1 + k - k/(1 + mu*s**2/k)",
+ "params": {
+  "k": 0.804,
+  "mu": 0.2195149727645171
+ },
+ "Fx(0)": 1.0,
+ "uniform_gas_limit": true,
+ "mu_small_s": 0.21951,
+ "mu_GE2": 0.12346,
+ "mu_PBE": 0.21951,
+ "max_Fx_on_grid": 1.77559,
+ "s_max": 10.0,
+ "lieb_oxford_local_bound_1.804": true,
+ "first_violation_s": null,
+ "positive": true,
+ "monotone_nondecreasing": true,
+ "note": "the local bound Fx <= 1.804 is sufficient, not necessary, for the global Lieb-Oxford bound; correlation and meta-GGA terms need their own checks"
+}

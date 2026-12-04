@@ -15,7 +15,7 @@ The paper uses reinforcement learning to design graphene nanopores for desalinat
 git clone https://github.com/BaratiLab/materials-skills.git
 cd materials-skills && cp -r skills/membrane-nanopore ~/.claude/skills/   # or: npx skills add ./ --skill membrane-nanopore
 pip install numpy
-cd skills/membrane-nanopore
+cd skills/membrane-nanopore && mkdir -p work
 ```
 
 ## 1. Carve a pore

@@ -11,6 +11,8 @@ Each script runs the skills' own commands on real inputs and writes JSON, CSV or
 | `05_alloy_and_am.sh` | 792-alloy screen and five process windows | none | seconds |
 | `06_pipeline_crystal_project.sh` | One project through the crystal flow: build, validate, relax with MACE-MP-0, predict gaps with a held-out forest, gate, report | all of the above | 1 min |
 | `07_generator_eval.sh` | Score the alloy enumeration as a generator | numpy | seconds |
+| `08_published_values.sh` | Catalyst-Agent's ORR and CO2RR logs re-screened and compared verdict by verdict; the single-site water model c34 graded; PBE and revPBE against exact constraints. Inputs and their sources are in `data/` | none | seconds |
+| `09_physics_checks.sh` | A 192 x 192 Cahn-Hilliard quench and its coarsening exponent; a nonlinear Poisson-Boltzmann profile in a charged 3 nm slit against Gouy-Chapman | numpy | 15 s |
 
 ```bash
 PY=/path/to/python bash experiments/01_data_and_baselines.sh      # set W=/some/dir to keep intermediates

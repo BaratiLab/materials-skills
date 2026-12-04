@@ -11,7 +11,10 @@ Adsorption energy E_ads = E(slab+adsorbate) - E(slab) - E(gas reference), negati
 OH -> H2O - 1/2 H2 (needs an H2O-capable calculator; not EMT). The bottom layers are fixed, the rest relaxes. The same potential computes every term.
 """
 import argparse, json, os, sys, warnings
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # --help works without numpy; every command reports the missing package
+    np = None
 warnings.filterwarnings("ignore")
 
 FACETS = {"fcc111": "fcc111", "fcc100": "fcc100", "fcc110": "fcc110", "bcc110": "bcc110", "hcp0001": "hcp0001"}
@@ -205,6 +208,7 @@ def main():
     s = sub.add_parser("describe"); s.add_argument("cif"); s.add_argument("--adsorbate-atoms", type=int, required=True)
     sub.add_parser("list")
     a = ap.parse_args()
+    if np is None and a.cmd not in ("list",): sys.exit("error: numpy and ase are required: pip install numpy ase")
     if a.cmd == "slab":
         from ase.io import write
         at = build_slab(a.metal, a.facet, a.size, a.vacuum, a.a); write(a.out, at); print(json.dumps({"written": a.out, "atoms": len(at), "layers": len(layers(at)), "cell": [round(float(x), 4) for x in at.cell.cellpar()]}))
@@ -220,3 +224,8 @@ def main():
 if __name__ == "__main__":
     try: main()
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
+    except Exception as e:
+        if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")
+        raise

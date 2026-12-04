@@ -1,0 +1,9 @@
+{
+ "debye_length_nm": 0.4299,
+ "wall_potential_mV": -29.388,
+ "midplane_potential_mV": -1.744,
+ "gouy_chapman_single_wall_mV": -29.346,
+ "electroneutrality_residual": 0.0,
+ "overlapping_double_layers": false,
+ "out": "ions_pb.csv"
+}

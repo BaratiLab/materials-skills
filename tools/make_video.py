@@ -30,13 +30,28 @@ RESEARCH = [  # skill, paper chip, tagline, image
     ('mlip-relaxation', 'DistMLIP', 'Relax with EMT or MACE-MP-0 and name the calculator.', 'fig_relax.png'),
     ('catalyst-adsorption', 'Adsorb-Agent · Catalyst-Agent', 'Adsorption sites on slabs, relaxed and ranked.', 'fig_adsorption.png'),
     ('additive-manufacturing', 'Agentic AM alloy evaluation', 'Keyhole, lack-of-fusion and conduction windows from power and speed.', 'fig_am.png'),
+    ('catalyst-screening', 'Catalyst-Agent', 'ORR, NRR, CO2RR and HER windows, with strain and dopant nudges.', 'fig_catalyst.png'),
+    ('adsorption-energy-ml', 'CatBERTa · Multimodal · Explainable', 'Adsorption text, out-of-distribution splits and the baseline to beat.', None),
+    ('polymer-property-ml', 'TransPolymer', 'Polymer tokens, sequences and splits that do not leak.', None),
+    ('polymer-md', 'PolyJarvis', 'Cell size, convergence gate, Tg and modulus, graded.', None),
+    ('mlff-md-stability', 'Beyond Force Metrics', 'Low force error is not stable MD. Measure both.', None),
+    ('thermal-transport-md', 'MoS2 thermal transport', 'Green-Kubo, NEMD and interface conductance, units right.', None),
+    ('water-model-validation', 'Single-site water agents', 'Grade a water model against experiment, property by property.', 'fig_water.png'),
+    ('ion-nanoconfinement', 'IonNet', 'Ion profiles in nanochannels against Poisson-Boltzmann.', 'fig_ions.png'),
+    ('xc-functional-check', 'Agent-discovered XC functionals', 'Exact constraints first, then held-out errors.', 'fig_xc.png'),
+    ('phase-field', 'Deep learning phase segregation', 'Cahn-Hilliard fields and the statistics a surrogate must match.', 'fig_phase.png'),
+    ('ionic-liquid-co2', 'CO2 in ionic liquids', 'Cation and anion bookkeeping, ion-grouped splits.', None),
+    ('crystal-augmentation', 'AugLiChem', 'Augment crystals, keep lineage, audit for leakage.', None),
+    ('crystal-text', 'Text to Band Gap', 'Crystal descriptions for language models, scanned for leaks.', None),
 ]
 CORE = ['materials-pipeline', 'materials-data', 'materials-eval', 'simulation-input-lint']
-CATEGORY = {'scope': ('SCOPE', 'scope'), 'generate': ('GENERATE', 'generate'), 'predict': ('PREDICT', 'predict'), 'relax': ('RELAX', 'relax'), 'adsorb': ('ADSORB', 'adsorb'), 'process': ('PROCESS', 'process')}
-CAT_OF = {'materials-literature-rag': 'scope', 'crystal-structure-tools': 'generate', 'alloy-design': 'generate', 'mof-design': 'generate', 'polymer-design': 'generate', 'membrane-nanopore': 'generate', 'crystal-property-ml': 'predict', 'mlip-relaxation': 'relax', 'catalyst-adsorption': 'adsorb', 'additive-manufacturing': 'process'}
-PER = 4   # beats per skill card
+CATEGORY = {'scope': ('SCOPE', 'scope'), 'generate': ('GENERATE', 'generate'), 'predict': ('PREDICT', 'predict'), 'relax': ('RELAX', 'relax'), 'adsorb': ('ADSORB', 'adsorb'), 'process': ('PROCESS', 'process'), 'validate': ('VALIDATE', 'validate')}
+CAT_OF = {s[0]: s[3] for s in M.SKILLS}  # each skill's area, as on its icon
+PER = 3   # beats per skill card (1.5 s)
 VOICE = {'request': 'Will 316L melt in conduction mode at 200 W and 800 mm/s?', 'skills': ['additive-manufacturing'], 'image': 'fig_am.png', 'result': 'Conduction mode, no flag'}
-STATS = [('14', 'skills'), ('10', 'lab papers'), ('1', 'command to install'), ('0', 'models to run locally')]
+N_SKILLS = len([d for d in os.listdir(os.path.join(ROOT, 'skills')) if os.path.exists(os.path.join(ROOT, 'skills', d, 'SKILL.md'))])
+N_PAPERS = sum(1 for _ in open(os.path.join(ROOT, 'skills', 'materials-literature-rag', 'references', 'lab_materials_corpus.csv'), encoding='utf-8-sig')) - 1
+STATS = [(str(N_SKILLS), 'skills'), (str(N_PAPERS), 'lab papers indexed'), ('1', 'command to install'), ('0', 'models to run locally')]
 URL = 'github.com/BaratiLab/materials-skills/tree/main'
 
 # timeline in beats (0.5 s): title 8, voice 10, one card per research skill, core 15, numbers 12, end 18
@@ -172,7 +187,7 @@ def scene_title(f, n):
     a = clamp01((f - 22) / 14); dy = (1 - ease_out((f - 22) / 18)) * 40
     put_text(im, NAME, F("Inter-ExtraBold.otf", 104), W / 2, 270 + dy, alpha=a, anchor="c")
     a2 = clamp01((f - 40) / 14)
-    put_text(im, '14 agent skills from question to shortlist', F("Inter-Medium.otf", 42), W / 2, 410,
+    put_text(im, f'{N_SKILLS} agent skills from question to shortlist', F("Inter-Medium.otf", 42), W / 2, 410,
              (203, 213, 225), alpha=a2, anchor="c")
     a3 = clamp01((f - 62) / 14)
     put_text(im, "BARATI FARIMANI LAB  ·  CARNEGIE MELLON UNIVERSITY", F("Inter-SemiBold.otf", 26), W / 2, 490,

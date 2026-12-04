@@ -2,15 +2,15 @@
 # Relax cubic prototypes with EMT (where it covers the elements) and MACE-MP-0, from a start 5% too large, and compare the lattice constant with experiment.
 # Experimental room-temperature lattice constants (angstrom) are the standard tabulated values; they are listed in tools/summarize_relax.py.
 set -uo pipefail; source "$(dirname "$0")/_env.sh"
-CR=$K/crystal-structure-tools/scripts/crystal.py; RX=$K/mlip-relaxation/scripts/relax.py; mkdir -p $OUT/relax
+CR="$K"/crystal-structure-tools/scripts/crystal.py; RX="$K"/mlip-relaxation/scripts/relax.py; mkdir -p "$OUT"/relax
 # name proto species a_expt
 while read -r name proto sp a; do
   [ -z "$name" ] && continue
-  start=$(awk -v a=$a 'BEGIN{printf "%.4f", a*1.05}')
-  $PY $CR proto $proto ${sp//_/ } --a $start --out $W/$name.cif > /dev/null
+  start=$(awk -v a="$a" 'BEGIN{printf "%.4f", a*1.05}')
+  "$PY" "$CR" proto "$proto" ${sp//_/ } --a "$start" --out "$W/$name.cif" > /dev/null
   for calc in emt mace-mp; do
-    [ $calc = emt ] && case $name in Cu|Ag|Au|Ni|Pd|Pt|Al) ;; *) continue;; esac   # EMT covers only these
-    $PY $RX relax $W/$name.cif --calc $calc --out $W/${name}_$calc.cif --fmax 0.02 --steps 300 > $OUT/relax/${name}_$calc.json 2> $W/err.txt || echo "failed: $name $calc" >&2
+    [ "$calc" = emt ] && case "$name" in Cu|Ag|Au|Ni|Pd|Pt|Al) ;; *) continue;; esac   # EMT covers only these
+    "$PY" "$RX" relax "$W/$name.cif" --calc "$calc" --out "$W/${name}_$calc.cif" --fmax 0.02 --steps 300 > "$OUT/relax/${name}_$calc.json" 2> "$W/err.txt" || echo "failed: $name $calc" >&2
   done
 done <<'EOT'
 Cu fcc Cu 3.615
@@ -35,4 +35,4 @@ CaF2 fluorite Ca_F 5.463
 CsCl cscl Cs_Cl 4.123
 SrTiO3 perovskite Sr_Ti_O 3.905
 EOT
-$PY $R/tools/summarize_relax.py $OUT/relax > $OUT/relax_summary.csv && cat $OUT/relax_summary.csv
+"$PY" "$R"/tools/summarize_relax.py "$OUT"/relax > "$OUT"/relax_summary.csv && cat "$OUT"/relax_summary.csv

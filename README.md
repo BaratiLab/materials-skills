@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 14 agent skills" width="100%"></p>
+<p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 27 agent skills" width="100%"></p>
 
-<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a morning of six tasks by voice and text, then a tour of the 14 skills"></a></p>
+<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a morning of six tasks by voice and text, then a tour of the 27 skills"></a></p>
 <p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the 2-minute video</a></b>: a morning with the skills, then a tour of the library<br>
 <sub>Preview runs at 4× speed. Download the <a href="docs/media/ms_full.mp4">full MP4</a>, or the two parts: the <a href="docs/media/ms_cartoon.mp4">cartoon</a> and the <a href="docs/media/ms_launch.mp4">library tour</a>.</sub></p>
 
@@ -15,12 +15,26 @@
 **Materials Skills**
 
 Agent skills that take a materials project from question to shortlist, built around papers from the
-[Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Crystals, alloys, additive-manufacturing processes, catalyst surfaces and porous materials share one spine.
+[Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Crystals, alloys, polymers, additive-manufacturing processes, catalyst surfaces, porous materials, molecular simulation and electronic structure share one spine.
 Each skill is a folder with instructions the agent follows and **tested scripts that do the numbers**. The agent orchestrates, the scripts compute, and every result comes with the check that backs it.
 The papers' learned models stay in the papers' own repositories; these skills are the deterministic layer around them: structure parsing and validation, process-window physics, phase-formation rules, leakage-free splits, baselines,
 relaxation and adsorption with a stated calculator, and bookkeeping. The skills follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
 
-**10 of the 14 skills (🔬)** package preprints from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Each comes with a step-by-step tutorial whose outputs were captured from the skill's own commands.
+**23 of the 27 skills (🔬)** package preprints from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University. Each comes with a step-by-step tutorial whose outputs were captured from the skill's own commands.
+
+## Try it in a minute
+
+No install beyond Python 3. Four skills, four questions:
+
+```bash
+git clone https://github.com/BaratiLab/materials-skills.git && cd materials-skills
+python skills/catalyst-screening/scripts/screen.py orr --g-oh 0.8            # ORR limiting potential and overpotential from dG_OH
+python skills/alloy-design/scripts/alloy.py descriptors CoCrFeMnNi             # VEC, size mismatch, mixing entropy, phase rules
+python skills/xc-functional-check/scripts/xc.py constraints --form revpbe      # revPBE breaks the Lieb-Oxford bound at s = 3.22
+python skills/water-model-validation/scripts/water.py reference                # experimental water properties at 298.15 K, with sources
+```
+
+Then ask your agent in plain language, for example *"Screen these surfaces for CO2 reduction and nudge the near misses"* or *"Is my force field stable in MD, not just accurate?"*. The agent picks the skill, runs its scripts and reports the numbers with the check that backs them.
 
 ## The pipeline
 
@@ -28,7 +42,7 @@ relaxation and adsorption with a stated calculator, and bookkeeping. The skills 
 crystal    scope -> generate -> triage -> relax -> predict -> report
 alloy      scope -> generate -> triage -> predict -> process -> report
 process    scope -> generate -> triage -> validate -> report
-catalyst   scope -> generate -> relax -> adsorb -> validate -> report
+catalyst   scope -> generate -> relax -> adsorb -> validate -> report     (catalyst-screening applies the reaction windows at validate)
 porous     scope -> generate -> triage -> pores -> validate -> report
 ```
 
@@ -46,7 +60,7 @@ porous     scope -> generate -> triage -> pores -> validate -> report
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
 <tr><td><img src="docs/icons/materials-pipeline.svg" width="80" alt=""></td><td><a href="skills/materials-pipeline"><b><code>materials-pipeline</code></b></a></td><td>Start a project, collect outputs, gate candidates, advance stages, write the report</td><td>Orchestrates the skills below</td></tr>
-<tr><td><img src="docs/icons/materials-literature-rag.svg" width="80" alt=""></td><td><a href="skills/materials-literature-rag"><b><code>materials-literature-rag</code></b></a> 🔬</td><td>Page-cited answers from your own PDF library, plus the lab&#x27;s materials reading list (33 papers)</td><td><a href="https://arxiv.org/abs/2406.00031">AMGPT</a> · <a href="https://arxiv.org/abs/2605.04278">Material Database Agent</a> · <a href="docs/tutorials/materials-literature-rag.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/materials-literature-rag.svg" width="80" alt=""></td><td><a href="skills/materials-literature-rag"><b><code>materials-literature-rag</code></b></a> 🔬</td><td>Page-cited answers from your own PDF library, plus the lab&#x27;s materials reading list (43 papers)</td><td><a href="https://arxiv.org/abs/2406.00031">AMGPT</a> · <a href="https://arxiv.org/abs/2605.04278">Material Database Agent</a> · <a href="docs/tutorials/materials-literature-rag.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/materials-data.svg" width="80" alt=""></td><td><a href="skills/materials-data"><b><code>materials-data</code></b></a></td><td>Matbench tasks, table summary, duplicate-label audit, element and value filters</td><td>Matbench benchmark (Dunn et al. 2020)</td></tr>
 <tr><td><img src="docs/icons/materials-eval.svg" width="80" alt=""></td><td><a href="skills/materials-eval"><b><code>materials-eval</code></b></a></td><td>Metrics against the mean baseline, paired bootstrap, generator validity, uniqueness and novelty, CIF folders</td><td>Benchmark and generator metrics</td></tr>
 </table>
@@ -60,6 +74,7 @@ porous     scope -> generate -> triage -> pores -> validate -> report
 <tr><td><img src="docs/icons/mof-design.svg" width="80" alt=""></td><td><a href="skills/mof-design"><b><code>mof-design</code></b></a> 🔬</td><td>Density, void fraction, largest cavity and pore-limiting diameter from a CIF</td><td><a href="https://arxiv.org/abs/2506.00198">MOFGPT</a> · <a href="https://arxiv.org/abs/2210.14188">MOFormer</a> · <a href="docs/tutorials/mof-design.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/polymer-design.svg" width="80" alt=""></td><td><a href="skills/polymer-design"><b><code>polymer-design</code></b></a> 🔬</td><td>Validate repeat units, descriptors, capped oligomers</td><td><a href="https://arxiv.org/abs/2601.16376">Polymer-Agent</a> · <a href="docs/tutorials/polymer-design.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/membrane-nanopore.svg" width="80" alt=""></td><td><a href="skills/membrane-nanopore"><b><code>membrane-nanopore</code></b></a> 🔬</td><td>Carve graphene pores, effective diameter, hydrated-ion sieving, MD flux and rejection</td><td><a href="https://arxiv.org/abs/2101.07399">RL for graphene nanopores</a> · <a href="docs/tutorials/membrane-nanopore.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/polymer-property-ml.svg" width="80" alt=""></td><td><a href="skills/polymer-property-ml"><b><code>polymer-property-ml</code></b></a> 🔬</td><td>TransPolymer inputs: chemistry-aware tokens, &#x27;SMILES$descriptor&#x27; sequences, atom-rotation augmentation, polymer-grouped splits, leakage audit, fingerprint baselines</td><td><a href="https://arxiv.org/abs/2209.01307">TransPolymer</a> · <a href="docs/tutorials/polymer-property-ml.md">tutorial</a></td></tr>
 </table>
 
 ### Simulation
@@ -69,6 +84,20 @@ porous     scope -> generate -> triage -> pores -> validate -> report
 <tr><td><img src="docs/icons/simulation-input-lint.svg" width="80" alt=""></td><td><a href="skills/simulation-input-lint"><b><code>simulation-input-lint</code></b></a></td><td>Lint INCAR, KPOINTS, POSCAR and LAMMPS inputs; first converged value of a convergence series</td><td>LLM agents for DFT and MD inputs</td></tr>
 <tr><td><img src="docs/icons/mlip-relaxation.svg" width="80" alt=""></td><td><a href="skills/mlip-relaxation"><b><code>mlip-relaxation</code></b></a> 🔬</td><td>Relax and fit equations of state with EMT or MACE-MP-0, always naming the calculator</td><td><a href="https://arxiv.org/abs/2506.02023">DistMLIP</a> · <a href="docs/tutorials/mlip-relaxation.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/catalyst-adsorption.svg" width="80" alt=""></td><td><a href="skills/catalyst-adsorption"><b><code>catalyst-adsorption</code></b></a> 🔬</td><td>Build slabs, enumerate top, bridge and hollow sites, relax and rank adsorption energies</td><td><a href="https://arxiv.org/abs/2410.16658">Adsorb-Agent</a> · <a href="https://arxiv.org/abs/2603.01311">Catalyst-Agent</a> · <a href="docs/tutorials/catalyst-adsorption.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/catalyst-screening.svg" width="80" alt=""></td><td><a href="skills/catalyst-screening"><b><code>catalyst-screening</code></b></a> 🔬</td><td>ORR, NRR, CO2RR and HER descriptor windows per facet, ORR limiting potential, strain and dopant nudges with a trial log</td><td><a href="https://arxiv.org/abs/2603.01311">Catalyst-Agent</a> · <a href="docs/tutorials/catalyst-screening.md">tutorial</a></td></tr>
+</table>
+
+### Molecular dynamics, electronic structure and microstructure
+
+<table>
+<tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
+<tr><td><img src="docs/icons/polymer-md.svg" width="80" alt=""></td><td><a href="skills/polymer-md"><b><code>polymer-md</code></b></a> 🔬</td><td>Cell size for a target density, convergence gate, Tg from a cooling scan, bulk modulus, grading against references</td><td><a href="https://arxiv.org/abs/2604.02537">PolyJarvis</a> · <a href="docs/tutorials/polymer-md.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/mlff-md-stability.svg" width="80" alt=""></td><td><a href="skills/mlff-md-stability"><b><code>mlff-md-stability</code></b></a> 🔬</td><td>Force-field accuracy plus MD stability time, NVE drift, RDF error and force smoothness</td><td><a href="https://arxiv.org/abs/2506.14850">Beyond Force Metrics</a> · <a href="https://arxiv.org/abs/2303.02216">Denoise pretraining</a> · <a href="https://arxiv.org/abs/2402.15921">Masked pretraining</a> · <a href="https://arxiv.org/abs/2112.03383">GAMD</a> · <a href="docs/tutorials/mlff-md-stability.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/thermal-transport-md.svg" width="80" alt=""></td><td><a href="skills/thermal-transport-md"><b><code>thermal-transport-md</code></b></a> 🔬</td><td>Green-Kubo and NEMD thermal conductivity, interface conductance, size extrapolation, unit conversion</td><td><a href="https://arxiv.org/abs/1811.07336">MoS2 potentials</a> · <a href="https://arxiv.org/abs/2007.05032">Supported MoS2</a> · <a href="https://arxiv.org/abs/1901.02447">MoS2 interfaces</a> · <a href="docs/tutorials/thermal-transport-md.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/water-model-validation.svg" width="80" alt=""></td><td><a href="skills/water-model-validation"><b><code>water-model-validation</code></b></a> 🔬</td><td>Density, compressibility, expansion, finite-size-corrected diffusion and heat of vaporization against experiment</td><td><a href="https://github.com/BaratiLab/Single-Site-Water-AI-Agents">Single-site water agents</a> · <a href="docs/tutorials/water-model-validation.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/ion-nanoconfinement.svg" width="80" alt=""></td><td><a href="skills/ion-nanoconfinement"><b><code>ion-nanoconfinement</code></b></a> 🔬</td><td>Debye length, Poisson-Boltzmann in a charged slit, MD ion profiles as distributions, surrogate-vs-MD divergence</td><td><a href="https://arxiv.org/abs/2304.04896">IonNet</a> · <a href="docs/tutorials/ion-nanoconfinement.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/xc-functional-check.svg" width="80" alt=""></td><td><a href="skills/xc-functional-check"><b><code>xc-functional-check</code></b></a> 🔬</td><td>Exact-constraint checks on exchange forms, per-dataset benchmark errors, normalized ratios to a baseline, split integrity</td><td><a href="https://arxiv.org/abs/2611.13329">Agent-discovered XC functionals</a> · <a href="docs/tutorials/xc-functional-check.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/phase-field.svg" width="80" alt=""></td><td><a href="skills/phase-field"><b><code>phase-field</code></b></a> 🔬</td><td>Cahn-Hilliard phase segregation: spinodal check, simulation, morphology statistics, coarsening exponent, surrogate comparison</td><td><a href="https://arxiv.org/abs/1803.08993">Deep learning phase segregation</a> · <a href="docs/tutorials/phase-field.md">tutorial</a></td></tr>
 </table>
 
 ### Prediction and processing
@@ -77,6 +106,10 @@ porous     scope -> generate -> triage -> pores -> validate -> report
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
 <tr><td><img src="docs/icons/crystal-property-ml.svg" width="80" alt=""></td><td><a href="skills/crystal-property-ml"><b><code>crystal-property-ml</code></b></a> 🔬</td><td>Magpie-style features, chemical-system splits, leakage report, baselines (mean, k-NN, ridge, forest)</td><td><a href="https://arxiv.org/abs/2308.16259">MatInformer</a> · <a href="https://arxiv.org/abs/2205.01893">Crystal Twins</a> · <a href="docs/tutorials/crystal-property-ml.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/additive-manufacturing.svg" width="80" alt=""></td><td><a href="skills/additive-manufacturing"><b><code>additive-manufacturing</code></b></a> 🔬</td><td>Rosenthal melt pool, keyhole and lack-of-fusion flags, power-speed windows, G-code lint</td><td><a href="https://arxiv.org/abs/2510.02567">Agentic AM alloy evaluation</a> · <a href="https://arxiv.org/abs/2201.11662">MeltpoolNet</a> · <a href="docs/tutorials/additive-manufacturing.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/adsorption-energy-ml.svg" width="80" alt=""></td><td><a href="skills/adsorption-energy-ml"><b><code>adsorption-energy-ml</code></b></a> 🔬</td><td>CatBERTa-style text, OC20-style out-of-distribution splits, named site and adsorbate features, grouped baselines with EwT, feature importance, energy-difference check</td><td><a href="https://arxiv.org/abs/2309.00563">CatBERTa</a> · <a href="https://arxiv.org/abs/2401.07408">Multimodal adsorption</a> · <a href="https://arxiv.org/abs/2405.20397">Explainable adsorption</a> · <a href="docs/tutorials/adsorption-energy-ml.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/ionic-liquid-co2.svg" width="80" alt=""></td><td><a href="skills/ionic-liquid-co2"><b><code>ionic-liquid-co2</code></b></a> 🔬</td><td>Cation/anion parsing, solubility units, ion-grouped splits, fingerprint baselines, fragment effects</td><td><a href="https://arxiv.org/abs/2210.01120">CO2 in ionic liquids</a> · <a href="docs/tutorials/ionic-liquid-co2.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/crystal-augmentation.svg" width="80" alt=""></td><td><a href="skills/crystal-augmentation"><b><code>crystal-augmentation</code></b></a> 🔬</td><td>Perturb, rotate, swap, translate, supercell and remove with lineage; structural checks; parent-level leakage audit</td><td><a href="https://arxiv.org/abs/2111.15112">AugLiChem</a> · <a href="docs/tutorials/crystal-augmentation.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/crystal-text.svg" width="80" alt=""></td><td><a href="skills/crystal-text"><b><code>crystal-text</code></b></a> 🔬</td><td>Template crystal descriptions for language models, target-leakage scan, token lengths</td><td><a href="https://arxiv.org/abs/2501.03456">Text to Band Gap</a> · <a href="docs/tutorials/crystal-text.md">tutorial</a></td></tr>
 </table>
 
 ## Install
@@ -91,9 +124,18 @@ npx skills add ./ --list                 # see what's inside without installing
 
 ## Installing groups of skills
 
-Install a whole group by naming its skills, for example "Structures and material classes":
+Install a whole group by naming its skills:
 ```bash
-npx skills add ./ --skill crystal-structure-tools --skill alloy-design --skill mof-design --skill polymer-design --skill membrane-nanopore
+# Run the project and the data
+npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval
+# Structures and material classes
+npx skills add ./ --skill crystal-structure-tools --skill alloy-design --skill mof-design --skill polymer-design --skill membrane-nanopore --skill polymer-property-ml
+# Simulation and catalysis
+npx skills add ./ --skill simulation-input-lint --skill mlip-relaxation --skill catalyst-adsorption --skill catalyst-screening
+# Molecular dynamics, electronic structure and microstructure
+npx skills add ./ --skill polymer-md --skill mlff-md-stability --skill thermal-transport-md --skill water-model-validation --skill ion-nanoconfinement --skill xc-functional-check --skill phase-field
+# Prediction and processing
+npx skills add ./ --skill crystal-property-ml --skill additive-manufacturing --skill adsorption-energy-ml --skill ionic-liquid-co2 --skill crystal-augmentation --skill crystal-text
 ```
 
 Run any skill's tests with `python skills/<skill>/tests/*.py`.
@@ -113,7 +155,15 @@ Everything below was produced by the skills' own commands; `experiments/*.sh` ch
 | 792 equimolar alloys from 11 elements | 84 pass the fcc rule, 451 the bcc rule, 610 the size-mismatch rule alone; the Cantor alloy has VEC 8.0 and delta 1.12% |
 | Process maps, 49 settings each (100-400 W, 400-1600 mm/s) | conduction mode in 5 settings for 316L, 17-4PH and Ti-6Al-4V, 3 for IN718, 18 for AlSi10Mg with the table's absorptivity |
 | CO on eight fcc(111) metals | EMT ranks Ni > Pt > Pd > Cu > Ag > Au; MACE-MP-0 gives -0.06 eV on Ni and -2.09 eV on Pd. The two rankings are uncorrelated (Spearman 0.03) |
+| Catalyst-Agent's ORR log re-screened (227 unmodified facets, 80 oxides) | 19 materials pass the 0.9-1.1 eV *OH window, all of them in the agent's own success list; the agent's 7 other successes reach the window only after strain or doping |
+| Catalyst-Agent's CO2RR log re-screened (46 surfaces, 13 intermetallics, unmodified and modified) | 45 of 46 PASS/FAIL verdicts agree. The exception, In3Y run 3, passes in the log without a stated formation energy; the screen fails a row with a missing descriptor by design |
+| Single-site water model c34, published fresh-run values | density and compressibility pass (-0.2 %, -2.0 %), thermal expansion fails (-47 %); the repository claims no diffusion result, so none is graded |
+| PBE and revPBE exchange against exact constraints | both recover the uniform gas and mu = 0.21951; PBE stays below the Lieb-Oxford bound (max Fx 1.776 at s = 10), revPBE crosses 1.804 at s = 3.22 |
+| Cahn-Hilliard quench, 192 x 192 to t = 1000 | mass conserved exactly, area fraction 0.500; coarsening exponent 0.26 over the last 60 % of the run, still approaching the asymptotic 1/3 |
+| Poisson-Boltzmann, 0.5 M in a 3 nm slit at -0.05 C/m2 | wall potential -29.39 mV against -29.35 mV from Gouy-Chapman for a single wall; Debye length 0.43 nm, so the double layers barely overlap |
 | Crystal flow, 23 cubic binaries | 23 -> 23 -> 23 -> 4 survive a gap >= 3 eV gate; for the 8 held-out compounds with measured gaps the forest underestimates all 8 (MAE 4.5 eV against a 7.3 eV mean baseline, Spearman 0.83) |
+
+<p align="center"><img src="docs/img/fig_catalyst.png" alt="Histogram of 227 *OH adsorption energies from Catalyst-Agent's ORR log with the 0.9 to 1.1 eV window" width="49%"> <img src="docs/img/fig_water.png" alt="Single-site water model c34: density and compressibility within tolerance, thermal expansion 47 percent low" width="49%"></p>
 
 Limits, stated plainly: no DFT or experiment was run here, so the adsorption energies are not validated and the two calculators disagree; the process windows use an analytic model with table properties and are screening aids, not predictions of a build; the alloy rules are
 necessary conditions, not a phase diagram; the composition-only models cannot extrapolate to chemistries that are absent from their training data (the held-out halides show it); and unit-test fixtures are small synthetic examples by design.
@@ -123,14 +173,14 @@ Re-run with [`experiments/README.md`](experiments/README.md).
 
 | Needs | Skills |
 |---|---|
-| nothing (standard library) | `materials-pipeline`, `alloy-design`, `additive-manufacturing`, `simulation-input-lint`, `materials-data` (formula parsing only) |
-| `numpy` | `crystal-structure-tools`, `crystal-property-ml`, `materials-eval`, `membrane-nanopore` |
+| nothing (standard library) | `materials-pipeline`, `alloy-design`, `additive-manufacturing`, `simulation-input-lint`, `materials-data` (formula parsing only), `catalyst-screening` (all but `modify`), `polymer-md`, `thermal-transport-md`, `water-model-validation`, `xc-functional-check` |
+| `numpy` | `crystal-structure-tools`, `crystal-property-ml`, `materials-eval`, `membrane-nanopore`, `adsorption-energy-ml` (text and splits need nothing), `ion-nanoconfinement`, `phase-field`, `mlff-md-stability` |
 | `numpy`, `scipy` | `mof-design` |
-| `ase` (+ `mace-torch` for the machine-learned potential) | `mlip-relaxation`, `catalyst-adsorption` |
+| `ase` (+ `mace-torch` for the machine-learned potential) | `mlip-relaxation`, `catalyst-adsorption`, `crystal-augmentation`, `crystal-text`; `catalyst-screening modify`, `adsorption-energy-ml text`, `mlff-md-stability` trajectories and `smoothness` |
 | `scikit-learn` | random forest and gradient boosting in `crystal-property-ml` (optional) |
-| `rdkit` | `polymer-design` |
+| `rdkit` | `polymer-design`, `polymer-property-ml` (tokenizer and sequences need nothing; baselines also need `numpy`), `ionic-liquid-co2` |
 | `matminer` | `materials-data fetch` (optional) |
-| `spglib` | `crystal-structure-tools symmetry` (optional) |
+| `spglib` | `crystal-structure-tools symmetry`, `crystal-text` space groups (optional) |
 | `pypdf`, `rank_bm25`; optional `sentence-transformers` | `materials-literature-rag` |
 
 Tests that need a missing package print `SKIP` and exit 0, so the stdlib skills can be checked anywhere. The media tools (`tools/make_figures.py`, `make_icons.py`, `make_video.py`, `make_cartoon.py`, `join_videos.py`) additionally need `matplotlib`, `pillow`, `numpy`, `imageio`, `imageio-ffmpeg` and `resvg-py` (or `cairosvg`). The soundtrack is synthesized, so no text-to-speech tool is needed.
@@ -149,6 +199,9 @@ python skills/<skill>/tests/test_*.py        # one skill
 - Screening rules (VEC, size mismatch, keyhole number, lack-of-fusion index, hydrated-ion sieving) are necessary conditions or locating aids. None replaces an experiment or a first-principles calculation.
 - Energies from different calculators are never comparable; every relaxation and adsorption output names its calculator.
 - The reading list holds only papers whose titles and authors were checked against the arXiv listing. Check a paper's page before citing details from it.
+- Every number a SKILL.md attributes to a paper (accuracies, counts, conductivities, descriptor windows) was checked against the paper's arXiv abstract or its public repository; GitHub links point to public repositories.
+- Tutorials say which inputs are synthetic (generated with a known answer so the output can be checked) and which are published values; the published inputs and their sources are listed in [`experiments/data/README.md`](experiments/data/README.md).
+- `adsorption-energy-ml` writes a simplified first-shell version of CatBERTa's text; to run CatBERTa's released checkpoints, generate text with its own code.
 
 ## Repo layout
 

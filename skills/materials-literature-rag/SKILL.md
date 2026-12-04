@@ -16,7 +16,7 @@ science. **You** are the generator and `scripts/litrag.py` is the retriever; eve
    ```
    Text comes from `pdftotext` when installed, otherwise `pypdf`. Chunks are about 220 words with 40 words of overlap and never cross a page, so page citations are exact. Reference lists are dropped. OCR scanned PDFs first.
    No papers yet? `python scripts/litrag.py reading-list --topic "Additive manufacturing"` prints the lab's materials papers with arXiv links (topics: MOFs, Catalysis, Additive manufacturing, Alloys,
-   Crystals and property prediction, Interatomic potentials, Membranes and nanopores, Polymers, 2D materials and thermal transport, Literature and agents). The user downloads what they want.
+   Crystals and property prediction, Interatomic potentials, Membranes and nanopores, Polymers, 2D materials and thermal transport, Porous and sorbent materials, Microstructure and phase-field, Electronic structure, Literature and agents). The user downloads what they want.
 2. **Retrieve, then answer.**
    ```bash
    python scripts/litrag.py query "what laser power gives keyholing in 316L?" --index lib/ --k 5 [--per-doc 2]
