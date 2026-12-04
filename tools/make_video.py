@@ -16,48 +16,82 @@ W, H, FPS = 1920, 1080, 30
 BEAT = 0.5
 NAVY = (11, 18, 32)
 
-CORE_TITLE = '+ 4 workflow skills'
-CORE_SUB = 'project conductor  ·  Matbench data audit  ·  evaluation and bootstrap  ·  simulation-input lint'
 NAME = 'Materials Skills'
-RESEARCH = [  # skill, paper chip, tagline, image
-    ('materials-literature-rag', 'AMGPT · Material Database Agent', 'Page-cited answers from your own materials papers.', None),
-    ('crystal-structure-tools', 'Materials Knowledge Navigation Agent', 'Parse a CIF, check symmetry, distances and charge.', 'fig_pipeline.png'),
-    ('alloy-design', 'AlloyBERT', 'VEC, size mismatch and phase rules for alloy palettes.', 'fig_alloy.png'),
-    ('mof-design', 'MOFGPT · MOFormer', 'Void fraction, largest cavity and pore-limiting diameter.', 'fig_mof.png'),
-    ('polymer-design', 'Polymer-Agent', 'Validate repeat units, descriptors and capped oligomers.', None),
-    ('membrane-nanopore', 'Graphene-nanopore RL', 'Carve pores and test hydrated-ion sieving.', 'fig_membrane.png'),
-    ('crystal-property-ml', 'MatInformer · Crystal Twins', 'Chemical-system splits and baselines you can trust.', 'fig_ml.png'),
-    ('mlip-relaxation', 'DistMLIP', 'Relax with EMT or MACE-MP-0 and name the calculator.', 'fig_relax.png'),
-    ('catalyst-adsorption', 'Adsorb-Agent · Catalyst-Agent', 'Adsorption sites on slabs, relaxed and ranked.', 'fig_adsorption.png'),
-    ('additive-manufacturing', 'Agentic AM alloy evaluation', 'Keyhole, lack-of-fusion and conduction windows from power and speed.', 'fig_am.png'),
-    ('catalyst-screening', 'Catalyst-Agent', 'ORR, NRR, CO2RR and HER windows, with strain and dopant nudges.', 'fig_catalyst.png'),
-    ('adsorption-energy-ml', 'CatBERTa · Multimodal · Explainable', 'Adsorption text, out-of-distribution splits and the baseline to beat.', None),
-    ('polymer-property-ml', 'TransPolymer', 'Polymer tokens, sequences and splits that do not leak.', None),
-    ('polymer-md', 'PolyJarvis', 'Cell size, convergence gate, Tg and modulus, graded.', None),
-    ('mlff-md-stability', 'Beyond Force Metrics', 'Low force error is not stable MD. Measure both.', None),
-    ('thermal-transport-md', 'MoS2 thermal transport', 'Green-Kubo, NEMD and interface conductance, units right.', None),
-    ('water-model-validation', 'Single-site water agents', 'Grade a water model against experiment, property by property.', 'fig_water.png'),
-    ('ion-nanoconfinement', 'IonNet', 'Ion profiles in nanochannels against Poisson-Boltzmann.', 'fig_ions.png'),
-    ('xc-functional-check', 'Agent-discovered XC functionals', 'Exact constraints first, then held-out errors.', 'fig_xc.png'),
-    ('phase-field', 'Deep learning phase segregation', 'Cahn-Hilliard fields and the statistics a surrogate must match.', 'fig_phase.png'),
-    ('ionic-liquid-co2', 'CO2 in ionic liquids', 'Cation and anion bookkeeping, ion-grouped splits.', None),
-    ('crystal-augmentation', 'AugLiChem', 'Augment crystals, keep lineage, audit for leakage.', None),
-    ('crystal-text', 'Text to Band Gap', 'Crystal descriptions for language models, scanned for leaks.', None),
-]
-CORE = ['materials-pipeline', 'materials-data', 'materials-eval', 'simulation-input-lint']
-CATEGORY = {'scope': ('SCOPE', 'scope'), 'generate': ('GENERATE', 'generate'), 'predict': ('PREDICT', 'predict'), 'relax': ('RELAX', 'relax'), 'adsorb': ('ADSORB', 'adsorb'), 'process': ('PROCESS', 'process'), 'validate': ('VALIDATE', 'validate')}
-CAT_OF = {s[0]: s[3] for s in M.SKILLS}  # each skill's area, as on its icon
+sys.path.insert(0, os.path.join(ROOT, "skills", "materials-pipeline", "scripts"))
+import pipeline as PIPE
+from skill_groups import GROUPS
+INFO = {  # skill: (paper chip or None for a workflow skill, tagline, image)
+    'materials-pipeline': (None, 'One candidates table, seven flows, and a reason for every drop.', 'fig_pipeline.png'),
+    'materials-literature-rag': ('AMGPT · Material Database Agent', 'Page-cited answers from your own materials papers.', None),
+    'materials-data': (None, 'Matbench tasks, duplicate labels and filters before any model.', None),
+    'materials-eval': (None, 'The mean baseline, a paired bootstrap and generator scores.', None),
+    'crystal-structure-tools': ('Materials Knowledge Navigation Agent', 'Parse a CIF, check symmetry, distances and charge.', None),
+    'alloy-design': ('AlloyBERT', 'VEC, size mismatch and phase rules for alloy palettes.', 'fig_alloy.png'),
+    'mlip-relaxation': ('DistMLIP', 'Relax with EMT or MACE-MP-0 and name the calculator.', 'fig_relax.png'),
+    'crystal-property-ml': ('MatInformer · Crystal Twins', 'Chemical-system splits and baselines you can trust.', 'fig_ml.png'),
+    'crystal-augmentation': ('AugLiChem', 'Augment crystals, keep lineage, audit for leakage.', None),
+    'crystal-text': ('Text to Band Gap', 'Crystal descriptions for language models, scanned for leaks.', None),
+    'additive-manufacturing': ('Agentic AM alloy evaluation', 'Keyhole, lack-of-fusion and conduction windows from power and speed.', 'fig_am.png'),
+    'catalyst-adsorption': ('Adsorb-Agent · Catalyst-Agent', 'Adsorption sites on slabs, relaxed and ranked.', 'fig_adsorption.png'),
+    'adsorption-energy-ml': ('CatBERTa · Multimodal · Explainable', 'Adsorption text, out-of-distribution splits and the baseline to beat.', None),
+    'catalyst-screening': ('Catalyst-Agent', 'ORR, NRR, CO2RR and HER windows, with strain and dopant nudges.', 'fig_catalyst.png'),
+    'mof-design': ('MOFGPT · MOFormer', 'Void fraction, largest cavity and pore-limiting diameter.', 'fig_mof.png'),
+    'membrane-nanopore': ('Graphene-nanopore RL', 'Carve pores and test hydrated-ion sieving.', 'fig_membrane.png'),
+    'ion-nanoconfinement': ('IonNet', 'Ion profiles in nanochannels against Poisson-Boltzmann.', 'fig_ions.png'),
+    'polymer-design': ('Polymer-Agent', 'Validate repeat units, descriptors and capped oligomers.', None),
+    'polymer-property-ml': ('TransPolymer', 'Polymer tokens, sequences and splits that do not leak.', None),
+    'polymer-md': ('PolyJarvis', 'Cell size, convergence gate, Tg and modulus, graded.', None),
+    'ionic-liquid-co2': ('CO2 in ionic liquids', 'Cation and anion bookkeeping, ion-grouped splits.', None),
+    'simulation-input-lint': (None, 'Lint DFT, MD and G-code inputs before anything runs.', None),
+    'xc-functional-check': ('Agent-discovered XC functionals', 'Exact constraints first, then held-out errors.', 'fig_xc.png'),
+    'mlff-md-stability': ('Beyond Force Metrics', 'Low force error is not stable MD. Measure both.', None),
+    'water-model-validation': ('Single-site water agents', 'Grade a water model against experiment, property by property.', 'fig_water.png'),
+    'thermal-transport-md': ('MoS2 thermal transport', 'Green-Kubo, NEMD and interface conductance, units right.', None),
+    'phase-field': ('Deep learning phase segregation', 'Cahn-Hilliard fields and the statistics a surrogate must match.', 'fig_phase.png'),
+}
+GROUP_COLORS = [('#173eac', '#2159f8'), ('#06748e', '#09a6cc'), ('#bb4609', '#ff650d'), ('#106630', '#189346'), ('#632ebd', '#8e42ff'), ('#92400e', '#f59e0b')]
+ORDER = [(g, k) for g, grp in enumerate(GROUPS) for k in grp[3]]   # (group index, skill) in tour order
+assert sorted(k for _, k in ORDER) == sorted(INFO), "every skill needs a card"
+
+
+def where(skill):
+    """Short 'where this runs' line, from the pipeline itself: the first flow stage it runs, then its trust rung."""
+    if skill == "materials-pipeline": return f"runs all {len(PIPE.FLOWS)} flows"
+    flows = {}
+    for flow, stages in PIPE.FLOWS.items():
+        for stage, sks, _, _ in stages:
+            if skill in sks and stage not in ("scope", "report") and flow not in flows: flows[flow] = stage
+    rung = next((r for r, sks, _ in PIPE.CHECKS if skill in sks), None)
+    if not flows:   # only at scope or report
+        hits = [(fl, st) for fl, stages in PIPE.FLOWS.items() for st, sks, _, _ in stages if skill in sks]
+        if hits:
+            n = len({fl for fl, _ in hits}); gs = " and ".join(sorted({st for _, st in hits}, key=["scope", "report"].index))
+            first = f"{gs} · " + ("every flow" if n == len(PIPE.FLOWS) else f"{n} flows")
+            return first + (f"   |   trust · {rung}" if rung else "")
+    parts = [f"{fl} flow · {st}" for fl, st in flows.items()][:1 if rung else 2] + ([f"trust · {rung}"] if rung else [])
+    more = len(flows) - (1 if rung else 2)
+    return "   |   ".join(parts) + (f"   +{more} flow" + ("s" if more > 1 else "") if more > 0 else "")
+
+
 PER = 3   # beats per skill card (1.5 s)
+GROUP_BEATS = 4   # beats per group title card (2 s)
 VOICE = {'request': 'Will 316L melt in conduction mode at 200 W and 800 mm/s?', 'skills': ['additive-manufacturing'], 'image': 'fig_am.png', 'result': 'Conduction mode, no flag'}
 N_SKILLS = len([d for d in os.listdir(os.path.join(ROOT, 'skills')) if os.path.exists(os.path.join(ROOT, 'skills', d, 'SKILL.md'))])
 N_PAPERS = sum(1 for _ in open(os.path.join(ROOT, 'skills', 'materials-literature-rag', 'references', 'lab_materials_corpus.csv'), encoding='utf-8-sig')) - 1
-STATS = [(str(N_SKILLS), 'skills'), (str(N_PAPERS), 'lab papers indexed'), ('1', 'command to install'), ('0', 'models to run locally')]
+STATS = [(str(N_SKILLS), 'skills'), (str(len(PIPE.FLOWS)), 'discovery flows'), (str(len(PIPE.CHECKS)), 'rungs of trust checks'), (str(N_PAPERS), 'lab papers indexed')]
 URL = 'github.com/BaratiLab/materials-skills/tree/main'
 
-# timeline in beats (0.5 s): title 8, voice 10, one card per research skill, core 15, numbers 12, end 18
-SCENES = [("title", 8), ("voice", 10)] + [(f"skill{i}", PER) for i in range(len(RESEARCH))] + [("core", 15), ("numbers", 12), ("end", 18)]
+# timeline in beats (0.5 s): title 8, voice 10, structure 14, then each group's title card and its skill cards, numbers 12, end 18
+SCENES = [("title", 8), ("voice", 10), ("structure", 14)]
+for _g, _grp in enumerate(GROUPS):
+    SCENES.append((f"group{_g}", GROUP_BEATS))
+    SCENES += [(f"skill{_i}", PER) for _i, (_gg, _) in enumerate(ORDER) if _gg == _g]
+SCENES += [("numbers", 12), ("end", 18)]
 TOTAL = sum(b for _, b in SCENES) * BEAT
-SK_END = 9.0 + len(RESEARCH) * PER * BEAT
+START = {}
+_t = 0.0
+for _n, _b in SCENES: START[_n] = _t; _t += _b * BEAT
+SK_START, SK_END = START["structure"], START["numbers"]
 
 
 def hexrgb(h):
@@ -187,7 +221,7 @@ def scene_title(f, n):
     a = clamp01((f - 22) / 14); dy = (1 - ease_out((f - 22) / 18)) * 40
     put_text(im, NAME, F("Inter-ExtraBold.otf", 104), W / 2, 270 + dy, alpha=a, anchor="c")
     a2 = clamp01((f - 40) / 14)
-    put_text(im, f'{N_SKILLS} agent skills from question to shortlist', F("Inter-Medium.otf", 42), W / 2, 410,
+    put_text(im, f'{N_SKILLS} agent skills: find candidates, then check the tools', F("Inter-Medium.otf", 42), W / 2, 410,
              (203, 213, 225), alpha=a2, anchor="c")
     a3 = clamp01((f - 62) / 14)
     put_text(im, "BARATI FARIMANI LAB  ·  CARNEGIE MELLON UNIVERSITY", F("Inter-SemiBold.otf", 26), W / 2, 490,
@@ -260,10 +294,11 @@ def scene_voice(f, n):
 
 
 def scene_skill(i):
-    skill, paper, tagline, img = RESEARCH[i]
-    cat = CAT_OF[skill]
-    label, area = CATEGORY[cat]
-    dark, light, _ = M.AREAS[area]
+    g, skill = ORDER[i]
+    paper, tagline, img = INFO[skill]
+    half, title = GROUPS[g][0], GROUPS[g][1]
+    dark, light = GROUP_COLORS[g]
+    label = f"{half.upper()}  ·  {title.upper()}"
     pic = None
     if img:
         p = Image.open(os.path.join(IMG, img)).convert("RGBA")
@@ -279,9 +314,12 @@ def scene_skill(i):
         im = background(t + i * 1.5, light, 0.22, 0.5)
         # header
         put_text(im, NAME.upper(), F("Inter-SemiBold.otf", 24), 110, 58, (148, 163, 184))
-        put_text(im, f"{i + 1:02d} / {len(RESEARCH)}", F("Inter-Bold.otf", 30), W - 110 - 120, 52, hexrgb(light))
+        put_text(im, f"{i + 1:02d} / {len(ORDER)}", F("Inter-Bold.otf", 30), W - 110 - 120, 52, hexrgb(light))
         ch = pill(label, F("Inter-Bold.otf", 22), (255, 255, 255), hexrgb(dark) + (255,))
         im.alpha_composite(ch, (110, 120))
+        wp = pill(where(skill), MONO(22), (226, 232, 240), (30, 41, 59, 255))
+        wp.putalpha(wp.getchannel("A").point(lambda v: int(v * clamp01((f - 3) / 6))))
+        im.alpha_composite(wp, (110 + ch.width + 16, 120 + (ch.height - wp.height) // 2))
         # icon pop
         p_ic = ease_back(f / 11)
         paste_center(im, scaled(icon(skill, 300), 0.3 + 0.7 * p_ic), 110 + 130, 380, alpha=clamp01(f / 5))
@@ -290,7 +328,7 @@ def scene_skill(i):
         put_text(im, skill, MONO(52), 110, 560, alpha=a, dx=dx)
         # paper chip
         if f >= 8:
-            cp = pill("Paper: " + paper, F("Inter-SemiBold.otf", 26), (255, 255, 255), hexrgb(light) + (255,))
+            cp = pill(("Paper: " + paper) if paper else "Workflow skill", F("Inter-SemiBold.otf", 26), (255, 255, 255), hexrgb(light) + (255,) if paper else (71, 85, 105, 255))
             cp.putalpha(cp.getchannel("A").point(lambda v: int(v * clamp01((f - 8) / 6))))
             im.alpha_composite(cp, (110, 650))
         # tagline
@@ -317,10 +355,10 @@ def scene_skill(i):
             ic = icon(skill, 340); card.alpha_composite(ic, (450 - 170, 350 - 170))
         paste_center(im, card, cx, cy, alpha=clamp01((f - 2) / 6))
         # progress bar
-        seg = (W - 220) / len(RESEARCH)
+        seg = (W - 220) / len(ORDER)
         d = ImageDraw.Draw(im)
-        for k in range(len(RESEARCH)):
-            col = hexrgb(light) + (255,) if k < i else ((255, 255, 255, 255) if k == i else (71, 85, 105, 255))
+        for k in range(len(ORDER)):
+            col = hexrgb(GROUP_COLORS[ORDER[k][0]][1]) + (255,) if k < i else ((255, 255, 255, 255) if k == i else (71, 85, 105, 255))
             w = seg - 8
             if k == i:
                 w = (seg - 8) * clamp01(f / n * 1.05)
@@ -332,34 +370,73 @@ def scene_skill(i):
     return draw
 
 
-def scene_core(f, n):
+def scene_structure(f, n):
+    """Two questions about every number: Discover (the flows) and Trust (the ladder)."""
     t = f / FPS
-    im = background(t, "#64748b", 0.5, 0.5)
-    put_text(im, CORE_TITLE, F("Inter-ExtraBold.otf", 72), W / 2, 90, alpha=clamp01(f / 10), anchor="c")
-    put_text(im, CORE_SUB, F("Inter-Medium.otf", 32), W / 2, 200, (203, 213, 225), alpha=clamp01((f - 6) / 10), anchor="c")
-    rows = [CORE[i:i + 7] for i in range(0, len(CORE), 7)]
-    size, gapx = 170, 120
-    for r, row in enumerate(rows):
-        x0 = (W - (len(row) * size + (len(row) - 1) * gapx)) / 2
-        for c, s in enumerate(row):
-            k = r * 7 + c
-            p = ease_back((f - 10 - k * 5) / 10)
-            if f < 10 + k * 5:
-                continue
-            bob = 6 * math.sin(t * 3 + k)
-            cx, cy = x0 + c * (size + gapx) + size / 2, 520 + r * 300 + bob
-            paste_center(im, scaled(icon(s, size), 0.3 + 0.7 * p), cx, cy, alpha=clamp01((f - 10 - k * 5) / 5))
-            for j, line in enumerate(wrap(s.replace("-", "- "), MONO(24), 300)):
-                put_text(im, line.replace("- ", "-"), MONO(24), cx, cy + 108 + j * 30, (226, 232, 240),
-                         alpha=clamp01((f - 14 - k * 5) / 6), anchor="c")
+    im = background(t, "#3b82f6", 0.5, 0.35)
+    put_text(im, "Two questions about every number", F("Inter-ExtraBold.otf", 68), W / 2, 70, alpha=clamp01(f / 10), anchor="c")
+    # left: Discover, the seven flows
+    a = clamp01((f - 8) / 10)
+    put_text(im, "DISCOVER", F("Inter-Black.otf", 44), 110, 210, (96, 165, 250), alpha=a)
+    put_text(im, "Is this candidate worth keeping?", F("Inter-SemiBold.otf", 30), 110, 268, (226, 232, 240), alpha=a)
+    for k, (flow, stages) in enumerate(PIPE.FLOWS.items()):
+        st = 14 + k * 4
+        if f < st: continue
+        al = clamp01((f - st) / 6); dx = (1 - ease_out((f - st) / 10)) * -30
+        y = 340 + k * 86
+        put_text(im, flow, MONO(30), 110, y + 6, (148, 163, 184), alpha=al, dx=dx)
+        x = 290
+        for q, (stage, _, _, _) in enumerate(stages):
+            c = pill(stage, F("Inter-SemiBold.otf", 22), (255, 255, 255), (30, 64, 175, 255) if stage not in ("scope", "report") else (51, 65, 85, 255), (14, 8))
+            c.putalpha(c.getchannel("A").point(lambda v, al=al: int(v * al)))
+            im.alpha_composite(c, (int(x + dx), y))
+            x += c.width + 10
+    # right: Trust, the ladder drawn bottom-up
+    a = clamp01((f - 40) / 10)
+    put_text(im, "TRUST", F("Inter-Black.otf", 44), 1290, 210, (251, 191, 36), alpha=a)
+    put_text(im, "Can the tool behind it be trusted?", F("Inter-SemiBold.otf", 30), 1290, 268, (226, 232, 240), alpha=a)
+    d = ImageDraw.Draw(im)
+    for k, (rung, sks, _) in enumerate(PIPE.CHECKS):
+        st = 46 + k * 5
+        if f < st: continue
+        al = clamp01((f - st) / 6); rise = (1 - ease_out((f - st) / 10)) * 30
+        y = 340 + (len(PIPE.CHECKS) - 1 - k) * 98 + rise
+        d.rounded_rectangle((1290, y, 1810, y + 78), 14, fill=(146, 64, 14, int(255 * al)))
+        put_text(im, f"{k + 1}  {rung}", F("Inter-Bold.otf", 30), 1312, y + 8, (255, 255, 255), alpha=al)
+        put_text(im, f"{len(sks)} skill" + ("s" if len(sks) > 1 else ""), F("Inter-Medium.otf", 22), 1312, y + 46, (253, 230, 138), alpha=al)
     return im
+
+
+def scene_group(g):
+    half, title, blurb, skills = GROUPS[g]
+    dark, light = GROUP_COLORS[g]
+
+    def draw(f, n):
+        t = f / FPS
+        im = background(t + g, light, 0.5, 0.45)
+        put_text(im, half.upper(), F("Inter-Black.otf", 34), W / 2, 200, hexrgb(light), alpha=clamp01(f / 6), anchor="c")
+        a = clamp01((f - 2) / 8); dy = (1 - ease_out((f - 2) / 12)) * 30
+        put_text(im, title, F("Inter-ExtraBold.otf", 84), W / 2, 260 + dy, alpha=a, anchor="c")
+        for k, line in enumerate(wrap(blurb.replace("`", ""), F("Inter-Medium.otf", 34), 1300)):
+            put_text(im, line, F("Inter-Medium.otf", 34), W / 2, 400 + k * 48, (203, 213, 225), alpha=clamp01((f - 8) / 10), anchor="c")
+        size, gap = 150, 50
+        x0 = (W - (len(skills) * size + (len(skills) - 1) * gap)) / 2
+        for k, sk in enumerate(skills):
+            st = 10 + k * 3
+            if f < st: continue
+            p = ease_back((f - st) / 10)
+            paste_center(im, scaled(icon(sk, size), 0.3 + 0.7 * p), x0 + k * (size + gap) + size / 2, 720, alpha=clamp01((f - st) / 5))
+        if f < 3:
+            im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(90 * (1 - f / 3)))))
+        return im
+    return draw
 
 
 def scene_numbers(f, n):
     t = f / FPS
     im = background(t, "#8b5cf6", 0.5, 0.5)
     stats = STATS
-    put_text(im, 'Materials discovery, on demand.', F("Inter-ExtraBold.otf", 68), W / 2, 150, alpha=clamp01(f / 10), anchor="c")
+    put_text(im, 'Find the candidates. Trust the numbers.', F("Inter-ExtraBold.otf", 68), W / 2, 150, alpha=clamp01(f / 10), anchor="c")
     for k, (num, lab) in enumerate(stats):
         st = 12 + k * 18
         if f < st:
@@ -399,7 +476,9 @@ def scene_end(f, n):
 def drawer(name):
     if name.startswith("skill"):
         return scene_skill(int(name[5:]))
-    return {"title": scene_title, "voice": scene_voice, "core": scene_core, "numbers": scene_numbers, "end": scene_end}[name]
+    if name.startswith("group"):
+        return scene_group(int(name[5:]))
+    return {"title": scene_title, "voice": scene_voice, "structure": scene_structure, "numbers": scene_numbers, "end": scene_end}[name]
 
 
 # ------------------------------------------------------------------------------------------------
@@ -442,20 +521,21 @@ def soundtrack(path, seconds=TOTAL, sr=44100):
             pad *= np.minimum(1, pl / 0.4) * np.minimum(1, (4.0 - pl) / 0.6) * 0.045
             add(pad, st)
         # arpeggio 16ths during the skill section
-        if 9.0 <= st < SK_END or SK_END + 7.5 <= st < seconds - 9:
+        if SK_START <= st < SK_END or SK_END + 1.0 <= st < seconds - 9:
             for q in range(4):
                 m = ch[(b * 4 + q) % 3] + 12
                 al = np.arange(int(beat / 4 * sr)) / sr
                 add(np.sin(2 * np.pi * hz(m) * al) * env(beat / 4, 0.05) * 0.06, st + q * beat / 4)
     # riser into the skill section and into the end card
-    for s0, s1 in ((7.0, 9.0), (seconds - 11.0, seconds - 9.0)):
+    for s0, s1 in ((SK_START - 2.0, SK_START), (seconds - 11.0, seconds - 9.0)):
         rl = np.arange(int((s1 - s0) * sr)) / sr
         noise = rng.standard_normal(len(rl)) * (rl / rl[-1]) ** 2 * 0.12
         sweep = np.sin(2 * np.pi * (200 * rl + 400 * rl ** 2 / (s1 - s0))) * (rl / rl[-1]) ** 2 * 0.05
         add(noise + sweep, s0)
-    for i in range(len(RESEARCH)):   # tick on each skill cut
-        tl = np.arange(int(0.06 * sr)) / sr
-        add(np.sin(2 * np.pi * 1760 * tl) * env(0.06, 0.015) * 0.12, 9.0 + i * PER * BEAT)
+    tl = np.arange(int(0.06 * sr)) / sr
+    for name, st0 in START.items():   # tick on each skill cut, a lower one on each group card
+        if name.startswith("skill"): add(np.sin(2 * np.pi * 1760 * tl) * env(0.06, 0.015) * 0.12, st0)
+        elif name.startswith("group"): add(np.sin(2 * np.pi * 880 * tl) * env(0.06, 0.02) * 0.16, st0)
     out *= np.minimum(1, (seconds - t) / 2.5)
     out = np.tanh(out * 1.4) / np.tanh(1.4)
     out = (out / max(1e-9, np.abs(out).max()) * 0.85 * 32767).astype(np.int16)

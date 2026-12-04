@@ -21,5 +21,11 @@ for flow, stages in P.FLOWS.items():
 for rung, ks, _ in P.CHECKS:
     check(f"README ladder lists the {rung} rung with its skills", re.search(rf"^{re.escape(rung)}\s+{re.escape(', '.join(ks))}$", readme, re.M) is not None)
 listed = re.findall(r'<td><a href="skills/([a-z0-9-]+)"><b>', readme)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from skill_groups import GROUPS, heading
+check("the shared groups hold every skill exactly once", sorted(k for g in GROUPS for k in g[3]) == skills)
+heads = re.findall(r"^### (.+)$", readme[readme.index("## What's inside"):readme.index("## Install")], re.M)
+check("README groups follow tools/skill_groups.py, in order", heads == [heading(h, t) for h, t, _, _ in GROUPS])
+check("README tables list the skills in the group order", listed == [k for g in GROUPS for k in g[3]])
 check("README skill tables list each skill exactly once", sorted(listed) == skills)
 print(f"\n{ok} coherence checks passed")

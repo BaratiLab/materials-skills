@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 27 agent skills" width="100%"></p>
 
 <p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a morning of six tasks by voice and text, then a tour of the 27 skills"></a></p>
-<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the 2-minute video</a></b>: a morning with the skills, then a tour of the library<br>
+<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the 2½-minute video</a></b>: a morning with the skills, then a tour of the library<br>
 <sub>Preview runs at 4× speed. Download the <a href="docs/media/ms_full.mp4">full MP4</a>, or the two parts: the <a href="docs/media/ms_cartoon.mp4">cartoon</a> and the <a href="docs/media/ms_launch.mp4">library tour</a>.</sub></p>
 
 <p align="center">
@@ -260,7 +260,7 @@ skills/<skill-name>/
 └── references/       # tables and data loaded on demand (some skills)
 _template/            # starter skill (ignored by the installer)
 tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
-tools/                # make_fit_sections.py writes each SKILL.md's 'Where this fits'; make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py regenerate all media
+tools/                # skill_groups.py holds the Discover/Trust groups (README and video); make_fit_sections.py writes each SKILL.md's 'Where this fits'; make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py regenerate all media
 experiments/          # shell scripts that run the real experiments with the skills' commands
 docs/                 # website: use cases, tutorials, videos, icons, figures, recorded results, media (GitHub Pages)
 ```

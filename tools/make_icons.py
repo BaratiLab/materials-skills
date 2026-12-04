@@ -63,7 +63,7 @@ def write_banner():
 <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#134e4a"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern></defs>
 <rect width="1200" height="340" rx="24" fill="url(#g)"/><rect width="1200" height="340" rx="24" fill="url(#grid)"/>
 <text x="46" y="98" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#fff">Materials Skills</text>
-<text x="46" y="146" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#cbd5e1">{len(SKILLS)} agent skills and one pipeline: crystals, alloys, polymers, processes and surfaces, with tested scripts that do the numbers</text>
+<text x="46" y="146" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#cbd5e1">{len(SKILLS)} agent skills: discovery flows that find candidates, checks that test the tools</text>
 <text x="46" y="188" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8">Built around Barati Farimani Lab papers, Carnegie Mellon University</text>
 {tiles}</svg>'''
     os.makedirs(IMG, exist_ok=True); open(os.path.join(IMG, "banner.svg"), "w").write(svg)
