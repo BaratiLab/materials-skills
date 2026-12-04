@@ -38,7 +38,15 @@ The description decides whether the skill fires. Put the *when* in it: task verb
 - **Show the output format**: a short example of what "done" looks like.
 - Keep `SKILL.md` under ~500 lines.
 
-## 5. Test
+## 5. Give it a place
+
+Every skill either runs a stage of a discovery flow or checks a rung of the trust ladder, or both.
+1. Add it to `FLOWS` or `CHECKS` in `skills/materials-pipeline/scripts/pipeline.py`. If it fills a stage, name the column it emits as that stage's required column.
+2. Run `python tools/make_fit_sections.py`. This writes the "Where this fits" section of every SKILL.md.
+
+`tests/test_coherence.py` fails until both steps are done.
+
+## 6. Test
 
 ```bash
 npx skills add ./ --skill my-new-skill -a claude-code   # install locally
@@ -47,6 +55,6 @@ python skills/my-new-skill/scripts/*.py --help        # scripts run standalone
 
 Then try 3 prompts: one obvious, one phrased oddly, one that should *not* trigger the skill. Fix the description until all three behave.
 
-## 6. Submit
+## 7. Submit
 
-Open a PR. Add a row to the README table, with the paper link if the skill packages a paper.
+Open a PR. Add a row to the README table for its group (Discover or Trust), with the paper link if the skill packages a paper, and run `python tests/run_all.py`.

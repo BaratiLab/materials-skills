@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Materials project tracker: one candidates table, one ledger, stage gates, a funnel and a report (stdlib only).
 
-  stages   python pipeline.py stages [crystal|alloy|process|catalyst|porous]   the flow and which skill runs each stage
+  stages   python pipeline.py stages [crystal|alloy|process|catalyst|porous|polymer|solvent]   the flow and which skill runs each stage
+  checks   python pipeline.py checks                                        the trust ladder: which skill checks each layer under the numbers
   init     python pipeline.py init DIR --name NAME --target "TARGET" --modality crystal
   add      python pipeline.py add DIR --file cands.csv --col formula [--source "prototype enumeration"] [--stage generate]
   record   python pipeline.py record DIR --stage triage --file results.csv --key formula [--cols density_g_cm3,vec] [--rename file=id]
@@ -25,7 +26,7 @@ FLOWS = {
         ("generate", ["crystal-structure-tools", "alloy-design"], [], "Enumerate prototypes and substitutions, or import structures from your generator or a database."),
         ("triage", ["crystal-structure-tools", "materials-eval"], ["density_g_cm3"], "Parse, check overlaps, charge balance and symmetry. Score the generator for validity, uniqueness and novelty."),
         ("relax", ["mlip-relaxation", "simulation-input-lint"], ["energy_per_atom_eV"], "Relax with a universal potential, fit an equation of state, and lint the DFT inputs for the survivors."),
-        ("predict", ["crystal-property-ml", "materials-eval"], ["pred_value"], "Predict the target property on a split that matches the deployment, with a baseline and a paired comparison."),
+        ("predict", ["crystal-property-ml", "crystal-augmentation", "crystal-text", "materials-eval"], ["pred_value"], "Predict the target property on a split that matches the deployment, with a baseline and a paired comparison. Augmented copies and text descriptions stay on their parent's side of the split."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance, caveats and the DFT or experiments that would confirm it."),
     ],
     "alloy": [
@@ -44,10 +45,11 @@ FLOWS = {
         ("report", ["materials-literature-rag"], [], "Write the window and the print plan with caveats."),
     ],
     "catalyst": [
-        ("scope", ["materials-literature-rag"], [], "State the reaction, the intermediate and the metal palette."),
+        ("scope", ["materials-literature-rag", "catalyst-screening"], [], "State the reaction, its descriptor windows and the metal palette."),
         ("generate", ["catalyst-adsorption", "crystal-structure-tools"], [], "Build the surfaces and list adsorption sites."),
         ("relax", ["mlip-relaxation", "simulation-input-lint"], ["energy_per_atom_eV"], "Relax the bulk and check lattice constants against experiment."),
-        ("adsorb", ["catalyst-adsorption"], ["e_ads_eV"], "Compute adsorption energies at every site and classify the final geometry."),
+        ("adsorb", ["catalyst-adsorption", "adsorption-energy-ml"], ["e_ads_eV"], "Compute adsorption energies at every site and classify the final geometry, or predict them with a model checked on an out-of-distribution split."),
+        ("screen", ["catalyst-screening"], ["distance_to_window_eV"], "Apply the reaction's descriptor windows per facet; nudge near misses with strain or dopants and log every trial."),
         ("validate", ["simulation-input-lint", "materials-eval"], ["e_ads_dft_eV"], "Re-compute the best sites with DFT, using linted inputs, and compare to the potential."),
         ("report", ["materials-literature-rag"], [], "Write the ranking with provenance and caveats."),
     ],
@@ -55,11 +57,35 @@ FLOWS = {
         ("scope", ["materials-literature-rag", "materials-data"], [], "State the guest molecule or ion and the separation target."),
         ("generate", ["mof-design", "crystal-structure-tools"], [], "Collect or generate frameworks; prepare CIFs."),
         ("triage", ["crystal-structure-tools", "materials-eval"], ["density_g_cm3"], "Check structural validity, uniqueness and novelty."),
-        ("pores", ["mof-design", "membrane-nanopore"], ["lcd_A"], "Compute pore sizes and void fraction, and compare to the guest's size and hydrated size."),
+        ("pores", ["mof-design", "membrane-nanopore", "ion-nanoconfinement"], ["lcd_A"], "Compute pore sizes and void fraction, compare to the guest's size and hydrated size, and for ions in charged pores check the Debye length against the pore width."),
         ("validate", ["simulation-input-lint", "mlip-relaxation"], ["energy_per_atom_eV"], "Relax the survivors and lint the inputs for adsorption or transport simulations."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
     ],
+    "polymer": [
+        ("scope", ["materials-literature-rag", "polymer-property-ml"], [], "State the property and target; pick the matching TransPolymer benchmark or your own data."),
+        ("generate", ["polymer-design"], [], "List candidate repeat units with two '*' attachment points."),
+        ("triage", ["polymer-design"], ["mass_per_unit"], "Validate each repeat unit and compute descriptors; invalid units are dropped."),
+        ("predict", ["polymer-property-ml", "materials-eval"], ["pred_value"], "Predict the property on a polymer-grouped split, with a fingerprint baseline and a leakage audit."),
+        ("simulate", ["polymer-md", "mlff-md-stability"], ["tg_K"], "Build the cell, run MD, gate convergence, extract Tg and density and grade them against references. A machine-learned force field must pass the stability checks first."),
+        ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
+    ],
+    "solvent": [
+        ("scope", ["materials-literature-rag"], [], "State the gas, the temperature and pressure range and the solubility unit."),
+        ("generate", ["ionic-liquid-co2"], [], "List cation-anion pairs as dot-separated SMILES."),
+        ("triage", ["ionic-liquid-co2"], ["molar_mass_g_mol"], "Parse each pair into cation and anion and check charge neutrality."),
+        ("predict", ["ionic-liquid-co2", "materials-eval"], ["pred_value"], "Predict solubility on an ion-grouped split against a fingerprint baseline; read fragment effects as hypotheses."),
+        ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
+    ],
 }
+# The flows find candidates. The ladder checks the tools those candidates were scored with, from the inputs up to the models.
+CHECKS = [
+    ("inputs", ["simulation-input-lint"], "Are the DFT, MD and G-code inputs consistent with the task before anything runs?"),
+    ("functional", ["xc-functional-check"], "Does the exchange-correlation functional obey the exact constraints, and does it beat its baseline on every benchmark split?"),
+    ("force field", ["mlff-md-stability", "mlip-relaxation"], "Is the potential named, and does a machine-learned one stay stable in MD, not only accurate on forces?"),
+    ("simulated properties", ["water-model-validation", "thermal-transport-md", "ion-nanoconfinement", "polymer-md", "phase-field"], "Do MD and continuum results match experiment or theory, with units and finite-size corrections right?"),
+    ("data", ["materials-data", "crystal-augmentation"], "Are there duplicate labels, and do augmented copies stay with their parent?"),
+    ("models", ["materials-eval", "crystal-property-ml", "crystal-text", "adsorption-energy-ml", "polymer-property-ml", "ionic-liquid-co2"], "Is the split grouped the way the model will be used, is there a baseline, and does the gain survive a paired test?"),
+]
 OPS = {">=": operator.ge, "<=": operator.le, "==": operator.eq, "!=": operator.ne, ">": operator.gt, "<": operator.lt}
 FIXED = ["id", "modality", "representation", "source", "status", "dropped_at", "drop_reason"]
 
@@ -263,7 +289,8 @@ def report(d, top=10, by=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("stages"); s.add_argument("modality", nargs="?")
+    s = sub.add_parser("stages"); s.add_argument("modality", nargs="?", choices=sorted(FLOWS))
+    sub.add_parser("checks")
     s = sub.add_parser("init"); s.add_argument("dir"); s.add_argument("--name", required=True); s.add_argument("--target", required=True); s.add_argument("--modality", required=True)
     s = sub.add_parser("add"); s.add_argument("dir"); s.add_argument("--file", required=True); s.add_argument("--col", required=True); s.add_argument("--source", default=""); s.add_argument("--stage", default="generate")
     s = sub.add_parser("record"); s.add_argument("dir"); s.add_argument("--stage", required=True); s.add_argument("--file", required=True); s.add_argument("--key", required=True); s.add_argument("--cols"); s.add_argument("--rename", help="old=new,old2=new2 : rename columns on the way in")
@@ -277,6 +304,9 @@ def main():
     if a.cmd == "stages":
         for m in ([a.modality] if a.modality else FLOWS):
             print(f"\n{m}:"); [print(f"  {i}. {s[0]:9s} -> {', '.join(s[1])}\n       {s[3]}") for i, s in enumerate(FLOWS[m], 1)]
+    elif a.cmd == "checks":
+        print("Trust ladder, from the inputs up to the models:")
+        for i, (rung, sks, q) in enumerate(CHECKS, 1): print(f"  {i}. {rung:20s} -> {', '.join(sks)}\n       {q}")
     elif a.cmd == "init": print(json.dumps(init(a.dir, a.name, a.target, a.modality)))
     elif a.cmd == "add": print(json.dumps(add(a.dir, a.file, a.col, a.source, a.stage)))
     elif a.cmd == "record": print(json.dumps(record(a.dir, a.stage, a.file, a.key, a.cols.split(",") if a.cols else None, dict(x.split("=") for x in a.rename.split(",")) if a.rename else None)))
@@ -293,6 +323,7 @@ def main():
 
 if __name__ == "__main__":
     try: main()
+    except ImportError as e: sys.exit(f"error: this command needs the package {e.name or e}: pip install {(e.name or str(e)).replace('_', '-')}")
     except (ValueError, OSError) as e: sys.exit(f"error: {e}")
     except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
     except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")

@@ -15,9 +15,13 @@ def wcsv(path, rows):
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
 check("every flow starts with scope and ends with report", all(n[0] == "scope" and n[-1] == "report" for n in map(P.names, P.FLOWS)))
-check("there are five flows", sorted(P.FLOWS) == ["alloy", "catalyst", "crystal", "porous", "process"])
+check("there are seven flows", sorted(P.FLOWS) == ["alloy", "catalyst", "crystal", "polymer", "porous", "process", "solvent"])
 check("every flow stage points at skills that exist", all(os.path.isdir(os.path.join(os.path.dirname(__file__), "..", "..", sk)) for m in P.FLOWS for _, sks, _, _ in P.FLOWS[m] for sk in sks))
-check("required columns are names the skills actually emit", {c for m in P.FLOWS for _, _, req, _ in P.FLOWS[m] for c in req} <= {"density_g_cm3", "energy_per_atom_eV", "pred_value", "vec", "delta_pct", "regime", "width_um", "e_ads_eV", "e_ads_dft_eV", "lcd_A"})
+check("required columns are names the skills actually emit", {c for m in P.FLOWS for _, _, req, _ in P.FLOWS[m] for c in req} <= {"density_g_cm3", "energy_per_atom_eV", "pred_value", "vec", "delta_pct", "regime", "width_um", "e_ads_eV", "e_ads_dft_eV", "lcd_A", "distance_to_window_eV", "mass_per_unit", "tg_K", "molar_mass_g_mol"})
+SKILLS = os.path.join(os.path.dirname(__file__), "..", "..")
+check("every trust-ladder rung points at skills that exist", all(os.path.isdir(os.path.join(SKILLS, sk)) for _, sks, _ in P.CHECKS for sk in sks))
+check("every skill in the suite has a place in a flow or on the trust ladder", {d for d in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, d))} - {"materials-pipeline"} <= {sk for m in P.FLOWS.values() for _, sks, _, _ in m for sk in sks} | {sk for _, sks, _ in P.CHECKS for sk in sks})
+check("catalyst flow screens against reaction windows after adsorption", P.names("catalyst").index("screen") == P.names("catalyst").index("adsorb") + 1)
 
 with tempfile.TemporaryDirectory() as t:
     d, p = os.path.join(t, "proj"), lambda n: os.path.join(t, n)
