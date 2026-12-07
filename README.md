@@ -1,47 +1,31 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 29 agent skills" width="100%"></p>
 
-# Materials Skills
-
-**Agent skills for materials discovery.** Tell your AI agent what you want to find (a crystal, an alloy, a catalyst, a polymer) and these skills run the real calculations, check the results and keep a record of why each candidate was kept or dropped.
-
-They come from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University: **23 of the 29 (🔬)** package lab papers. Every skill has a step-by-step tutorial. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
+<p align="center"><a href="docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 29 skills"></a></p>
+<p align="center"><b><a href="docs/videos.md">▶ Watch the video (2:15)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library.<br><sub>Preview runs at 4× speed. <a href="docs/media/ms_full.mp4">Full MP4</a>.</sub></p>
 
 <p align="center">
-<a href="#get-started"><b>Get started</b></a> ·
+<a href="docs/index.md"><b>Tutorials</b></a> ·
+<a href="docs/videos.md">Video</a> ·
+<a href="#install">Install</a> ·
 <a href="#what-do-you-want-to-do">What do you want to do?</a> ·
 <a href="#whats-inside">All 29 skills</a> ·
-<a href="docs/index.md">Tutorials</a> ·
-<a href="docs/videos.md">Watch the 2-minute video</a>
+<a href="docs/use-cases.md">Which skill do I need?</a>
 </p>
 
-## Get started
+**Materials Skills** gives an AI agent the working habits of a materials scientist. Tell it what you want to find and it runs the real calculations, checks the results and keeps a record of why each candidate was kept or dropped. It covers jobs such as:
+- finding alloys that form a single phase, and the settings to print them;
+- checking whether a predicted crystal is stable or will decompose;
+- screening catalyst surfaces for CO2 reduction;
+- measuring the pores of a MOF, or choosing a nanopore that blocks an ion;
+- judging whether a force field, functional or water model can be trusted.
 
-You need Python 3. Some skills use extra packages; they tell you which one if it is missing ([details](docs/dependencies.md)).
+Each skill is a folder with instructions the agent follows and **tested scripts that do the numbers**: the agent orchestrates, the scripts compute, and every result comes with the check behind it. The skills come from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University: **23 of the 29 (🔬)** package lab papers, and every skill has a step-by-step tutorial. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and any agent that reads it.
 
-**1. Install the skills into your agent**
+### How it works
 
-```bash
-npx skills add BaratiLab/materials-skills --all
-```
-
-Prefer a few? `npx skills add BaratiLab/materials-skills --list` shows what is inside, and `npx skills add BaratiLab/materials-skills --skill alloy-design --skill catalyst-screening` installs just those.
-
-**2. Ask in plain language**
-
-> *"Which equimolar alloys from Co, Cr, Fe, Mn, Ni and Cu should form a single fcc phase?"*
-> *"Screen these surfaces for CO2 reduction and nudge the near misses."*
-> *"Is my machine-learned force field stable in MD, not just accurate on forces?"*
-
-The agent picks the skill, runs its scripts and reports the numbers together with the check behind them. The scripts do the arithmetic; the agent never does it by hand.
-
-**Or try one without an agent**
-
-```bash
-python skills/alloy-design/scripts/alloy.py descriptors CoCrFeMnNi             # VEC, size mismatch, mixing entropy, phase rules
-python skills/catalyst-screening/scripts/screen.py orr --g-oh 0.8              # ORR limiting potential and overpotential
-python skills/xc-functional-check/scripts/xc.py constraints --form revpbe      # revPBE breaks the Lieb-Oxford bound at s = 3.22
-python skills/water-model-validation/scripts/water.py reference                # experimental water properties at 298.15 K, with sources
-```
+| ① Install | ② Ask in plain language | ③ Get checked results |
+|---|---|---|
+| `npx skills add BaratiLab/materials-skills --all` | *"Which equimolar alloys from Co, Cr, Fe, Mn, Ni and Cu should form a single fcc phase?"* | The agent picks the skill, runs its scripts and reports the numbers with the check behind them. A project keeps a ledger of every candidate. |
 
 ## What do you want to do?
 
@@ -146,6 +130,48 @@ The `simulator` flow and the lower rungs of the trust ladder: inputs, functional
 <tr><td><img src="docs/icons/phase-field.svg" width="80" alt=""></td><td><a href="skills/phase-field"><b><code>phase-field</code></b></a> 🔬</td><td>Cahn-Hilliard phase segregation: spinodal check, simulation, morphology statistics, coarsening exponent, surrogate comparison</td><td><a href="https://arxiv.org/abs/1803.08993">Deep learning phase segregation</a> · <a href="docs/tutorials/phase-field.md">tutorial</a></td></tr>
 </table>
 
+## Install
+
+You need Python 3. Some skills use extra packages; they tell you which one if it is missing ([details](docs/dependencies.md)).
+
+```bash
+# Every skill
+npx skills add BaratiLab/materials-skills --all
+
+# Pick skills interactively, or see what is inside without installing
+npx skills add BaratiLab/materials-skills
+npx skills add BaratiLab/materials-skills --list
+
+# One or a few skills
+npx skills add BaratiLab/materials-skills --skill alloy-design --skill catalyst-screening
+```
+
+To install a whole group from [What's inside](#whats-inside), name its skills:
+
+```bash
+# Run the project and the data
+npx skills add BaratiLab/materials-skills --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
+# Crystals, alloys and processing
+npx skills add BaratiLab/materials-skills --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing --skill phase-stability
+# Catalysts
+npx skills add BaratiLab/materials-skills --skill catalyst-adsorption --skill adsorption-energy-ml --skill catalyst-screening
+# Porous materials, membranes and ions
+npx skills add BaratiLab/materials-skills --skill mof-design --skill membrane-nanopore --skill ion-nanoconfinement
+# Polymers and CO2 solvents
+npx skills add BaratiLab/materials-skills --skill polymer-design --skill polymer-property-ml --skill polymer-md --skill ionic-liquid-co2
+# Checking the simulator
+npx skills add BaratiLab/materials-skills --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
+```
+
+**Or try one without an agent**
+
+```bash
+python skills/alloy-design/scripts/alloy.py descriptors CoCrFeMnNi             # VEC, size mismatch, mixing entropy, phase rules
+python skills/catalyst-screening/scripts/screen.py orr --g-oh 0.8              # ORR limiting potential and overpotential
+python skills/xc-functional-check/scripts/xc.py constraints --form revpbe      # revPBE breaks the Lieb-Oxford bound at s = 3.22
+python skills/water-model-validation/scripts/water.py reference                # experimental water properties at 298.15 K, with sources
+```
+
 ## How the skills fit together
 
 Every number in a materials project raises two questions: **is this candidate worth keeping**, and **can the tool that produced the number be trusted**. The skills split along those two questions.
@@ -195,30 +221,6 @@ The lab's papers cover both halves:
 Every skill in this repo sits in a flow, on the ladder, or both, and a test enforces this.
 
 <p align="center"><img src="docs/img/fig_pipeline.png" alt="Crystal flow on 23 cubic binaries: 23 candidates through triage and relaxation, 4 after the prediction gate; predicted against experimental gaps for the 8 labelled ones" width="85%"></p>
-
-## Install only some skills
-
-`npx skills add BaratiLab/materials-skills --list` shows what is inside. Install one group from [What's inside](#whats-inside):
-
-```bash
-# Run the project and the data
-npx skills add BaratiLab/materials-skills --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
-# Crystals, alloys and processing
-npx skills add BaratiLab/materials-skills --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing --skill phase-stability
-# Catalysts
-npx skills add BaratiLab/materials-skills --skill catalyst-adsorption --skill adsorption-energy-ml --skill catalyst-screening
-# Porous materials, membranes and ions
-npx skills add BaratiLab/materials-skills --skill mof-design --skill membrane-nanopore --skill ion-nanoconfinement
-# Polymers and CO2 solvents
-npx skills add BaratiLab/materials-skills --skill polymer-design --skill polymer-property-ml --skill polymer-md --skill ionic-liquid-co2
-# Checking the simulator
-npx skills add BaratiLab/materials-skills --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
-```
-
-## See it
-
-<p align="center"><a href="docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 29 skills"></a></p>
-<p align="center"><b><a href="docs/videos.md">▶ Watch the video (2:15)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library.<br><sub>Preview runs at 4× speed. <a href="docs/media/ms_full.mp4">Full MP4</a>.</sub></p>
 
 <details>
 <summary><b>Real results</b>: numbers the skills produced on real inputs (click to expand)</summary>
