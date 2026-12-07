@@ -47,5 +47,5 @@ Settings frozen for the project
 - `porous` flow, **validate** stage (fills `energy_per_atom_eV`): comes after `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (pores); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 1 of 6 (**inputs**): Are the DFT, MD and G-code inputs consistent with the task before anything runs?
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

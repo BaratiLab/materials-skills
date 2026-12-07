@@ -43,5 +43,5 @@ Grading table with tolerances; limits that apply
 - `polymer` flow, **simulate** stage (fills `tg_K`): comes after `polymer-property-ml`, `materials-eval` (predict); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 4 of 6 (**simulated properties**): Do MD and continuum results match experiment or theory, with units and finite-size corrections right? Checked alongside `water-model-validation`, `thermal-transport-md`, `ion-nanoconfinement`, `phase-field`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

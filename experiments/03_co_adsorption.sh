@@ -8,3 +8,5 @@ for m in Cu Ag Au Ni Pd Pt Rh Ir; do
   "$PY" "$AD" energy "$W/$m.cif" CO --calc mace-mp --out "$W/runs_${m}_mace" --fmax 0.05 > "$OUT/adsorption/${m}_mace-mp.json" 2> "$W/err_$m.txt" || echo "failed $m" >&2
 done
 "$PY" "$R"/tools/summarize_adsorption.py "$OUT"/adsorption > "$OUT"/adsorption_summary.csv; cat "$OUT"/adsorption_summary.csv
+
+"$PY" "$R"/tools/scrub_paths.py "$OUT" "$W"   # recorded results never name this machine's paths

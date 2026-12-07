@@ -64,3 +64,5 @@ show "$PY" "$P" gate "$PROJ" --stage predict --rule "pred_value>=3.0"
 "$PY" "$P" report "$PROJ" --top 12 --by pred_value --out "$PROJ"/report.md
 cp "$TR" "$PROJ"/transcript.txt
 "$PY" "$P" status "$PROJ" > "$PROJ"/status.json; cat "$PROJ"/report.md | head -60
+
+"$PY" "$R"/tools/scrub_paths.py "$OUT" "$W"   # recorded results never name this machine's paths

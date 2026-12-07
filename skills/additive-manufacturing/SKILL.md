@@ -58,5 +58,5 @@ Window map (if requested); G-code verdict with issues
 - `process` flow, **triage** stage (fills `regime`): comes after nothing (generate); hands on to `simulation-input-lint` (validate).
 - `process` flow, **validate** stage (fills `width_um`): comes after nothing (triage); hands on to `materials-literature-rag` (report).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

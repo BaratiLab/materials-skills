@@ -41,5 +41,5 @@ Verdict: usable for production MD at these settings, or not, and why
 - `polymer` flow, **simulate** stage (fills `tg_K`): comes after `polymer-property-ml`, `materials-eval` (predict); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 3 of 6 (**force field**): Is the potential named, and does a machine-learned one stay stable in MD, not only accurate on forces? Checked alongside `mlip-relaxation`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

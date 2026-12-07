@@ -19,7 +19,7 @@
      1.872
     ]
    ],
-   "file": "/tmp/w3/runs_Ir_mace/CO_top0.cif"
+   "file": "runs_Ir_mace/CO_top0.cif"
   },
   {
    "start_site": "bridge",
@@ -45,7 +45,7 @@
      2.966
     ]
    ],
-   "file": "/tmp/w3/runs_Ir_mace/CO_bridge1.cif"
+   "file": "runs_Ir_mace/CO_bridge1.cif"
   },
   {
    "start_site": "hcp",
@@ -67,7 +67,7 @@
      1.958
     ]
    ],
-   "file": "/tmp/w3/runs_Ir_mace/CO_hcp4.cif"
+   "file": "runs_Ir_mace/CO_hcp4.cif"
   },
   {
    "start_site": "fcc",
@@ -89,12 +89,12 @@
      1.96
     ]
    ],
-   "file": "/tmp/w3/runs_Ir_mace/CO_fcc5.cif"
+   "file": "runs_Ir_mace/CO_fcc5.cif"
   }
  ],
  "best": {
   "final_site": "top",
   "E_ads_eV": -1.3289,
-  "file": "/tmp/w3/runs_Ir_mace/CO_top0.cif"
+  "file": "runs_Ir_mace/CO_top0.cif"
  }
 }

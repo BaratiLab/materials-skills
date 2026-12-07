@@ -49,5 +49,5 @@ What the result does and does not support
 - `catalyst` flow, **adsorb** stage (fills `e_ads_eV`): comes after `mlip-relaxation`, `simulation-input-lint` (relax); hands on to `catalyst-screening` (screen).
 - Trust ladder, rung 6 of 6 (**models**): Is the split grouped the way the model will be used, is there a baseline, and does the gain survive a paired test? Checked alongside `materials-eval`, `crystal-property-ml`, `crystal-text`, `polymer-property-ml`, `ionic-liquid-co2`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

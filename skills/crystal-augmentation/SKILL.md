@@ -35,5 +35,5 @@ Audit result; model metrics with and without augmentation on the same unaugmente
 - `crystal` flow, **predict** stage (fills `pred_value`): comes after `mlip-relaxation`, `simulation-input-lint` (relax); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 5 of 6 (**data**): Are there duplicate labels, and do augmented copies stay with their parent? Checked alongside `materials-data`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

@@ -56,5 +56,5 @@ Next skill
 - `porous` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to `materials-eval` (triage).
 - `porous` flow, **triage** stage (fills `density_g_cm3`): comes after `mof-design` (generate); hands on to `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (pores).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

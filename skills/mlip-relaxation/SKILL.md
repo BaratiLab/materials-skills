@@ -48,5 +48,5 @@ EOS: V0, B0, B0'; comparison with the reference value
 - `porous` flow, **validate** stage (fills `energy_per_atom_eV`): comes after `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (pores); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 3 of 6 (**force field**): Is the potential named, and does a machine-learned one stay stable in MD, not only accurate on forces? Checked alongside `mlff-md-stability`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

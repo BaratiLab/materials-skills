@@ -47,5 +47,5 @@ Candidate list with the rule that selected it; what to compute or measure next
 - `alloy` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to nothing (triage).
 - `alloy` flow, **triage** stage (fills `vec`, `delta_pct`): comes after nothing (generate); hands on to `crystal-property-ml`, `materials-eval` (predict).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

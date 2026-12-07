@@ -36,3 +36,5 @@ CsCl cscl Cs_Cl 4.123
 SrTiO3 perovskite Sr_Ti_O 3.905
 EOT
 "$PY" "$R"/tools/summarize_relax.py "$OUT"/relax > "$OUT"/relax_summary.csv && cat "$OUT"/relax_summary.csv
+
+"$PY" "$R"/tools/scrub_paths.py "$OUT" "$W"   # recorded results never name this machine's paths

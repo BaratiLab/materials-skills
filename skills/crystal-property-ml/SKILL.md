@@ -57,5 +57,5 @@ Verdict on the baselines; candidates with prediction, spread and in_train flag
 - `alloy` flow, **predict** stage (fills `pred_value`): comes after `alloy-design` (triage); hands on to `additive-manufacturing` (process).
 - Trust ladder, rung 6 of 6 (**models**): Is the split grouped the way the model will be used, is there a baseline, and does the gain survive a paired test? Checked alongside `materials-eval`, `crystal-text`, `adsorption-energy-ml`, `polymer-property-ml`, `ionic-liquid-co2`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

@@ -38,5 +38,5 @@ Non-SCF vs SCF; external evaluation; verdict and limits
 
 - Trust ladder, rung 2 of 6 (**functional**): Does the exchange-correlation functional obey the exact constraints, and does it beat its baseline on every benchmark split?
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

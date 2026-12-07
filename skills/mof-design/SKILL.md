@@ -43,5 +43,5 @@ Validity of the structure; comparison with a known reference framework; applicat
 - `porous` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to `crystal-structure-tools`, `materials-eval` (triage).
 - `porous` flow, **pores** stage (fills `lcd_A`): comes after `crystal-structure-tools`, `materials-eval` (triage); hands on to `simulation-input-lint`, `mlip-relaxation` (validate).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

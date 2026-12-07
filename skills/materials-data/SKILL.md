@@ -32,5 +32,5 @@ JSON for each command: dataset list, fetch report, table summary with flags, con
 - **scope** stage of the `crystal`, `alloy`, `porous` flows.
 - Trust ladder, rung 5 of 6 (**data**): Are there duplicate labels, and do augmented copies stay with their parent? Checked alongside `crystal-augmentation`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

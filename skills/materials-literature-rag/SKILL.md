@@ -43,5 +43,5 @@ JSON with ranked passages (`cite`, `title`, `page`, `text`, `score`) and the bac
 - **scope** stage of every flow.
 - **report** stage of every flow.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

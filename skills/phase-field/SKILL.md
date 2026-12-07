@@ -34,5 +34,5 @@ Surrogate comparison: relative errors per statistic over seeds
 
 - Trust ladder, rung 4 of 6 (**simulated properties**): Do MD and continuum results match experiment or theory, with units and finite-size corrections right? Checked alongside `water-model-validation`, `thermal-transport-md`, `ion-nanoconfinement`, `polymer-md`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

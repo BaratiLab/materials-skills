@@ -39,5 +39,5 @@ Baselines (MAE, R2) and the learned model on the same folds; top fragments with 
 - `solvent` flow, **predict** stage (fills `pred_value`): comes after nothing (triage); hands on to `materials-literature-rag` (report).
 - Trust ladder, rung 6 of 6 (**models**): Is the split grouped the way the model will be used, is there a baseline, and does the gain survive a paired test? Checked alongside `materials-eval`, `crystal-property-ml`, `crystal-text`, `adsorption-energy-ml`, `polymer-property-ml`.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

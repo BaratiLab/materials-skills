@@ -40,5 +40,5 @@ What to compute or measure next
 - `polymer` flow, **generate** stage: comes after `materials-literature-rag`, `polymer-property-ml` (scope); hands on to nothing (triage).
 - `polymer` flow, **triage** stage (fills `mass_per_unit`): comes after nothing (generate); hands on to `polymer-property-ml`, `materials-eval` (predict).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

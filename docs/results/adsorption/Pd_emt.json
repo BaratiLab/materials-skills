@@ -27,7 +27,7 @@
      2.245
     ]
    ],
-   "file": "/tmp/w3/runs_Pd_emt/CO_hcp4.cif"
+   "file": "runs_Pd_emt/CO_hcp4.cif"
   },
   {
    "start_site": "bridge",
@@ -53,7 +53,7 @@
      2.891
     ]
    ],
-   "file": "/tmp/w3/runs_Pd_emt/CO_bridge1.cif"
+   "file": "runs_Pd_emt/CO_bridge1.cif"
   },
   {
    "start_site": "top",
@@ -67,12 +67,12 @@
      2.033
     ]
    ],
-   "file": "/tmp/w3/runs_Pd_emt/CO_top0.cif"
+   "file": "runs_Pd_emt/CO_top0.cif"
   }
  ],
  "best": {
   "final_site": "hollow",
   "E_ads_eV": -0.4831,
-  "file": "/tmp/w3/runs_Pd_emt/CO_hcp4.cif"
+  "file": "runs_Pd_emt/CO_hcp4.cif"
  }
 }

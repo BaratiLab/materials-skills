@@ -49,5 +49,5 @@ Best site; agreement across calculators if more than one was run; limits that ap
 - `catalyst` flow, **generate** stage: comes after `materials-literature-rag`, `catalyst-screening` (scope); hands on to `mlip-relaxation`, `simulation-input-lint` (relax).
 - `catalyst` flow, **adsorb** stage (fills `e_ads_eV`): comes after `mlip-relaxation`, `simulation-input-lint` (relax); hands on to `catalyst-screening` (screen).
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

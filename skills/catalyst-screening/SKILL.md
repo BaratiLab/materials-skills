@@ -47,5 +47,5 @@ ORR U_L / HER dG_H where computed; shortlist; limits that apply
 - `catalyst` flow, **screen** stage (fills `distance_to_window_eV`): comes after `catalyst-adsorption`, `adsorption-energy-ml` (adsorb); hands on to `simulation-input-lint`, `materials-eval` (validate).
 - **scope** stage of the `catalyst` flow.
 
-`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.
+The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

@@ -13,3 +13,5 @@ for r in 2.0 2.5 3.0 3.5 4.0 5.0; do
   "$PY" "$MB" sieve --diameter "$d" --ions Li+ Na+ K+ Cs+ Mg2+ Ca2+ Cl- > "$OUT"/membrane/sieve_"$r".json
 done
 ls "$OUT"/mof "$OUT"/membrane
+
+"$PY" "$R"/tools/scrub_paths.py "$OUT" "$W"   # recorded results never name this machine's paths

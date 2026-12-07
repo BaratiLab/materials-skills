@@ -41,7 +41,7 @@ def section(skill):
             others = [k for k in sks if k != skill]
             body.append(f"- Trust ladder, rung {i} of {len(P.CHECKS)} (**{rung}**): {q}" + (f" Checked alongside {code(others)}." if others else ""))
         if not body: raise SystemExit(f"{skill} has no place in a flow or on the ladder")
-        body.append("\n`python ../materials-pipeline/scripts/pipeline.py stages` lists the flows; `... checks` lists the ladder.")
+        body.append("\nThe `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).")
     return f"{START}\n## Where this fits\n\n" + "\n".join(body) + f"\n{END}\n"
 
 
