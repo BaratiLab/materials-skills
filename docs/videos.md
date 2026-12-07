@@ -22,6 +22,6 @@
 
 [Download](media/ms_launch.mp4)
 
-All three are generated from code (`tools/make_cartoon.py` and `tools/make_video.py`, then joined with a one-second crossfade), so they are easy to update when the library changes. The soundtrack is synthesized music; there is no narration. Every number shown in the videos is taken from the repository's recorded results.
+The soundtrack is synthesized music; there is no narration. Every number shown in the videos is taken from the repository's recorded results.
 
 [← Back to the skills](index.md)

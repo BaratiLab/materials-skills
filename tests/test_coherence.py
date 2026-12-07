@@ -31,4 +31,16 @@ for page in ("README.md", os.path.join("docs", "index.md")):
     text = open(os.path.join(ROOT, page)).read()
     check(f"{page}: each group heading is followed by the shared group blurb", all(f"### {heading(h, t)}\n\n{blurb}\n" in text for h, t, blurb, _ in GROUPS))
 check("README skill tables list each skill exactly once", sorted(listed) == skills)
+# every skill has a tutorial, the README and docs/index.md link to it, and the relative links inside the tutorials resolve
+tut = os.path.join(ROOT, "docs", "tutorials")
+check("every skill has a tutorial", all(os.path.isfile(os.path.join(tut, k + ".md")) for k in skills))
+for page, pre in (("README.md", "docs/"), (os.path.join("docs", "index.md"), "")):
+    text = open(os.path.join(ROOT, page)).read()
+    check(f"{page} links every skill's tutorial", all(f'href="{pre}tutorials/{k}.md"' in text for k in skills))
+bad = []
+for k in skills:
+    prose = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", open(os.path.join(tut, k + ".md")).read(), flags=re.S))   # SMILES such as [N+](C) are not links
+    for link in re.findall(r"\[[^\]]*\]\((?!https?:|#)([^)#]+)", prose):
+        if not os.path.exists(os.path.normpath(os.path.join(tut, link))): bad.append((k, link))
+check("relative links in the tutorials point at files that exist" + (f" (broken: {bad[:3]})" if bad else ""), not bad)
 print(f"\n{ok} coherence checks passed")

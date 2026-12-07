@@ -13,7 +13,7 @@
 | `spglib` | `crystal-structure-tools symmetry`, `crystal-text` space groups (optional) |
 | `pypdf`, `rank_bm25`; optional `sentence-transformers` | `materials-literature-rag` |
 
-Tests that need a missing package print `SKIP` and exit 0, so the stdlib skills can be checked anywhere. A command that needs a missing package exits with a one-line message naming it. On macOS, numpy 2.0.2 prints spurious `divide by zero encountered in matmul` warnings even for a plain matrix product; the numbers `mof-design` reports are unaffected, and a different numpy version avoids the noise. The media tools (`tools/make_figures.py`, `make_icons.py`, `make_video.py`, `make_cartoon.py`, `join_videos.py`) additionally need `matplotlib`, `pillow`, `numpy`, `imageio`, `imageio-ffmpeg` and `resvg-py` (or `cairosvg`). The soundtrack is synthesized, so no text-to-speech tool is needed.
+Tests that need a missing package print `SKIP` and exit 0, so the stdlib skills can be checked anywhere. A command that needs a missing package exits with a one-line message naming it. On macOS, numpy 2.0.2 prints spurious `divide by zero encountered in matmul` warnings even for a plain matrix product; the numbers `mof-design` reports are unaffected, and a different numpy version avoids the noise.
 `tools/make_elements.py` regenerates the element table in `references/` from pymatgen; the shipped copies need nothing.
 
 [← Back to the README](../README.md)

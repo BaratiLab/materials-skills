@@ -1,0 +1,11 @@
+formula,energy_per_atom_eV
+Cu,0.0
+Zn,0.0
+CuZn,-0.5
+Cu3Zn,-0.1
+CuZn3,0.1
+Li,0.0
+Fe,0.0
+O,0.0
+LiFe,-1.0
+LiFeO,-0.5

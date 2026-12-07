@@ -4,7 +4,7 @@
 
 **Agent skills for materials discovery.** Tell your AI agent what you want to find (a crystal, an alloy, a catalyst, a polymer) and these skills run the real calculations, check the results and keep a record of why each candidate was kept or dropped.
 
-They come from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University: **23 of the 29 (🔬)** package lab papers, each with a step-by-step tutorial. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
+They come from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University: **23 of the 29 (🔬)** package lab papers. Every skill has a step-by-step tutorial. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
 
 <p align="center">
 <a href="#get-started"><b>Get started</b></a> ·
@@ -67,7 +67,7 @@ More questions, with the exact commands, are in [Which skill do I need?](docs/us
 
 ## What's inside
 
-🔬 marks skills that package a lab paper; their tutorial links open the step-by-step walkthrough.
+🔬 marks skills that package a lab paper. Every skill's tutorial link opens a step-by-step walkthrough; the six workflow skills have no paper, and their tutorials say what their inputs are.
 
 ### Discover: run the project and the data
 
@@ -75,11 +75,11 @@ Used by every flow: the project tracker, the literature, the data, the metrics a
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
-<tr><td><img src="docs/icons/materials-pipeline.svg" width="80" alt=""></td><td><a href="skills/materials-pipeline"><b><code>materials-pipeline</code></b></a></td><td>Start a project, collect outputs, gate candidates, advance stages, write the report</td><td>Orchestrates the skills below</td></tr>
+<tr><td><img src="docs/icons/materials-pipeline.svg" width="80" alt=""></td><td><a href="skills/materials-pipeline"><b><code>materials-pipeline</code></b></a></td><td>Start a project, collect outputs, gate candidates, advance stages, write the report</td><td>Orchestrates the skills below · <a href="docs/tutorials/materials-pipeline.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/materials-literature-rag.svg" width="80" alt=""></td><td><a href="skills/materials-literature-rag"><b><code>materials-literature-rag</code></b></a> 🔬</td><td>Page-cited answers from your own PDF library, plus the lab&#x27;s materials reading list (43 papers)</td><td><a href="https://arxiv.org/abs/2406.00031">AMGPT</a> · <a href="https://arxiv.org/abs/2605.04278">Material Database Agent</a> · <a href="docs/tutorials/materials-literature-rag.md">tutorial</a></td></tr>
-<tr><td><img src="docs/icons/materials-data.svg" width="80" alt=""></td><td><a href="skills/materials-data"><b><code>materials-data</code></b></a></td><td>Matbench tasks, table summary, duplicate-label audit, element and value filters</td><td>Matbench benchmark (Dunn et al. 2020)</td></tr>
-<tr><td><img src="docs/icons/materials-eval.svg" width="80" alt=""></td><td><a href="skills/materials-eval"><b><code>materials-eval</code></b></a></td><td>Metrics against the mean baseline, paired bootstrap, generator validity, uniqueness and novelty, CIF folders</td><td>Benchmark and generator metrics</td></tr>
-<tr><td><img src="docs/icons/candidate-selection.svg" width="80" alt=""></td><td><a href="skills/candidate-selection"><b><code>candidate-selection</code></b></a></td><td>Pareto fronts and a diverse, uncertainty-aware batch of k to compute or make next</td><td>Choosing the next batch</td></tr>
+<tr><td><img src="docs/icons/materials-data.svg" width="80" alt=""></td><td><a href="skills/materials-data"><b><code>materials-data</code></b></a></td><td>Matbench tasks, table summary, duplicate-label audit, element and value filters</td><td>Matbench benchmark (Dunn et al. 2020) · <a href="docs/tutorials/materials-data.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/materials-eval.svg" width="80" alt=""></td><td><a href="skills/materials-eval"><b><code>materials-eval</code></b></a></td><td>Metrics against the mean baseline, paired bootstrap, generator validity, uniqueness and novelty, CIF folders</td><td>Benchmark and generator metrics · <a href="docs/tutorials/materials-eval.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/candidate-selection.svg" width="80" alt=""></td><td><a href="skills/candidate-selection"><b><code>candidate-selection</code></b></a></td><td>Pareto fronts and a diverse, uncertainty-aware batch of k to compute or make next</td><td>Choosing the next batch · <a href="docs/tutorials/candidate-selection.md">tutorial</a></td></tr>
 </table>
 
 ### Discover: crystals, alloys and processing
@@ -95,7 +95,7 @@ The `crystal`, `alloy` and `process` flows: build and check structures, relax th
 <tr><td><img src="docs/icons/crystal-augmentation.svg" width="80" alt=""></td><td><a href="skills/crystal-augmentation"><b><code>crystal-augmentation</code></b></a> 🔬</td><td>Perturb, rotate, swap, translate, supercell and remove with lineage; structural checks; parent-level leakage audit</td><td><a href="https://arxiv.org/abs/2111.15112">AugLiChem</a> · <a href="docs/tutorials/crystal-augmentation.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/crystal-text.svg" width="80" alt=""></td><td><a href="skills/crystal-text"><b><code>crystal-text</code></b></a> 🔬</td><td>Template crystal descriptions for language models, target-leakage scan, token lengths</td><td><a href="https://arxiv.org/abs/2501.03456">Text to Band Gap</a> · <a href="docs/tutorials/crystal-text.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/additive-manufacturing.svg" width="80" alt=""></td><td><a href="skills/additive-manufacturing"><b><code>additive-manufacturing</code></b></a> 🔬</td><td>Rosenthal melt pool, keyhole and lack-of-fusion flags, power-speed windows, G-code lint</td><td><a href="https://arxiv.org/abs/2510.02567">Agentic AM alloy evaluation</a> · <a href="https://arxiv.org/abs/2201.11662">MeltpoolNet</a> · <a href="docs/tutorials/additive-manufacturing.md">tutorial</a></td></tr>
-<tr><td><img src="docs/icons/phase-stability.svg" width="80" alt=""></td><td><a href="skills/phase-stability"><b><code>phase-stability</code></b></a></td><td>Formation energy and energy above the convex hull from your own energies, with the decomposition</td><td>Thermodynamic stability filter</td></tr>
+<tr><td><img src="docs/icons/phase-stability.svg" width="80" alt=""></td><td><a href="skills/phase-stability"><b><code>phase-stability</code></b></a></td><td>Formation energy and energy above the convex hull from your own energies, with the decomposition</td><td>Thermodynamic stability filter · <a href="docs/tutorials/phase-stability.md">tutorial</a></td></tr>
 </table>
 
 ### Discover: catalysts
@@ -138,7 +138,7 @@ The `simulator` flow and the lower rungs of the trust ladder: inputs, functional
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
-<tr><td><img src="docs/icons/simulation-input-lint.svg" width="80" alt=""></td><td><a href="skills/simulation-input-lint"><b><code>simulation-input-lint</code></b></a></td><td>Lint INCAR, KPOINTS, POSCAR and LAMMPS inputs; first converged value of a convergence series</td><td>LLM agents for DFT and MD inputs</td></tr>
+<tr><td><img src="docs/icons/simulation-input-lint.svg" width="80" alt=""></td><td><a href="skills/simulation-input-lint"><b><code>simulation-input-lint</code></b></a></td><td>Lint INCAR, KPOINTS, POSCAR and LAMMPS inputs; first converged value of a convergence series</td><td>LLM agents for DFT and MD inputs · <a href="docs/tutorials/simulation-input-lint.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/xc-functional-check.svg" width="80" alt=""></td><td><a href="skills/xc-functional-check"><b><code>xc-functional-check</code></b></a> 🔬</td><td>Exact-constraint checks on exchange forms, per-dataset benchmark errors, normalized ratios to a baseline, split integrity</td><td><a href="https://arxiv.org/abs/2611.13329">Agent-discovered XC functionals</a> · <a href="docs/tutorials/xc-functional-check.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/mlff-md-stability.svg" width="80" alt=""></td><td><a href="skills/mlff-md-stability"><b><code>mlff-md-stability</code></b></a> 🔬</td><td>Force-field accuracy plus MD stability time, NVE drift, RDF error and force smoothness</td><td><a href="https://arxiv.org/abs/2506.14850">Beyond Force Metrics</a> · <a href="https://arxiv.org/abs/2303.02216">Denoise pretraining</a> · <a href="https://arxiv.org/abs/2402.15921">Masked pretraining</a> · <a href="https://arxiv.org/abs/2112.03383">GAMD</a> · <a href="docs/tutorials/mlff-md-stability.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/water-model-validation.svg" width="80" alt=""></td><td><a href="skills/water-model-validation"><b><code>water-model-validation</code></b></a> 🔬</td><td>Density, compressibility, expansion, finite-size-corrected diffusion and heat of vaporization against experiment</td><td><a href="https://github.com/BaratiLab/Single-Site-Water-AI-Agents">Single-site water agents</a> · <a href="docs/tutorials/water-model-validation.md">tutorial</a></td></tr>

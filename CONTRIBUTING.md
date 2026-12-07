@@ -44,7 +44,9 @@ Every skill either runs a stage of a discovery flow or checks a rung of the trus
 1. Add it to `FLOWS` (a discovery flow, or the `simulator` flow) or `CHECKS` in `skills/materials-pipeline/scripts/pipeline.py`. If it fills a stage, name the column it emits as that stage's required column.
 2. Run `python tools/make_fit_sections.py`. This writes the "Where this fits" section of every SKILL.md.
 
-`tests/test_coherence.py` fails until both steps are done.
+3. Write `docs/tutorials/<skill>.md`: run every command in it and paste the real output. Say what the inputs are (see `docs/tutorials/data/README.md`; synthetic inputs must be labelled before step 1).
+
+`tests/test_coherence.py` fails until the steps are done.
 
 ## 6. Test
 
@@ -76,10 +78,10 @@ skills/<skill-name>/
 └── references/       # tables and data loaded on demand (some skills)
 _template/            # starter skill (ignored by the installer)
 tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
-tools/                # skill_groups.py: the Discover and Trust groups, used by this README and the video
+tools/                # skill_groups.py: the Discover and Trust groups, used by the README tests
                       # make_fit_sections.py: each SKILL.md's 'Where this fits' and the flow table in docs/use-cases.md
                       # scrub_paths.py: strips a run's working directory from recorded results (the experiments call it)
-                      # make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py: all media
+                      # make_elements.py: regenerates the element table in references/ from pymatgen
 experiments/          # shell scripts that run the real experiments with the skills' commands
 docs/                 # website: use cases, tutorials, videos, icons, figures, recorded results, media (GitHub Pages)
 ```

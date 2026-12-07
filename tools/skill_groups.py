@@ -1,4 +1,4 @@
-"""The six groups the README and the video tour use, in order. Each skill appears exactly once.
+"""The six groups the README and docs/index.md use, in order. Each skill appears exactly once.
 Discover groups follow the pipeline's flows; the Trust group holds the simulator checks.
 tests/test_coherence.py checks that the README's tables follow this order."""
 GROUPS = [

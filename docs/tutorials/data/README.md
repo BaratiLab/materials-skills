@@ -11,8 +11,10 @@ Every file here is an input for a tutorial. Nothing in this folder was computed 
 | `ion-nanoconfinement/` | synthetic | 56,000 ion positions drawn around contact peaks 4 A from each wall of a 3 nm channel. Not from MD. |
 | `ionic-liquid-co2/` | synthetic | 30 real ion pairs with made-up CO2 solubilities (acetate and fluorinated anions raise uptake by construction). |
 | `mlff-md-stability/` | synthetic | Two made-up NVE trajectories of a water molecule, one of which stretches a bond after 250 frames. |
+| `phase-stability/` | synthetic | Ten made-up energies for a Cu-Zn and a Li-Fe-O system, chosen so each energy above the hull can be checked on paper. Not real energies. (Part A of that tutorial uses the real EMT Cu-Au table in `docs/results/stability/`.) |
 | `polymer-md/` | synthetic | A cooling scan and thermo log with a known glass transition, in the style of atactic polystyrene. Not from LAMMPS. |
 | `polymer-property-ml/` | synthetic | Real repeat-unit SMILES with a target that is a known function of the structure. |
+| `simulation-input-lint/` | synthetic | A VASP INCAR, POSCAR, KPOINTS and a LAMMPS script written to contain known mistakes, and a made-up cutoff-convergence series with its plateau at 450 eV. |
 | `thermal-transport-md/` | synthetic | Temperature profiles with known slopes and a 20 K interface jump, and made-up conductivity-versus-size values. |
 | `water-model-validation/` | synthetic, except `results.json` | `npt.csv`, `eos.csv` and `msd.csv` are made-up series for a 512-molecule box. `results.json` holds published fresh-run values of candidate c34 from the Single-Site-Water-AI-Agents README. |
 | `xc-functional-check/` | synthetic | A made-up benchmark table for two datasets, in kcal/mol, with invented wB97M-V and candidate columns. |
