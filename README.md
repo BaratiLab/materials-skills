@@ -1,85 +1,70 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 29 agent skills" width="100%"></p>
 
-<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 29 skills"></a></p>
-<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the video (2:15)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library: the eight discovery flows, the trust ladder, and all 29 skills group by group<br>
-<sub>Preview runs at 4× speed. Download the <a href="docs/media/ms_full.mp4">full MP4</a>, or the two parts: the <a href="docs/media/ms_cartoon.mp4">cartoon</a> and the <a href="docs/media/ms_launch.mp4">library tour</a>.</sub></p>
+# Materials Skills
+
+**Agent skills for materials discovery.** Tell your AI agent what you want to find (a crystal, an alloy, a catalyst, a polymer) and these skills run the real calculations, check the results and keep a record of why each candidate was kept or dropped.
+
+They come from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University: **23 of the 29 (🔬)** package lab papers, each with a step-by-step tutorial. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
 
 <p align="center">
-<a href="docs/index.md"><b>Tutorials &amp; use cases</b></a> ·
-<a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">Videos</a> ·
-<a href="#install">Install</a> ·
-<a href="#whats-inside">Full skill list</a> ·
-<a href="docs/use-cases.md">Which skill do I need?</a>
+<a href="#get-started"><b>Get started</b></a> ·
+<a href="#what-do-you-want-to-do">What do you want to do?</a> ·
+<a href="#whats-inside">All 29 skills</a> ·
+<a href="docs/index.md">Tutorials</a> ·
+<a href="docs/videos.md">Watch the 2-minute video</a>
 </p>
 
-Agent skills that take a materials project from question to shortlist. **23 of the 29 (🔬)** package papers from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University, each with a step-by-step tutorial whose outputs were captured from the skill's own commands.
+## Get started
 
-Each skill is a folder of instructions the agent follows plus **tested scripts that do the numbers**: the agent orchestrates, the scripts compute. The papers' learned models stay in their own repositories. These skills are the deterministic layer around them: structure parsing and validation, process-window physics, phase-formation rules, leakage-free splits, baselines, relaxation and adsorption with a named calculator, and bookkeeping. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
+You need Python 3. Some skills use extra packages; they tell you which one if it is missing ([details](docs/dependencies.md)).
 
-## Try it in a minute
-
-No install beyond Python 3. Four skills, four questions:
+**1. Install the skills into your agent**
 
 ```bash
-git clone https://github.com/BaratiLab/materials-skills.git && cd materials-skills
-python skills/catalyst-screening/scripts/screen.py orr --g-oh 0.8            # ORR limiting potential and overpotential from dG_OH
+git clone https://github.com/BaratiLab/materials-skills.git
+cd materials-skills && npx skills add ./ --all
+```
+
+Prefer a few? `npx skills add ./ --list` shows what is inside, and `npx skills add ./ --skill alloy-design --skill catalyst-screening` installs just those.
+
+**2. Ask in plain language**
+
+> *"Which equimolar alloys from Co, Cr, Fe, Mn, Ni and Cu should form a single fcc phase?"*
+> *"Screen these surfaces for CO2 reduction and nudge the near misses."*
+> *"Is my machine-learned force field stable in MD, not just accurate on forces?"*
+
+The agent picks the skill, runs its scripts and reports the numbers together with the check behind them. The scripts do the arithmetic; the agent never does it by hand.
+
+**Or try one without an agent**
+
+```bash
 python skills/alloy-design/scripts/alloy.py descriptors CoCrFeMnNi             # VEC, size mismatch, mixing entropy, phase rules
+python skills/catalyst-screening/scripts/screen.py orr --g-oh 0.8              # ORR limiting potential and overpotential
 python skills/xc-functional-check/scripts/xc.py constraints --form revpbe      # revPBE breaks the Lieb-Oxford bound at s = 3.22
 python skills/water-model-validation/scripts/water.py reference                # experimental water properties at 298.15 K, with sources
 ```
 
-Then ask your agent in plain language, for example *"Screen these surfaces for CO2 reduction and nudge the near misses"* or *"Is my force field stable in MD, not just accurate?"*. The agent picks the skill, runs its scripts and reports the numbers with the check that backs them.
+## What do you want to do?
 
-## How the skills fit together
+| I want to... | Use |
+|---|---|
+| keep a whole project organised, with a reason for every dropped candidate | [`materials-pipeline`](skills/materials-pipeline) |
+| find what the literature says, with page citations from my own PDFs | [`materials-literature-rag`](skills/materials-literature-rag) |
+| check a crystal structure is physically sane, or build a prototype | [`crystal-structure-tools`](skills/crystal-structure-tools) |
+| relax a structure and compare with experiment | [`mlip-relaxation`](skills/mlip-relaxation) |
+| know whether a predicted crystal is stable or will decompose | [`phase-stability`](skills/phase-stability) |
+| predict a property without leaking test data into training | [`crystal-property-ml`](skills/crystal-property-ml), [`materials-eval`](skills/materials-eval) |
+| find alloys that form one phase, and settings that print them | [`alloy-design`](skills/alloy-design), [`additive-manufacturing`](skills/additive-manufacturing) |
+| rank catalyst surfaces for ORR, NRR, CO2RR or HER | [`catalyst-adsorption`](skills/catalyst-adsorption), [`catalyst-screening`](skills/catalyst-screening) |
+| measure the pores of a MOF | [`mof-design`](skills/mof-design) |
+| pick a nanopore that passes water and blocks an ion | [`membrane-nanopore`](skills/membrane-nanopore), [`ion-nanoconfinement`](skills/ion-nanoconfinement) |
+| design a polymer and check its MD run | [`polymer-design`](skills/polymer-design), [`polymer-md`](skills/polymer-md) |
+| compare ionic liquids for CO2 capture | [`ionic-liquid-co2`](skills/ionic-liquid-co2) |
+| choose what to compute or make next | [`candidate-selection`](skills/candidate-selection) |
+| trust (or not) a force field, functional or water model | [`mlff-md-stability`](skills/mlff-md-stability), [`xc-functional-check`](skills/xc-functional-check), [`water-model-validation`](skills/water-model-validation) |
+| lint DFT, LAMMPS or G-code inputs before they run | [`simulation-input-lint`](skills/simulation-input-lint) |
 
-Every number in a materials project raises two questions: **is this candidate worth keeping**, and **can the tool that produced the number be trusted**. The skills split along those two questions.
-
-**Discover** finds the candidates. [`materials-pipeline`](skills/materials-pipeline) runs a project through one of eight discovery flows. It keeps one candidates table and an append-only ledger, and collects each skill's JSON or CSV output into the table. It applies gate rules such as `vec<6.87`, where a missing value fails the gate. It also says which skill runs next and writes the report.
-
-```
-crystal    scope -> generate -> triage -> relax -> stability -> predict -> select -> report
-alloy      scope -> generate -> triage -> predict -> process -> select -> report
-process    scope -> generate -> triage -> validate -> select -> report
-catalyst   scope -> generate -> relax -> adsorb -> screen -> validate -> select -> report
-framework  scope -> generate -> triage -> pores -> validate -> select -> report
-membrane   scope -> generate -> sieve -> channel -> validate -> select -> report
-polymer    scope -> generate -> triage -> predict -> simulate -> select -> report
-solvent    scope -> generate -> triage -> predict -> select -> report
-```
-
-Every discovery flow ends the same way: `select` ranks the survivors on every objective and picks the next batch to compute or make (`candidate-selection`), so a flow ends in a decision, not only a table. The `crystal` flow also has a `stability` stage (`phase-stability`: energy above the convex hull) so that a candidate is not ranked before it is checked against the phases it could decompose into. The hull is only as complete as the competing phases you supply, and stability is not synthesizability; the skill says both.
-
-`pipeline.py stages <flow>` names the skill that runs each stage. In the catalyst flow, for example:
-- `catalyst-adsorption` computes adsorption energies, or `adsorption-energy-ml` predicts them.
-- `catalyst-screening` then holds them against the reaction's windows.
-
-**Trust** checks the tools behind the numbers, from the bottom up. `pipeline.py checks` prints this ladder:
-
-```
-models                materials-eval, crystal-property-ml, crystal-text, adsorption-energy-ml, polymer-property-ml, ionic-liquid-co2
-data                  materials-data, crystal-augmentation
-simulated properties  water-model-validation, thermal-transport-md, ion-nanoconfinement, polymer-md, phase-field
-force field           mlff-md-stability, mlip-relaxation
-functional            xc-functional-check
-inputs                simulation-input-lint
-```
-
-The `simulator` flow walks the same rungs for someone building or choosing a simulator, so those skills have an entry point too:
-
-```
-simulator  scope -> inputs -> functional -> forcefield -> properties -> report
-```
-
-The rungs run from the physics up to the statistics. A simulated property is only as good as the force field behind it. A machine-learned force field is only as good as its MD stability and the functional its training data came from. A model trained on simulated labels inherits every rung below it, and is still only as good as the split it was scored on. Five of the models-rung skills (`crystal-text`, `crystal-augmentation`, `adsorption-energy-ml`, `polymer-property-ml`, `ionic-liquid-co2`) share one pattern: prepare the data for the representation, split by the group the model will meet as new (chemical system, polymer, ion, surface), score against a baseline, and audit for leakage. When a rung is skipped, the report should list it as a caveat.
-
-The lab's papers cover both halves:
-- **Discover:** models and agents that propose crystals, alloys, polymers, catalysts and frameworks.
-- **Trust:** work on whether functionals, force fields, water models and MD measurements hold up.
-
-Every skill in this repo sits in a flow, on the ladder, or both, and a test enforces this.
-
-<p align="center"><img src="docs/img/fig_pipeline.png" alt="Crystal flow on 23 cubic binaries: 23 candidates through triage and relaxation, 4 after the prediction gate; predicted against experimental gaps for the 8 labelled ones" width="85%"></p>
-
+More questions, with the exact commands, are in [Which skill do I need?](docs/use-cases.md).
 
 ## What's inside
 
@@ -162,17 +147,60 @@ The `simulator` flow and the lower rungs of the trust ladder: inputs, functional
 <tr><td><img src="docs/icons/phase-field.svg" width="80" alt=""></td><td><a href="skills/phase-field"><b><code>phase-field</code></b></a> 🔬</td><td>Cahn-Hilliard phase segregation: spinodal check, simulation, morphology statistics, coarsening exponent, surrogate comparison</td><td><a href="https://arxiv.org/abs/1803.08993">Deep learning phase segregation</a> · <a href="docs/tutorials/phase-field.md">tutorial</a></td></tr>
 </table>
 
-## Install
+## How the skills fit together
 
-From the clone (see [Try it in a minute](#try-it-in-a-minute)):
+Every number in a materials project raises two questions: **is this candidate worth keeping**, and **can the tool that produced the number be trusted**. The skills split along those two questions.
 
-```bash
-npx skills add ./ --all                                  # every skill, into your agent
-npx skills add ./ --skill crystal-structure-tools        # one skill
-npx skills add ./ --list                                 # see what's inside without installing
+**Discover** finds the candidates. [`materials-pipeline`](skills/materials-pipeline) runs a project through one of eight discovery flows. It keeps one candidates table and an append-only ledger, and collects each skill's JSON or CSV output into the table. It applies gate rules such as `vec<6.87`, where a missing value fails the gate. It also says which skill runs next and writes the report.
+
+```
+crystal    scope -> generate -> triage -> relax -> stability -> predict -> select -> report
+alloy      scope -> generate -> triage -> predict -> process -> select -> report
+process    scope -> generate -> triage -> validate -> select -> report
+catalyst   scope -> generate -> relax -> adsorb -> screen -> validate -> select -> report
+framework  scope -> generate -> triage -> pores -> validate -> select -> report
+membrane   scope -> generate -> sieve -> channel -> validate -> select -> report
+polymer    scope -> generate -> triage -> predict -> simulate -> select -> report
+solvent    scope -> generate -> triage -> predict -> select -> report
 ```
 
-Or install one group from [What's inside](#whats-inside):
+Every discovery flow ends the same way: `select` ranks the survivors on every objective and picks the next batch to compute or make (`candidate-selection`), so a flow ends in a decision, not only a table. The `crystal` flow also has a `stability` stage (`phase-stability`: energy above the convex hull) so that a candidate is not ranked before it is checked against the phases it could decompose into. The hull is only as complete as the competing phases you supply, and stability is not synthesizability; the skill says both.
+
+`pipeline.py stages <flow>` names the skill that runs each stage. In the catalyst flow, for example:
+- `catalyst-adsorption` computes adsorption energies, or `adsorption-energy-ml` predicts them.
+- `catalyst-screening` then holds them against the reaction's windows.
+
+**Trust** checks the tools behind the numbers, from the bottom up. `pipeline.py checks` prints this ladder:
+
+```
+models                materials-eval, crystal-property-ml, crystal-text, adsorption-energy-ml, polymer-property-ml, ionic-liquid-co2
+data                  materials-data, crystal-augmentation
+simulated properties  water-model-validation, thermal-transport-md, ion-nanoconfinement, polymer-md, phase-field
+force field           mlff-md-stability, mlip-relaxation
+functional            xc-functional-check
+inputs                simulation-input-lint
+```
+
+The `simulator` flow walks the same rungs for someone building or choosing a simulator, so those skills have an entry point too:
+
+```
+simulator  scope -> inputs -> functional -> forcefield -> properties -> report
+```
+
+The rungs run from the physics up to the statistics. A simulated property is only as good as the force field behind it. A machine-learned force field is only as good as its MD stability and the functional its training data came from. A model trained on simulated labels inherits every rung below it, and is still only as good as the split it was scored on. Five of the models-rung skills (`crystal-text`, `crystal-augmentation`, `adsorption-energy-ml`, `polymer-property-ml`, `ionic-liquid-co2`) share one pattern: prepare the data for the representation, split by the group the model will meet as new (chemical system, polymer, ion, surface), score against a baseline, and audit for leakage. When a rung is skipped, the report should list it as a caveat.
+
+The lab's papers cover both halves:
+- **Discover:** models and agents that propose crystals, alloys, polymers, catalysts and frameworks.
+- **Trust:** work on whether functionals, force fields, water models and MD measurements hold up.
+
+Every skill in this repo sits in a flow, on the ladder, or both, and a test enforces this.
+
+<p align="center"><img src="docs/img/fig_pipeline.png" alt="Crystal flow on 23 cubic binaries: 23 candidates through triage and relaxation, 4 after the prediction gate; predicted against experimental gaps for the 8 labelled ones" width="85%"></p>
+
+## Install only some skills
+
+`npx skills add ./ --list` shows what is inside. Install one group from [What's inside](#whats-inside):
+
 ```bash
 # Run the project and the data
 npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
@@ -188,9 +216,15 @@ npx skills add ./ --skill polymer-design --skill polymer-property-ml --skill pol
 npx skills add ./ --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
 ```
 
-## Real results
+## See it
 
-Everything below was produced by the skills' own commands, grouped as in [What's inside](#whats-inside). `experiments/*.sh` chains the commands ([how to re-run](experiments/README.md)), and the outputs are in `docs/results/`. What these results do not show is listed under [Scope and honesty notes](#scope-and-honesty-notes).
+<p align="center"><a href="docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 29 skills"></a></p>
+<p align="center"><b><a href="docs/videos.md">▶ Watch the video (2:15)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library.<br><sub>Preview runs at 4× speed. <a href="docs/media/ms_full.mp4">Full MP4</a>.</sub></p>
+
+<details>
+<summary><b>Real results</b>: numbers the skills produced on real inputs (click to expand)</summary>
+
+Everything below was produced by the skills' own commands, grouped as in [What's inside](#whats-inside). `experiments/*.sh` chains the commands ([how to re-run](experiments/README.md)), and the outputs are in `docs/results/`. What these results do not show is listed under [What these skills do not do](#what-these-skills-do-not-do).
 
 | Area | Check | Result |
 |---|---|---|
@@ -215,32 +249,9 @@ Everything below was produced by the skills' own commands, grouped as in [What's
 
 <p align="center"><img src="docs/img/fig_catalyst.png" alt="Histogram of 227 *OH adsorption energies from Catalyst-Agent's ORR log with the 0.9 to 1.1 eV window" width="49%"> <img src="docs/img/fig_water.png" alt="Single-site water model c34: density and compressibility within tolerance, thermal expansion 47 percent low" width="49%"></p>
 
-## Dependencies
+</details>
 
-| Needs | Skills |
-|---|---|
-| nothing (standard library) | `materials-pipeline`, `phase-stability`, `candidate-selection`, `alloy-design`, `additive-manufacturing`, `simulation-input-lint`, `materials-data` (formula parsing only), `catalyst-screening` (all but `modify`), `polymer-md`, `thermal-transport-md`, `water-model-validation`, `xc-functional-check` |
-| `numpy` | `crystal-structure-tools`, `crystal-property-ml`, `materials-eval`, `membrane-nanopore`, `adsorption-energy-ml` (text and splits need nothing), `ion-nanoconfinement`, `phase-field`, `mlff-md-stability` |
-| `numpy`, `scipy` | `mof-design` |
-| `scipy` (optional) | `mlip-relaxation eos`: without it a cubic fit gives the volume and bulk modulus B0 but not B0' |
-| `ase` (+ `mace-torch` for the machine-learned potential) | `mlip-relaxation`, `catalyst-adsorption`, `crystal-augmentation`, `crystal-text`; `catalyst-screening modify`, `adsorption-energy-ml text`, `mlff-md-stability` trajectories and `smoothness` |
-| `scikit-learn` | random forest and gradient boosting in `crystal-property-ml` (optional) |
-| `rdkit` | `polymer-design`, `polymer-property-ml` (tokenizer and sequences need nothing; baselines also need `numpy`), `ionic-liquid-co2` (baselines also need `numpy`) |
-| `matminer` | `materials-data fetch` (optional) |
-| `spglib` | `crystal-structure-tools symmetry`, `crystal-text` space groups (optional) |
-| `pypdf`, `rank_bm25`; optional `sentence-transformers` | `materials-literature-rag` |
-
-Tests that need a missing package print `SKIP` and exit 0, so the stdlib skills can be checked anywhere. A command that needs a missing package exits with a one-line message naming it. On macOS, numpy 2.0.2 prints spurious `divide by zero encountered in matmul` warnings even for a plain matrix product; the numbers `mof-design` reports are unaffected, and a different numpy version avoids the noise. The media tools (`tools/make_figures.py`, `make_icons.py`, `make_video.py`, `make_cartoon.py`, `join_videos.py`) additionally need `matplotlib`, `pillow`, `numpy`, `imageio`, `imageio-ffmpeg` and `resvg-py` (or `cairosvg`). The soundtrack is synthesized, so no text-to-speech tool is needed.
-`tools/make_elements.py` regenerates the element table in `references/` from pymatgen; the shipped copies need nothing.
-
-## Tests
-
-```bash
-python tests/run_all.py                      # every skill's tests, the end-to-end flow test, the coherence test and the CLI smoke test (exit 1 on failure)
-python skills/<skill>/tests/test_*.py        # one skill
-```
-
-## Scope and honesty notes
+## What these skills do not do
 
 - These skills do not reproduce the papers' trained models or benchmark numbers. Each SKILL.md says which part is the paper's and which part is the script.
 - Screening rules (VEC, size mismatch, keyhole number, lack-of-fusion index, hydrated-ion sieving) are necessary conditions or locating aids. None replaces an experiment or a first-principles calculation.
@@ -249,30 +260,12 @@ python skills/<skill>/tests/test_*.py        # one skill
 - Energies from different calculators are never comparable; every relaxation and adsorption output names its calculator.
 - The reading list holds only papers whose titles and authors were checked against the arXiv listing. Check a paper's page before citing details from it.
 - Every number a SKILL.md attributes to a paper (accuracies, counts, conductivities, descriptor windows) was checked against the paper's arXiv abstract or its public repository; GitHub links point to public repositories.
-- Tutorials and unit tests say which inputs are synthetic (small examples generated with a known answer so the output can be checked) and which are published values. The published inputs and their sources are listed in [`experiments/data/README.md`](experiments/data/README.md).
+- Tutorials and unit tests say which inputs are synthetic (small examples generated with a known answer so the output can be checked) and which are published values. [`docs/tutorials/data/README.md`](docs/tutorials/data/README.md) classifies every tutorial input, and the published experiment inputs and their sources are in [`experiments/data/README.md`](experiments/data/README.md). `tests/test_provenance.py` enforces both.
 - `adsorption-energy-ml` writes a simplified first-shell version of CatBERTa's text; to run CatBERTa's released checkpoints, generate text with its own code.
 
-## Repo layout
+## For contributors
 
-```
-skills/<skill-name>/
-├── SKILL.md          # frontmatter (name, description) + instructions
-├── scripts/          # deterministic code the agent runs
-├── tests/            # runnable checks (fixtures are synthetic unless a file under tests/data says otherwise)
-└── references/       # tables and data loaded on demand (some skills)
-_template/            # starter skill (ignored by the installer)
-tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
-tools/                # skill_groups.py: the Discover and Trust groups, used by this README and the video
-                      # make_fit_sections.py: each SKILL.md's 'Where this fits' and the flow table in docs/use-cases.md
-                      # scrub_paths.py: strips a run's working directory from recorded results (the experiments call it)
-                      # make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py: all media
-experiments/          # shell scripts that run the real experiments with the skills' commands
-docs/                 # website: use cases, tutorials, videos, icons, figures, recorded results, media (GitHub Pages)
-```
-
-## Contributing a new skill
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Add a skill with [CONTRIBUTING.md](CONTRIBUTING.md). Run every test with `python tests/run_all.py`. The repo layout, dependency table and test notes are in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/dependencies.md](docs/dependencies.md).
 
 ## Citation
 

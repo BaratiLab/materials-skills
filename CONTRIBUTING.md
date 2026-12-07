@@ -58,3 +58,28 @@ Then try 3 prompts: one obvious, one phrased oddly, one that should *not* trigge
 ## 7. Submit
 
 Open a PR. Add a row to the README table for its group (Discover or Trust), with the paper link if the skill packages a paper, and run `python tests/run_all.py`.
+
+## Running the tests
+
+```bash
+python tests/run_all.py                      # every skill's tests, the end-to-end flow test, the coherence test and the CLI smoke test (exit 1 on failure)
+python skills/<skill>/tests/test_*.py        # one skill
+```
+
+## Repo layout
+
+```
+skills/<skill-name>/
+├── SKILL.md          # frontmatter (name, description) + instructions
+├── scripts/          # deterministic code the agent runs
+├── tests/            # runnable checks (fixtures are synthetic unless a file under tests/data says otherwise)
+└── references/       # tables and data loaded on demand (some skills)
+_template/            # starter skill (ignored by the installer)
+tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
+tools/                # skill_groups.py: the Discover and Trust groups, used by this README and the video
+                      # make_fit_sections.py: each SKILL.md's 'Where this fits' and the flow table in docs/use-cases.md
+                      # scrub_paths.py: strips a run's working directory from recorded results (the experiments call it)
+                      # make_figures.py, make_icons.py, make_video.py, make_cartoon.py, join_videos.py: all media
+experiments/          # shell scripts that run the real experiments with the skills' commands
+docs/                 # website: use cases, tutorials, videos, icons, figures, recorded results, media (GitHub Pages)
+```
