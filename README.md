@@ -21,11 +21,10 @@ You need Python 3. Some skills use extra packages; they tell you which one if it
 **1. Install the skills into your agent**
 
 ```bash
-git clone https://github.com/BaratiLab/materials-skills.git
-cd materials-skills && npx skills add ./ --all
+npx skills add BaratiLab/materials-skills --all
 ```
 
-Prefer a few? `npx skills add ./ --list` shows what is inside, and `npx skills add ./ --skill alloy-design --skill catalyst-screening` installs just those.
+Prefer a few? `npx skills add BaratiLab/materials-skills --list` shows what is inside, and `npx skills add BaratiLab/materials-skills --skill alloy-design --skill catalyst-screening` installs just those.
 
 **2. Ask in plain language**
 
@@ -199,21 +198,21 @@ Every skill in this repo sits in a flow, on the ladder, or both, and a test enfo
 
 ## Install only some skills
 
-`npx skills add ./ --list` shows what is inside. Install one group from [What's inside](#whats-inside):
+`npx skills add BaratiLab/materials-skills --list` shows what is inside. Install one group from [What's inside](#whats-inside):
 
 ```bash
 # Run the project and the data
-npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
+npx skills add BaratiLab/materials-skills --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
 # Crystals, alloys and processing
-npx skills add ./ --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing --skill phase-stability
+npx skills add BaratiLab/materials-skills --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing --skill phase-stability
 # Catalysts
-npx skills add ./ --skill catalyst-adsorption --skill adsorption-energy-ml --skill catalyst-screening
+npx skills add BaratiLab/materials-skills --skill catalyst-adsorption --skill adsorption-energy-ml --skill catalyst-screening
 # Porous materials, membranes and ions
-npx skills add ./ --skill mof-design --skill membrane-nanopore --skill ion-nanoconfinement
+npx skills add BaratiLab/materials-skills --skill mof-design --skill membrane-nanopore --skill ion-nanoconfinement
 # Polymers and CO2 solvents
-npx skills add ./ --skill polymer-design --skill polymer-property-ml --skill polymer-md --skill ionic-liquid-co2
+npx skills add BaratiLab/materials-skills --skill polymer-design --skill polymer-property-ml --skill polymer-md --skill ionic-liquid-co2
 # Checking the simulator
-npx skills add ./ --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
+npx skills add BaratiLab/materials-skills --skill simulation-input-lint --skill xc-functional-check --skill mlff-md-stability --skill water-model-validation --skill thermal-transport-md --skill phase-field
 ```
 
 ## See it
