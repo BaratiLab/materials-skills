@@ -1,0 +1,11 @@
+{
+ "D_pbc_1e-9_m2_s": 2.3772,
+ "fit_ps": [
+  10.0,
+  60.0
+ ],
+ "yeh_hummer_correction": 0.2811,
+ "diffusion_1e-9_m2_s": 2.6583,
+ "viscosity_mPa_s_used": 0.89,
+ "note": "use the model's own viscosity if known; the experimental value is the default"
+}

@@ -1,0 +1,5 @@
+{
+ "expansion_per_K": 0.0004869617732041041,
+ "at_K": 298.15,
+ "method": "quadratic V(T), alpha = V'/V at T"
+}

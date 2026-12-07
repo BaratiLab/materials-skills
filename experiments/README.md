@@ -16,6 +16,7 @@ Each script runs the skills' own commands on real inputs and writes JSON, CSV or
 | `10_stability_and_selection.sh` | B2 CuAu and two open fluorite-type compositions against fcc Cu and Au with EMT energies (formation energy and hull); the alloy screen ranked on entropy against size mismatch and a diverse batch of five | ase, numpy | seconds |
 | `11_adsorption_dataset.sh` | EMT adsorption energies of CO, H, O, N and C on fcc(111), (100) and (110) of seven metals: 280 relaxed minima in one table, the input of the adsorption-energy-ml tutorial | ase, numpy | 3 min |
 | `12_thermal_md.sh` | Solid argon (Lennard-Jones) in LAMMPS: four independent Green-Kubo runs and Mueller-Plathe NEMD at four box lengths, analysed with `thermal-transport-md` | lammps, mpich, numpy | 10 min |
+| `13_water_spce.sh` | 512 SPC/E water molecules in LAMMPS: density and compressibility from 400 ps of NPT, thermal expansion from seven temperatures, diffusion from the oxygen MSD, scored against experiment with `water-model-validation` | lammps, mpich, numpy | 1.5 h on 10 cores |
 | `14_polymer_kg.sh` | A Kremer-Grest bead-spring melt in LAMMPS: the equilibration gate on a density series and the glass transition from a cooling scan, with `polymer-md`, repeated for three seeds | lammps, mpich, numpy | 10 min |
 | `15_emt_md.sh` | Copper (EMT, 256 atoms) molecular dynamics at 300 K and 2500 K plus an NVE run, scored with `mlff-md-stability`: stability, energy drift, RDF and force smoothness | ase, numpy | 3 min |
 
