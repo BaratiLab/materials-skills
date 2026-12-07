@@ -1,5 +1,5 @@
 {
- "_note": "Typical handbook values for room-temperature-to-melt averages, rounded. They are starting points: replace them with measured or CALPHAD values and an absorptivity measured for your powder and laser before drawing conclusions. k is an effective conductivity for the Rosenthal solution, not the room-temperature value.",
+ "_note": "Rounded, typical handbook-range values with no single citation: not measurements and not taken from one table. Room-temperature-to-melt averages. They are starting points: replace them with measured or CALPHAD values and an absorptivity measured for your powder and laser before drawing conclusions. k is an effective conductivity for the Rosenthal solution, not the room-temperature value.",
  "316L":      {"rho": 7900, "cp": 650, "k": 24.0, "T_solidus": 1658, "T_liquidus": 1700, "L_fusion": 2.6e5, "absorptivity": 0.40, "family": "austenitic stainless steel"},
  "17-4PH":    {"rho": 7800, "cp": 600, "k": 25.0, "T_solidus": 1677, "T_liquidus": 1713, "L_fusion": 2.6e5, "absorptivity": 0.40, "family": "precipitation-hardening stainless steel"},
  "Ti-6Al-4V": {"rho": 4430, "cp": 750, "k": 18.0, "T_solidus": 1878, "T_liquidus": 1933, "L_fusion": 2.9e5, "absorptivity": 0.35, "family": "titanium alloy"},

@@ -20,7 +20,7 @@ pip install numpy ase
 cd skills/adsorption-energy-ml
 cp -r ../../docs/tutorials/data/adsorption-energy-ml/. .    # the tutorial's input files
 ```
-Inputs used below (`systems.csv`, `preds.csv`) are in [`docs/tutorials/data/adsorption-energy-ml/`](data/adsorption-energy-ml/).
+Inputs used below (`systems.csv`, `preds.csv`) are in [`docs/tutorials/data/adsorption-energy-ml/`](data/adsorption-energy-ml/). **The energies are synthetic**: generated from a formula on real alloy names so that the importance ranking has a known answer. They are not DFT and not CatBERTa's data.
 
 ## 1. Write the text
 ```bash

@@ -13,7 +13,7 @@ pip install numpy ase spglib
 cd skills/crystal-text
 cp -r ../../docs/tutorials/data/crystal-text/. .    # the tutorial's input files
 ```
-Inputs used below (`train_cifs`, `gaps.csv`) are in [`docs/tutorials/data/crystal-text/`](data/crystal-text/).
+Inputs used below (`train_cifs`, `gaps.csv`) are in [`docs/tutorials/data/crystal-text/`](data/crystal-text/). The structures are idealised prototypes built with `ase`, and the band gaps are rounded textbook values (see the [data README](data/README.md)); neither comes from a dataset.
 
 ## 1. Describe
 ```bash

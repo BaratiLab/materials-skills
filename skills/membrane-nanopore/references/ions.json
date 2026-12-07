@@ -1,5 +1,5 @@
 {
- "_note": "Ion and water sizes from standard physical-chemistry tables (Nightingale 1959, Marcus 1988 style values), in angstrom. Hydrated radii depend on the source; the skill reports which key it used.",
+ "_note": "Angstrom. Bare radii are Shannon (1976) crystal radii (SO4-- is its thermochemical radius, Marcus 1988); hydrated radii are Nightingale (1959) Stokes-type values. Hydrated radii depend on the source; the skill reports which key it used.",
  "bare_radius_A":     {"Li+": 0.76, "Na+": 1.02, "K+": 1.38, "Cs+": 1.67, "Mg2+": 0.72, "Ca2+": 1.00, "Cl-": 1.81, "Br-": 1.96, "F-": 1.33, "SO4--": 2.30},
  "hydrated_radius_A": {"Li+": 3.82, "Na+": 3.58, "K+": 3.31, "Cs+": 3.29, "Mg2+": 4.28, "Ca2+": 4.12, "Cl-": 3.32, "Br-": 3.30, "F-": 3.52, "SO4--": 3.79},
  "water_kinetic_diameter_A": 2.65

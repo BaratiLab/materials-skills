@@ -13,7 +13,7 @@ pip install numpy ase
 cd skills/crystal-augmentation
 cp -r ../../docs/tutorials/data/crystal-augmentation/. .    # the tutorial's input files
 ```
-Inputs used below (`train_cifs`, `train_ids.csv`, `test_ids.csv`) are in [`docs/tutorials/data/crystal-augmentation/`](data/crystal-augmentation/).
+Inputs used below (`train_cifs`, `train_ids.csv`, `test_ids.csv`) are in [`docs/tutorials/data/crystal-augmentation/`](data/crystal-augmentation/). The structures are idealised prototypes built with `ase`, not database entries.
 
 ## 1. Augment the training parents
 ```bash
