@@ -1,3 +1,10 @@
+---
+title: "simulation-input-lint"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: Simulation input lint (catch the input mistake before the job runs)
 
 **Skill:** [`simulation-input-lint`](https://github.com/BaratiLab/materials-skills/tree/main/skills/simulation-input-lint) · **Paper:** none. This is a workflow skill: it packages the review an experienced user does before submitting a job, so the lab's DFT and MD agents (for example the [Catalyst-Agent](https://arxiv.org/abs/2603.01311) workflow) do not lose runs to avoidable input errors.

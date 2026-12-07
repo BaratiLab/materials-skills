@@ -1,3 +1,10 @@
+---
+title: "crystal-text"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 6
+---
+
 # Tutorial: Text to Band Gap (crystal descriptions without leakage)
 
 **Skill:** [`crystal-text`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-text) · **Source:**

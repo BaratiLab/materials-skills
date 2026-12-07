@@ -1,0 +1,12 @@
+I"ç<h1 id="discover-run-the-project-and-the-data">Discover: run the project and the data</h1>
+
+<p>Used by every flow: the project tracker, the literature, the data, the metrics and the choice of what to run next.</p>
+
+<ul>
+  <li><a href="/tutorials/materials-pipeline.html"><code class="language-plaintext highlighter-rouge">materials-pipeline</code></a></li>
+  <li><a href="/tutorials/materials-literature-rag.html"><code class="language-plaintext highlighter-rouge">materials-literature-rag</code></a></li>
+  <li><a href="/tutorials/materials-data.html"><code class="language-plaintext highlighter-rouge">materials-data</code></a></li>
+  <li><a href="/tutorials/materials-eval.html"><code class="language-plaintext highlighter-rouge">materials-eval</code></a></li>
+  <li><a href="/tutorials/candidate-selection.html"><code class="language-plaintext highlighter-rouge">candidate-selection</code></a></li>
+</ul>
+:ET

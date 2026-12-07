@@ -1,0 +1,119 @@
+I"p<h1 id="tutorial-materials-knowledge-navigation-agent-structures-an-agent-can-trust">Tutorial: Materials Knowledge Navigation Agent (structures an agent can trust)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-structure-tools"><code class="language-plaintext highlighter-rouge">crystal-structure-tools</code></a> · <strong>Paper:</strong></p>
+<ul>
+  <li>Genmao Zhuang, Amir Barati Farimani, <em>From Natural Language to Materials Discovery: The Materials Knowledge Navigation Agent</em>, arXiv 2026, <a href="https://arxiv.org/abs/2602.11123">arXiv:2602.11123</a></li>
+</ul>
+
+<p>The Materials Knowledge Navigation Agent lets a language model navigate materials knowledge from plain-language questions. Before an agent can reason about a structure it needs a parser that does not guess: this skill reads CIFs with their symmetry operations, checks distances, charge balance and density, and builds prototypes. The agent’s model-side navigation stays in the paper’s repository; this is the deterministic layer under it.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Gatekeeping generated structures:</strong> reject a CIF with overlapping atoms or an impossible charge balance before it reaches a relaxation.</li>
+  <li><strong>Building starting points:</strong> rocksalt, fcc, bcc and other prototypes with a chosen lattice constant.</li>
+  <li><strong>Reading someone else’s CIF:</strong> symmetry-expanded sites, cell, density and space group.</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> <span class="nb">cp</span> <span class="nt">-r</span> skills/crystal-structure-tools ~/.claude/skills/   <span class="c"># or: npx skills add ./ --skill crystal-structure-tools</span>
+pip <span class="nb">install </span>numpy      <span class="c"># optional: spglib for space groups</span>
+<span class="nb">cd </span>skills/crystal-structure-tools <span class="o">&amp;&amp;</span> <span class="nb">mkdir</span> <span class="nt">-p</span> work
+</code></pre></div></div>
+
+<h2 id="1-formula-mass-and-charge-balance">1. Formula, mass and charge balance</h2>
+<p>A formula with parentheses is expanded, and common oxidation states are checked.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystal.py formula <span class="s1">'Ca(OH)2'</span> <span class="nt">--charge</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "formula": "CaH2O2",
+ "atoms_per_formula_unit": 5.0,
+ "molar_mass_g_mol": 74.0927,
+ "charge_balance": {
+  "status": "common",
+  "assignments": [
+   {
+    "Ca": 2,
+    "H": 1,
+    "O": -2
+   }
+  ]
+ }
+}
+</code></pre></div></div>
+
+<h2 id="2-build-a-prototype">2. Build a prototype</h2>
+<p>Eight sites make the rocksalt conventional cell.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystal.py proto rocksalt Na Cl <span class="nt">--a</span> 5.64 <span class="nt">--out</span> work/nacl.cif
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{"written": "work/nacl.cif", "prototype": "rocksalt", "sites": 8}
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystal.py parse work/nacl.cif
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "name": "rocksalt_NaCl",
+ "formula": "NaCl",
+ "n_sites": 8,
+ "cell": {
+  "a": 5.64,
+  "b": 5.64,
+  "c": 5.64,
+  "alpha": 90.0,
+  "beta": 90.0,
+  "gamma": 90.0
+ },
+ "volume_A3": 179.4061
+}
+</code></pre></div></div>
+
+<h2 id="3-validate-it">3. Validate it</h2>
+<p><code class="language-plaintext highlighter-rouge">validate</code> exits with code 1 when a hard check fails (overlapping atoms, a nonsensical cell), so an agent can branch on the exit code.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystal.py validate work/nacl.cif
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "density_g_cm3": 2.164,
+ "min_distance_A": 2.82,
+ "charge": {
+  "status": "balanced",
+  "example": {
+   "Cl": -1,
+   "Na": 1
+  }
+ },
+ "close_contacts": [],
+ "problems": [],
+ "valid": true
+}
+</code></pre></div></div>
+
+<h2 id="4-space-group">4. Space group</h2>
+<p>When spglib is installed the skill reports the space group and number of operations.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystal.py symmetry work/nacl.cif
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{"space_group": "Fm-3m", "number": 225, "n_operations": 192, "symprec": 0.01}
+</code></pre></div></div>
+
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<ul>
+  <li>Validation is geometric and chemical bookkeeping; it does not say whether a structure is stable.</li>
+  <li>The agent’s knowledge navigation from the paper is not reproduced here.</li>
+</ul>
+
+<p>Run the skill’s tests with <code class="language-plaintext highlighter-rouge">python skills/crystal-structure-tools/tests/*.py</code>. <a href="/">← Back to the skills</a></p>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> any CIF file, or a formula string such as <code class="language-plaintext highlighter-rouge">"Ca(OH)2"</code>.</li>
+  <li><strong>Names that are fixed:</strong> none; the column and file names above are all chosen on the command line.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>triage</strong> stage of the <code class="language-plaintext highlighter-rouge">crystal</code> flow (columns <code class="language-plaintext highlighter-rouge">density_g_cm3</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

@@ -1,3 +1,10 @@
+---
+title: "polymer-property-ml"
+parent: "Discover: polymers and CO2 solvents"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: TransPolymer (polymer sequences, grouped splits and baselines)
 
 **Skill:** [`polymer-property-ml`](https://github.com/BaratiLab/materials-skills/tree/main/skills/polymer-property-ml) · **Paper:**

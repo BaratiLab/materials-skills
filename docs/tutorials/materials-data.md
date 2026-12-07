@@ -1,3 +1,10 @@
+---
+title: "materials-data"
+parent: "Discover: run the project and the data"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: Materials data (audit the table before you train on it)
 
 **Skill:** [`materials-data`](https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-data) · **Source of the data:** the Matbench benchmark, Dunn et al., *Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm*, npj Computational Materials 6, 138 (2020), [doi:10.1038/s41524-020-00406-3](https://doi.org/10.1038/s41524-020-00406-3). No lab paper: this is a workflow skill. It is the first step of the lab's data-driven studies, such as [MatInformer](https://arxiv.org/abs/2308.16259) and [Crystal Twins](https://arxiv.org/abs/2205.01893), where results depend on the table.

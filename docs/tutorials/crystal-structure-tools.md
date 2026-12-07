@@ -1,3 +1,10 @@
+---
+title: "crystal-structure-tools"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: Materials Knowledge Navigation Agent (structures an agent can trust)
 
 **Skill:** [`crystal-structure-tools`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-structure-tools) · **Paper:**

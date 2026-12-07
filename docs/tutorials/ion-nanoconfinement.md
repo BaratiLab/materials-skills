@@ -1,3 +1,10 @@
+---
+title: "ion-nanoconfinement"
+parent: "Discover: porous materials, membranes and ions"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: IonNet (ions in charged nanochannels)
 
 **Skill:** [`ion-nanoconfinement`](https://github.com/BaratiLab/materials-skills/tree/main/skills/ion-nanoconfinement) · **Source:**

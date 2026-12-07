@@ -17,6 +17,8 @@ r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_fit_sectio
 check("every SKILL.md has a current 'Where this fits' section", r.returncode == 0)
 r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_own_data_sections.py"), "--check"], capture_output=True, text=True)
 check("every tutorial has a current 'Use your own data' section", r.returncode == 0)
+r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_site_nav.py"), "--check"], capture_output=True, text=True)
+check("every documentation page has current site navigation front matter", r.returncode == 0)
 readme = open(os.path.join(ROOT, "README.md")).read()
 for flow, stages in P.FLOWS.items():
     check(f"README shows the {flow} flow as the pipeline defines it", f"{flow:10s} " + " -> ".join(s[0] for s in stages) in readme)

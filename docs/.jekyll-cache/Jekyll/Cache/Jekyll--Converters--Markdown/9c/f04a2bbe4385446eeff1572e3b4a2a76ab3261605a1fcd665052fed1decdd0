@@ -1,0 +1,193 @@
+I"I0<h1 id="tutorial-catalyst-agent-reaction-windows-limiting-potentials-and-modification-trials">Tutorial: Catalyst-Agent (reaction windows, limiting potentials and modification trials)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/catalyst-screening"><code class="language-plaintext highlighter-rouge">catalyst-screening</code></a> · <strong>Paper:</strong></p>
+<ul>
+  <li>Achuth Chandrasekhar, Janghoon Ock, Amir Barati Farimani, <em>Catalyst-Agent: Autonomous heterogeneous catalyst screening with an LLM Agent</em>, arXiv 2026, <a href="https://arxiv.org/abs/2603.01311">arXiv:2603.01311</a> · code: <a href="https://github.com/BaratiLab/Catalyst_agent">BaratiLab/Catalyst_agent</a></li>
+</ul>
+
+<p>Catalyst-Agent retrieves bulk structures, cuts facets, computes adsorption energies with a universal potential (AdsorbML with UMA) and, when a surface misses the target, applies a small strain or a surface dopant and tries again. The numbers it gates on are windows on adsorption energies. This skill applies those windows, adds the thermodynamics behind ORR and HER, says which way to nudge a near miss and logs every trial. The energies below are the values Catalyst-Agent reported in its CO2RR run (<code class="language-plaintext highlighter-rouge">CO2RR.txt</code> in the code repository); no calculation was repeated here.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Reaction triage:</strong> pass/fail per material and facet with the reason</li>
+  <li><strong>ORR and HER:</strong> limiting potential, overpotential and dG_H from adsorption energies</li>
+  <li><strong>Near misses:</strong> direction and size of the change needed, strain and dopant applied to a slab, a trial log</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> <span class="nb">cp</span> <span class="nt">-r</span> skills/catalyst-screening ~/.claude/skills/   <span class="c"># or: npx skills add ./ --skill catalyst-screening</span>
+pip <span class="nb">install </span>ase    <span class="c"># only for `modify`</span>
+<span class="nb">cd </span>skills/catalyst-screening
+<span class="nb">cp</span> <span class="nt">-r</span> ../../docs/tutorials/data/catalyst-screening/. <span class="nb">.</span>    <span class="c"># the tutorial's input files</span>
+</code></pre></div></div>
+<p>Inputs used below (<code class="language-plaintext highlighter-rouge">co2rr.csv</code>) are in <a href="data/catalyst-screening/"><code class="language-plaintext highlighter-rouge">docs/tutorials/data/catalyst-screening/</code></a>.</p>
+
+<h2 id="1-read-the-windows">1. Read the windows</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py targets <span class="nt">--reaction</span> CO2RR
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "CO2RR": {
+  "name": "CO2 reduction beyond CO (selectivity against HER)",
+  "descriptors": {
+   "E_CO": {
+    "adsorbate": "*CO",
+    "min": -0.82,
+    "max": -0.52,
+    "reference": "CO"
+   },
+   "E_H": {
+    "adsorbate": "*H",
+    "min": 0.33,
+    "max": null,
+    "reference": "1/2 H2"
+   },
+   "formation_energy_eV_atom": {
+    "adsorbate": null,
+    "min": null,
+    "max": -0.1,
+    "reference": "elemental phases"
+   }
+  },
+  "note": "*CO must bind moderately (to be reduced further, not poison) while *H binds weakly enough to suppress hydrogen evolution; formation energy &lt; -0.1 eV/atom removes obviously unstable phases."
+ }
+}
+</code></pre></div></div>
+
+<h2 id="2-screen-the-surfaces">2. Screen the surfaces</h2>
+<p><code class="language-plaintext highlighter-rouge">co2rr.csv</code> holds four A3B intermetallics with the CO<em>, H</em> and formation energies Catalyst-Agent reported (<a href="https://github.com/BaratiLab/Catalyst_agent/blob/main/CO2RR.txt"><code class="language-plaintext highlighter-rouge">CO2RR.txt</code></a> in its repository; real values).</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py screen co2rr.csv <span class="nt">--reaction</span> CO2RR <span class="nt">--out</span> screened.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "reaction": "CO2RR",
+ "windows": {
+  "E_CO": [
+   -0.82,
+   -0.52
+  ],
+  "E_H": [
+   0.33,
+   null
+  ],
+  "formation_energy_eV_atom": [
+   null,
+   -0.1
+  ]
+ },
+ "rows": 4,
+ "rows_pass": 3,
+ "materials": 4,
+ "materials_with_a_passing_facet": [
+  "Pb3Y",
+  "Sn3Sc",
+  "Sn3Y"
+ ],
+ "near_misses": [
+  {
+   "material": "Tl3La",
+   "facet": "111",
+   "distance_eV": 0.0931,
+   "why": "E_H=+0.237 below +0.33 (binds too strongly)"
+  }
+ ],
+ "caveat": "descriptor windows triage surfaces; they do not predict activity, stability under bias or selectivity",
+ "out": "screened.csv"
+}
+</code></pre></div></div>
+
+<h2 id="3-nudge-the-near-miss">3. Nudge the near miss</h2>
+<p>Tl3La(111) binds H slightly too strongly.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py suggest <span class="nt">--reaction</span> CO2RR <span class="nt">--set-value</span> <span class="nv">E_CO</span><span class="o">=</span><span class="nt">-0</span>.613 <span class="nt">--set-value</span> <span class="nv">E_H</span><span class="o">=</span>0.2369 <span class="nt">--set-value</span> <span class="nv">formation_energy_eV_atom</span><span class="o">=</span><span class="nt">-0</span>.347  <span class="c"># output trimmed to the keys shown</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "pass": false,
+ "reasons": [
+  "E_H=+0.237 below +0.33 (binds too strongly)"
+ ],
+ "advice": [
+  {
+   "descriptor": "E_H",
+   "move": "weaken binding",
+   "by_eV": 0.093,
+   "try": "compressive strain (positive strain here) or a more noble (later, filled-d) dopant"
+  }
+ ],
+ "conflict": false
+}
+</code></pre></div></div>
+
+<p>Catalyst-Agent applied +5 % compressive strain and recomputed: CO* -0.619, H* +0.3315. Log both runs:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py trial trials.jsonl <span class="nt">--reaction</span> CO2RR <span class="nt">--material</span> Tl3La <span class="nt">--facet</span> 111 <span class="nt">--run</span> 0 <span class="nt">--set-value</span> <span class="nv">E_CO</span><span class="o">=</span><span class="nt">-0</span>.613 <span class="nt">--set-value</span> <span class="nv">E_H</span><span class="o">=</span>0.2369 <span class="nt">--set-value</span> <span class="nv">formation_energy_eV_atom</span><span class="o">=</span><span class="nt">-0</span>.347  <span class="c"># output trimmed to the keys shown</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "run": 0,
+ "pass": false,
+ "reasons": [
+  "E_H=+0.237 below +0.33 (binds too strongly)"
+ ]
+}
+</code></pre></div></div>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py trial trials.jsonl <span class="nt">--reaction</span> CO2RR <span class="nt">--material</span> Tl3La <span class="nt">--facet</span> 111 <span class="nt">--run</span> 1 <span class="nt">--change</span> <span class="s2">"+5% compressive"</span> <span class="nt">--set-value</span> <span class="nv">E_CO</span><span class="o">=</span><span class="nt">-0</span>.619 <span class="nt">--set-value</span> <span class="nv">E_H</span><span class="o">=</span>0.3315 <span class="nt">--set-value</span> <span class="nv">formation_energy_eV_atom</span><span class="o">=</span><span class="nt">-0</span>.347  <span class="c"># output trimmed to the keys shown</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "run": 1,
+ "change": "+5% compressive",
+ "pass": true,
+ "runs_for_this_surface": 2,
+ "first_pass_run": 1
+}
+</code></pre></div></div>
+
+<p>To make the strained slab yourself: <code class="language-plaintext highlighter-rouge">python scripts/screen.py modify slab.cif --strain 0.05 --out slab_c5.cif</code> (positive is compressive, as in the paper), then recompute the energies with the same calculator.</p>
+
+<h2 id="4-orr-thermodynamics">4. ORR thermodynamics</h2>
+<p>A Pt-like free energy of *OH, with the scaling relations filling in *O and *OOH:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/screen.py orr <span class="nt">--g-oh</span> 0.8
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "dG_OH": 0.8,
+ "dG_O": 1.6,
+ "dG_OOH": 4.0,
+ "step_dG_eV_at_0V": {
+  "O2 -&gt; *OOH": -0.92,
+  "*OOH -&gt; *O": -2.4,
+  "*O -&gt; *OH": -0.8,
+  "*OH -&gt; H2O": -0.8
+ },
+ "limiting_potential_V": 0.8,
+ "overpotential_V": 0.43,
+ "potential_determining_step": "*OH -&gt; H2O",
+ "side": "binds too strongly (removal of *OH limits)",
+ "assumed": [
+  "dG_OOH = dG_OH + 3.2 (scaling)",
+  "dG_O = 2 dG_OH (scaling)"
+ ],
+ "corrections": "inputs taken as free energies",
+ "volcano_top": "with scaling only, U_L peaks near 0.86 V at dG_OH = 0.86 eV"
+}
+</code></pre></div></div>
+
+<p>The ORR window in Catalyst-Agent (0.9 to 1.1 eV) is on the electronic energy E_OH; <code class="language-plaintext highlighter-rouge">orr</code> works on free energies (add ~0.35 eV with <code class="language-plaintext highlighter-rouge">--from-electronic</code>). Do not compare the two directly.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>Windows triage surfaces; they do not predict activity, selectivity or stability under bias.</li>
+  <li>A pass after strain or doping is a hypothesis about a modified surface; report the change and the run count.</li>
+  <li>Universal potentials are not DFT; confirm a shortlist with DFT.</li>
+</ul>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> a CSV of computed binding energies.</li>
+  <li><strong>Names that are fixed:</strong> <code class="language-plaintext highlighter-rouge">material</code> (and usually <code class="language-plaintext highlighter-rouge">facet</code>), then one column per descriptor named as in <code class="language-plaintext highlighter-rouge">screen.py targets --reaction &lt;name&gt;</code> (for example <code class="language-plaintext highlighter-rouge">E_CO</code>, <code class="language-plaintext highlighter-rouge">E_H</code>, <code class="language-plaintext highlighter-rouge">formation_energy_eV_atom</code>); override a window with <code class="language-plaintext highlighter-rouge">--set E_H=0.3:</code>.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>screen</strong> stage of the <code class="language-plaintext highlighter-rouge">catalyst</code> flow (columns <code class="language-plaintext highlighter-rouge">distance_to_window_eV</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

@@ -1,3 +1,10 @@
+---
+title: "catalyst-screening"
+parent: "Discover: catalysts"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: Catalyst-Agent (reaction windows, limiting potentials and modification trials)
 
 **Skill:** [`catalyst-screening`](https://github.com/BaratiLab/materials-skills/tree/main/skills/catalyst-screening) · **Paper:**

@@ -1,3 +1,10 @@
+---
+title: "materials-literature-rag"
+parent: "Discover: run the project and the data"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: AMGPT and the Material Database Agent (page-cited answers from your papers)
 
 **Skill:** [`materials-literature-rag`](https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-literature-rag) · **Papers:**

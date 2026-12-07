@@ -1,0 +1,171 @@
+I"�Y<h1 id="use-your-own-data">Use your own data</h1>
+
+<p>Nothing in the skills is tied to the data in the tutorials. Every script reads a file you point it at, and the tutorials’ files are only examples of the format.</p>
+
+<ol>
+  <li><strong>Name your columns on the command line.</strong> Most commands take flags such as <code class="language-plaintext highlighter-rouge">--comp</code>, <code class="language-plaintext highlighter-rouge">--target</code>, <code class="language-plaintext highlighter-rouge">--true</code>, <code class="language-plaintext highlighter-rouge">--pred</code>, <code class="language-plaintext highlighter-rouge">--smiles</code> or <code class="language-plaintext highlighter-rouge">--x</code>/<code class="language-plaintext highlighter-rouge">--y</code> for the column names in your file (see <code class="language-plaintext highlighter-rouge">--help</code> of the script).</li>
+  <li><strong>A few names are fixed.</strong> They are the contract between skills, and the table below lists them. Rename a column in your file, or on the way into a project with <code class="language-plaintext highlighter-rouge">pipeline.py record --rename your_column=pipeline_column</code>.</li>
+  <li><strong>A wrong name tells you what is there.</strong> The error lists the columns your file has, so you can pass the right flag.</li>
+  <li><strong>Simulations are yours to run.</strong> The skills read results (tables, trajectories, JSON), they do not run your simulation. The scripts in <a href="../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> are example producers: any program that writes the same columns works, and the tutorials start from recorded files so none of them is needed to follow along.</li>
+  <li><strong>Inside a project</strong>, bring each skill’s output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it. <a href="/tutorials/materials-pipeline.html"><code class="language-plaintext highlighter-rouge">pipeline.py status</code></a> says what the current stage needs.</li>
+</ol>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill</th>
+      <th>What each command reads</th>
+      <th>Names that are fixed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/tutorials/additive-manufacturing.html"><code class="language-plaintext highlighter-rouge">additive-manufacturing</code></a></td>
+      <td>a material from <code class="language-plaintext highlighter-rouge">am.py materials</code> and your own power and speed, or a G-code file</td>
+      <td>material properties are the starting values in <code class="language-plaintext highlighter-rouge">references/materials.json</code>; edit that file to use measured ones, and say so in the report</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/adsorption-energy-ml.html"><code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code></a></td>
+      <td>a CSV of adsorption systems with their energies</td>
+      <td><code class="language-plaintext highlighter-rouge">adsorbate</code>, <code class="language-plaintext highlighter-rouge">bulk</code>, <code class="language-plaintext highlighter-rouge">miller</code> and <code class="language-plaintext highlighter-rouge">connections</code> for <code class="language-plaintext highlighter-rouge">text-table</code>; the target and grouping columns for <code class="language-plaintext highlighter-rouge">cv</code>, <code class="language-plaintext highlighter-rouge">split</code> and <code class="language-plaintext highlighter-rouge">importance</code> are named with <code class="language-plaintext highlighter-rouge">--target</code> and <code class="language-plaintext highlighter-rouge">--group</code>; <code class="language-plaintext highlighter-rouge">delta</code> takes any true and predicted columns and a <code class="language-plaintext highlighter-rouge">--key</code> column</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/alloy-design.html"><code class="language-plaintext highlighter-rouge">alloy-design</code></a></td>
+      <td>element lists (<code class="language-plaintext highlighter-rouge">enumerate Co Cr Fe ...</code>), composition strings, or a CSV with a composition column (<code class="language-plaintext highlighter-rouge">screen table.csv --col &lt;column&gt;</code>); your own pair mixing enthalpies with <code class="language-plaintext highlighter-rouge">--pairs pairs.json</code></td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/candidate-selection.html"><code class="language-plaintext highlighter-rouge">candidate-selection</code></a></td>
+      <td>any CSV of candidates (<code class="language-plaintext highlighter-rouge">--id &lt;column&gt;</code>, <code class="language-plaintext highlighter-rouge">--max</code> and <code class="language-plaintext highlighter-rouge">--min</code> name the objective columns, <code class="language-plaintext highlighter-rouge">--sigma</code> the uncertainty column, <code class="language-plaintext highlighter-rouge">--features</code> the columns that define “different”)</td>
+      <td>none: every column is named on the command line</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/catalyst-adsorption.html"><code class="language-plaintext highlighter-rouge">catalyst-adsorption</code></a></td>
+      <td>your own slab as a CIF (<code class="language-plaintext highlighter-rouge">sites slab.cif</code>, <code class="language-plaintext highlighter-rouge">energy slab.cif CO --calc &lt;calculator&gt;</code>), or build one with <code class="language-plaintext highlighter-rouge">slab METAL --facet ...</code></td>
+      <td>adsorbate names are those printed by <code class="language-plaintext highlighter-rouge">adsorb.py list</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/catalyst-screening.html"><code class="language-plaintext highlighter-rouge">catalyst-screening</code></a></td>
+      <td>a CSV of computed binding energies</td>
+      <td><code class="language-plaintext highlighter-rouge">material</code> (and usually <code class="language-plaintext highlighter-rouge">facet</code>), then one column per descriptor named as in <code class="language-plaintext highlighter-rouge">screen.py targets --reaction &lt;name&gt;</code> (for example <code class="language-plaintext highlighter-rouge">E_CO</code>, <code class="language-plaintext highlighter-rouge">E_H</code>, <code class="language-plaintext highlighter-rouge">formation_energy_eV_atom</code>); override a window with <code class="language-plaintext highlighter-rouge">--set E_H=0.3:</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/crystal-augmentation.html"><code class="language-plaintext highlighter-rouge">crystal-augmentation</code></a></td>
+      <td>a folder of CIFs (<code class="language-plaintext highlighter-rouge">augment data/ --out aug/</code>), and train and test CSVs for <code class="language-plaintext highlighter-rouge">audit</code></td>
+      <td>an id column in the train and test CSVs, named <code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">child</code> or <code class="language-plaintext highlighter-rouge">name</code>; the lineage file the skill writes has <code class="language-plaintext highlighter-rouge">child</code> and <code class="language-plaintext highlighter-rouge">parent</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/crystal-property-ml.html"><code class="language-plaintext highlighter-rouge">crystal-property-ml</code></a></td>
+      <td>any CSV with a formula column and a target column (<code class="language-plaintext highlighter-rouge">--col &lt;formula column&gt; --target &lt;target column&gt;</code>)</td>
+      <td>none: both columns are named on the command line</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/crystal-structure-tools.html"><code class="language-plaintext highlighter-rouge">crystal-structure-tools</code></a></td>
+      <td>any CIF file, or a formula string such as <code class="language-plaintext highlighter-rouge">"Ca(OH)2"</code></td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/crystal-text.html"><code class="language-plaintext highlighter-rouge">crystal-text</code></a></td>
+      <td>a folder of CIFs, optionally a properties CSV (<code class="language-plaintext highlighter-rouge">table cifs/ --props props.csv --id id</code>), and for <code class="language-plaintext highlighter-rouge">leak</code> a targets CSV (<code class="language-plaintext highlighter-rouge">--values targets.csv --id id</code>)</td>
+      <td>the id column in the properties and targets CSVs must match the CIF file names without <code class="language-plaintext highlighter-rouge">.cif</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/ion-nanoconfinement.html"><code class="language-plaintext highlighter-rouge">ion-nanoconfinement</code></a></td>
+      <td>a CSV of ion positions across the channel (<code class="language-plaintext highlighter-rouge">profile ions.csv --z &lt;column&gt; --width &lt;A&gt; --area &lt;A2&gt; --frames &lt;n&gt;</code>), and two profile CSVs with the same bins for <code class="language-plaintext highlighter-rouge">compare --col &lt;column&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--z</code> defaults to <code class="language-plaintext highlighter-rouge">z_A</code>; positions are in angstrom</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/ionic-liquid-co2.html"><code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code></a></td>
+      <td>a CSV with a SMILES column for the salt, written as cation and anion separated by a dot (<code class="language-plaintext highlighter-rouge">--smiles &lt;column&gt;</code>), a target and optionally temperature and pressure columns (<code class="language-plaintext highlighter-rouge">--target &lt;column&gt; --t &lt;column&gt; --p &lt;column&gt;</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">--smiles</code> defaults to <code class="language-plaintext highlighter-rouge">smiles</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/materials-data.html"><code class="language-plaintext highlighter-rouge">materials-data</code></a></td>
+      <td>any CSV with a formula column and a target column (<code class="language-plaintext highlighter-rouge">--comp &lt;formula column&gt; --target &lt;target column&gt;</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">--comp</code> defaults to <code class="language-plaintext highlighter-rouge">composition</code>; pass the name your file uses</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/materials-eval.html"><code class="language-plaintext highlighter-rouge">materials-eval</code></a></td>
+      <td>a predictions CSV with any column names (<code class="language-plaintext highlighter-rouge">--true &lt;column&gt; --pred &lt;column&gt;</code>, a second model with <code class="language-plaintext highlighter-rouge">--b</code>), a generated-composition CSV (<code class="language-plaintext highlighter-rouge">generator --col &lt;column&gt; --train &lt;file&gt; --train-col &lt;column&gt;</code>) or a folder of CIFs</td>
+      <td>none: every column is named on the command line</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/materials-literature-rag.html"><code class="language-plaintext highlighter-rouge">materials-literature-rag</code></a></td>
+      <td>your own PDFs (<code class="language-plaintext highlighter-rouge">ingest papers/*.pdf --index lib/</code>) and, for <code class="language-plaintext highlighter-rouge">eval</code>, a JSON file of your own questions and the papers that answer them</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/materials-pipeline.html"><code class="language-plaintext highlighter-rouge">materials-pipeline</code></a></td>
+      <td>any CSV of candidates with one identifying column (<code class="language-plaintext highlighter-rouge">add --file cands.csv --col &lt;that column&gt;</code>), and any CSV or JSON a skill wrote (<code class="language-plaintext highlighter-rouge">record --key &lt;column&gt;</code> or <code class="language-plaintext highlighter-rouge">collect --fields ...</code>)</td>
+      <td>the stage requirements printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code> (for example <code class="language-plaintext highlighter-rouge">pred_value</code> before the predict stage can be left). Rename on the way in with <code class="language-plaintext highlighter-rouge">record --rename your_column=pipeline_column</code> and do not edit the table by hand</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/membrane-nanopore.html"><code class="language-plaintext highlighter-rouge">membrane-nanopore</code></a></td>
+      <td>a CSV with one row per time window of a simulation (<code class="language-plaintext highlighter-rouge">flux crossings.csv --area-nm2 ... --time-ns ... --dp-bar ... --c-feed ...</code>)</td>
+      <td>the counts of crossings per window in columns named <code class="language-plaintext highlighter-rouge">water</code> and <code class="language-plaintext highlighter-rouge">ion</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/mlff-md-stability.html"><code class="language-plaintext highlighter-rouge">mlff-md-stability</code></a></td>
+      <td>a trajectory ASE reads (extxyz, LAMMPS dump, traj) or an <code class="language-plaintext highlighter-rouge">.npz</code> file, an NVE energy CSV (<code class="language-plaintext highlighter-rouge">drift nve.csv --time &lt;column&gt; --energy &lt;column&gt; --atoms &lt;n&gt;</code>), and for <code class="language-plaintext highlighter-rouge">errors</code> an <code class="language-plaintext highlighter-rouge">.npz</code> of predictions</td>
+      <td><code class="language-plaintext highlighter-rouge">positions</code> (frames, atoms, 3) and optionally <code class="language-plaintext highlighter-rouge">cell</code> and <code class="language-plaintext highlighter-rouge">symbols</code> in a trajectory <code class="language-plaintext highlighter-rouge">.npz</code>; <code class="language-plaintext highlighter-rouge">E_true</code>, <code class="language-plaintext highlighter-rouge">E_pred</code>, <code class="language-plaintext highlighter-rouge">F_true</code> and <code class="language-plaintext highlighter-rouge">F_pred</code> in a predictions <code class="language-plaintext highlighter-rouge">.npz</code></td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/mlip-relaxation.html"><code class="language-plaintext highlighter-rouge">mlip-relaxation</code></a></td>
+      <td>any structure file ASE can read (<code class="language-plaintext highlighter-rouge">relax your.cif --calc emt|mace-mp</code>)</td>
+      <td>none; the calculator is always named in the output, and energies from different calculators are never comparable</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/mof-design.html"><code class="language-plaintext highlighter-rouge">mof-design</code></a></td>
+      <td>any framework CIF (<code class="language-plaintext highlighter-rouge">analyze framework.cif</code>)</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/phase-field.html"><code class="language-plaintext highlighter-rouge">phase-field</code></a></td>
+      <td>an <code class="language-plaintext highlighter-rouge">.npz</code> from your own phase-field code (<code class="language-plaintext highlighter-rouge">analyze run.npz</code>, <code class="language-plaintext highlighter-rouge">coarsen run.npz</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">frames</code> (time, ny, nx) and <code class="language-plaintext highlighter-rouge">times</code>; <code class="language-plaintext highlighter-rouge">compare</code> also reads two such files or two <code class="language-plaintext highlighter-rouge">.npy</code> arrays</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/phase-stability.html"><code class="language-plaintext highlighter-rouge">phase-stability</code></a></td>
+      <td>a CSV of phases and their energies from one calculator</td>
+      <td><code class="language-plaintext highlighter-rouge">formula</code> and <code class="language-plaintext highlighter-rouge">energy_per_atom_eV</code>. Include the elemental reference phases (the lowest-energy row of each element is the reference); candidates must lie inside the elements you supply, with at most four elements</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/polymer-design.html"><code class="language-plaintext highlighter-rouge">polymer-design</code></a></td>
+      <td>repeat-unit SMILES with <code class="language-plaintext highlighter-rouge">*</code> at both attachment points, or a CSV (<code class="language-plaintext highlighter-rouge">table units.csv --col &lt;column&gt;</code>)</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/polymer-md.html"><code class="language-plaintext highlighter-rouge">polymer-md</code></a></td>
+      <td>a density series from your own run (<code class="language-plaintext highlighter-rouge">converge thermo.csv --col &lt;column&gt;</code>) and a cooling scan (<code class="language-plaintext highlighter-rouge">tg cooling.csv --t &lt;temperature column&gt; --y &lt;density column&gt;</code>); for <code class="language-plaintext highlighter-rouge">modulus</code>, volume and temperature or pressure columns</td>
+      <td>none: every column is named on the command line. Temperatures are in whatever units your run used; the glass-transition note about kelvin applies only to real units</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/polymer-property-ml.html"><code class="language-plaintext highlighter-rouge">polymer-property-ml</code></a></td>
+      <td>a CSV with a SMILES column and a target (<code class="language-plaintext highlighter-rouge">--smiles &lt;column&gt; --target &lt;column&gt;</code>), descriptor columns appended with <code class="language-plaintext highlighter-rouge">--desc &lt;column&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--smiles</code> defaults to <code class="language-plaintext highlighter-rouge">smiles</code>; polymer SMILES carry <code class="language-plaintext highlighter-rouge">*</code> end points</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/simulation-input-lint.html"><code class="language-plaintext highlighter-rouge">simulation-input-lint</code></a></td>
+      <td>your own INCAR, POSCAR, KPOINTS, LAMMPS script or convergence series (<code class="language-plaintext highlighter-rouge">convergence series.csv --x &lt;column&gt; --y &lt;column&gt;</code>)</td>
+      <td>none; pass <code class="language-plaintext highlighter-rouge">--enmax</code> from your POTCAR and <code class="language-plaintext highlighter-rouge">--task</code> for the job type</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/thermal-transport-md.html"><code class="language-plaintext highlighter-rouge">thermal-transport-md</code></a></td>
+      <td>a heat-flux CSV from your Green-Kubo run, a temperature-profile CSV from your NEMD run, and a CSV of conductivities against box length</td>
+      <td><code class="language-plaintext highlighter-rouge">Jx</code>, <code class="language-plaintext highlighter-rouge">Jy</code> and <code class="language-plaintext highlighter-rouge">Jz</code> (LAMMPS <code class="language-plaintext highlighter-rouge">compute heat/flux</code> units, not divided by volume) for <code class="language-plaintext highlighter-rouge">green-kubo</code>; <code class="language-plaintext highlighter-rouge">x_A</code> and <code class="language-plaintext highlighter-rouge">T_K</code> for <code class="language-plaintext highlighter-rouge">nemd</code> and <code class="language-plaintext highlighter-rouge">tbc</code> unless you pass <code class="language-plaintext highlighter-rouge">--x</code> and <code class="language-plaintext highlighter-rouge">--t</code>; <code class="language-plaintext highlighter-rouge">size</code> takes <code class="language-plaintext highlighter-rouge">--length</code> and <code class="language-plaintext highlighter-rouge">--kappa</code> column names. The heat power or flux, area, volume and temperature come from your run and are passed as flags</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/water-model-validation.html"><code class="language-plaintext highlighter-rouge">water-model-validation</code></a></td>
+      <td>a volume series (<code class="language-plaintext highlighter-rouge">density npt.csv --volume &lt;column&gt; --molecules &lt;n&gt;</code>), a temperature scan (<code class="language-plaintext highlighter-rouge">expansion eos.csv --volume &lt;column&gt; --temp &lt;column&gt;</code>), an MSD file (<code class="language-plaintext highlighter-rouge">diffusion msd.csv --time &lt;column&gt; --msd &lt;column&gt; --box &lt;A&gt;</code>), or a results JSON of properties</td>
+      <td>in the results JSON for <code class="language-plaintext highlighter-rouge">compare</code>: <code class="language-plaintext highlighter-rouge">density_g_cm3</code>, <code class="language-plaintext highlighter-rouge">compressibility_per_bar</code>, <code class="language-plaintext highlighter-rouge">expansion_per_K</code>, <code class="language-plaintext highlighter-rouge">diffusion_1e-9_m2_s</code>, <code class="language-plaintext highlighter-rouge">hvap_kJ_mol</code> (only those you have)</td>
+    </tr>
+    <tr>
+      <td><a href="/tutorials/xc-functional-check.html"><code class="language-plaintext highlighter-rouge">xc-functional-check</code></a></td>
+      <td>a CSV of benchmark energies in kcal/mol, one row per reaction, from calculations you ran (<code class="language-plaintext highlighter-rouge">errors energies.csv --baseline &lt;column&gt;</code>); an exchange form as a built-in name or an expression (<code class="language-plaintext highlighter-rouge">constraints --expr "..." --param name=value</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">dataset</code>, <code class="language-plaintext highlighter-rouge">reaction</code> and <code class="language-plaintext highlighter-rouge">reference</code>, one column per functional, and an optional <code class="language-plaintext highlighter-rouge">split</code> column of <code class="language-plaintext highlighter-rouge">train</code>, <code class="language-plaintext highlighter-rouge">val</code> or <code class="language-plaintext highlighter-rouge">test</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This page is generated from the same text as the “Use your own data” section at the end of each tutorial (<code class="language-plaintext highlighter-rouge">tools/make_own_data_sections.py</code>).</p>
+:ET

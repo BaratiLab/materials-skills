@@ -1,0 +1,10 @@
+I"¥<h1 id="discover-catalysts">Discover: catalysts</h1>
+
+<p>The <code class="language-plaintext highlighter-rouge">catalyst</code> flow: build the surface, compute or predict adsorption energies, then screen them against the reactionâ€™s windows.</p>
+
+<ul>
+  <li><a href="/tutorials/catalyst-adsorption.html"><code class="language-plaintext highlighter-rouge">catalyst-adsorption</code></a></li>
+  <li><a href="/tutorials/adsorption-energy-ml.html"><code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code></a></li>
+  <li><a href="/tutorials/catalyst-screening.html"><code class="language-plaintext highlighter-rouge">catalyst-screening</code></a></li>
+</ul>
+:ET

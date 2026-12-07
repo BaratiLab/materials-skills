@@ -1,3 +1,10 @@
+---
+title: "alloy-design"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: AlloyBERT (descriptors and phase rules for alloy palettes)
 
 **Skill:** [`alloy-design`](https://github.com/BaratiLab/materials-skills/tree/main/skills/alloy-design) · **Paper:**

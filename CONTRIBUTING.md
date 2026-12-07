@@ -59,6 +59,8 @@ Then try 3 prompts: one obvious, one phrased oddly, one that should *not* trigge
 
 ## 7. Submit
 
+The documentation site (`docs/`, theme Just the Docs) gets its navigation from `tools/make_site_nav.py`: after adding a tutorial or changing `tools/skill_groups.py`, run it, and `python tests/run_all.py` fails if a page is out of date.
+
 Open a PR. Add a row to the README table for its group (Discover or Trust), with the paper link if the skill packages a paper, add its tutorial to `docs/index.md`, and run `python tests/run_all.py`.
 
 ## Running the tests

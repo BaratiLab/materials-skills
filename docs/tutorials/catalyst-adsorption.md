@@ -1,3 +1,10 @@
+---
+title: "catalyst-adsorption"
+parent: "Discover: catalysts"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: Adsorb-Agent and Catalyst-Agent (adsorption sites and energies)
 
 **Skill:** [`catalyst-adsorption`](https://github.com/BaratiLab/materials-skills/tree/main/skills/catalyst-adsorption) · **Papers:**

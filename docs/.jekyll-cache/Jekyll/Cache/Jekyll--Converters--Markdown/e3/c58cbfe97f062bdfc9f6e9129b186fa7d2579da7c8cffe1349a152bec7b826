@@ -1,0 +1,113 @@
+I"1#<h1 id="tutorial-text-to-band-gap-crystal-descriptions-without-leakage">Tutorial: Text to Band Gap (crystal descriptions without leakage)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-text"><code class="language-plaintext highlighter-rouge">crystal-text</code></a> · <strong>Source:</strong></p>
+<ul>
+  <li>Ying-Ting Yeh, Janghoon Ock, Achuth Chandrasekhar, Shagun Maheshwari, Amir Barati Farimani, <em>Text to Band Gap: Pre-trained Language Models as Encoders for Semiconductor Band Gap Prediction</em>, arXiv 2025, <a href="https://arxiv.org/abs/2501.03456">arXiv:2501.03456</a></li>
+</ul>
+
+<p>Language models read a crystal as text, so the text must not contain the label. This tutorial writes template descriptions for eight cubic binaries and scans them for the experimental band gap. The structures are <strong>idealised prototypes built here</strong> with <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code> at the seed lattice constants of the repository’s <code class="language-plaintext highlighter-rouge">crystal</code> flow experiment (<a href="../results/project_cubic_binaries/"><code class="language-plaintext highlighter-rouge">docs/results/project_cubic_binaries/</code></a>); they are not database entries. The experimental gaps are the real Matbench <code class="language-plaintext highlighter-rouge">expt_gap</code> values recorded in <a href="/results/pipeline_labelled_pred.csv"><code class="language-plaintext highlighter-rouge">docs/results/pipeline_labelled_pred.csv</code></a>. The tutorial ships no data files.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Descriptions:</strong> a structured text of formula, space group, lattice, density and coordination for each structure</li>
+  <li><strong>A table of texts:</strong> one row per structure, ready for an encoder</li>
+  <li><strong>Leakage scan:</strong> texts that name the target or contain its value</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> npx skills add ./ <span class="nt">--skill</span> crystal-text <span class="nt">--skill</span> crystal-structure-tools
+pip <span class="nb">install </span>numpy ase spglib
+<span class="nb">cd </span>skills/crystal-text
+</code></pre></div></div>
+<p>Build the eight structures from the seed table of the experiment, and the gap table from its recorded labels:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># build cifs/&lt;formula&gt;.cif with crystal.py proto (prototype and a_seed from docs/results/project_cubic_binaries/candidates.csv),</span>
+<span class="c"># and gaps.csv (id, band_gap in eV) from docs/results/pipeline_labelled_pred.csv</span>
+<span class="nb">ls </span>cifs<span class="p">;</span> <span class="nb">cat </span>gaps.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GaP.cif
+KBr.cif
+KCl.cif
+KF.cif
+LiCl.cif
+LiF.cif
+NaF.cif
+SrO.cif
+id,band_gap
+GaP,2.74
+KBr,7.6
+KCl,8.5
+KF,10.3
+LiCl,9.33
+LiF,11.7
+NaF,10.5
+SrO,5.7
+</code></pre></div></div>
+
+<h2 id="1-describe">1. Describe</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystext.py describe cifs/GaP.cif
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "id": "GaP",
+ "text": "Formula: GaP. Elements: Ga, P. Crystal system: cubic. Space group: F-43m (216). Lattice: a=5.451 b=5.451 c=5.451 A, alpha=90.0 beta=90.0 gamma=90.0 deg. Sites: 8. Volume per atom: 20.25 A3. Density: 4.129 g/cm3. Nearest-neighbour distance: 2.360 A. Mean coordination: 4.00.",
+ "space_group_number": 216,
+ "crystal_system": "cubic",
+ "note": "structured template; the paper also used LLM-written narratives, which need the same leakage scan"
+}
+</code></pre></div></div>
+
+<h2 id="2-tabulate-and-scan-for-leakage">2. Tabulate and scan for leakage</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystext.py table cifs/ <span class="nt">--out</span> texts.csv      <span class="c"># key fields</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{'rows': 8, 'out': 'texts.csv', 'space_group_unknown': 0}
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/crystext.py leak texts.csv <span class="nt">--target</span> band_gap <span class="nt">--values</span> gaps.csv <span class="nt">--id</span> <span class="nb">id</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "rows": 8,
+ "mention_target": 0,
+ "contain_target_value": 0,
+ "examples": [],
+ "clean": true,
+ "note": "also remove properties computed together with the target (e.g. DFT gaps from the same calculation, electronic structure flags such as 'metallic')"
+}
+</code></pre></div></div>
+
+<p>The scan finds nothing: a description built from the structure alone does not contain the label. Now append a sentence that states a gap to one text, the kind of thing an LLM-written narrative can do, and scan again:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># add the sentence 'It is a wide-gap insulator with a band gap of 8.5 eV.' to the KCl text in texts_leaky.csv, then:</span>
+python scripts/crystext.py leak texts_leaky.csv <span class="nt">--target</span> band_gap <span class="nt">--values</span> gaps.csv <span class="nt">--id</span> <span class="nb">id</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "rows": 8,
+ "mention_target": 1,
+ "contain_target_value": 1,
+ "examples": [
+  "KCl",
+  "KCl"
+ ],
+ "clean": false,
+ "note": "also remove properties computed together with the target (e.g. DFT gaps from the same calculation, electronic structure flags such as 'metallic')"
+}
+</code></pre></div></div>
+
+<p>The scan flags the KCl row, both because the text mentions the band gap and because it contains the value 8.5. If <code class="language-plaintext highlighter-rouge">contain_target_value</code> is non-zero, inspect the flagged rows: a lattice number can coincide with a gap, but a stated gap must be removed.</p>
+
+<h2 id="what-this-does-not-tell-you">What this does not tell you</h2>
+<p>The scan finds the target’s name and value, not a paraphrase or a correlated property: also remove properties computed together with the target, such as electronic-structure flags. The structures here are idealised prototypes at seed lattice constants, so a model trained on these texts would see no real structural variation.</p>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> a folder of CIFs, optionally a properties CSV (<code class="language-plaintext highlighter-rouge">table cifs/ --props props.csv --id id</code>), and for <code class="language-plaintext highlighter-rouge">leak</code> a targets CSV (<code class="language-plaintext highlighter-rouge">--values targets.csv --id id</code>).</li>
+  <li><strong>Names that are fixed:</strong> the id column in the properties and targets CSVs must match the CIF file names without <code class="language-plaintext highlighter-rouge">.cif</code>.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>predict</strong> stage of the <code class="language-plaintext highlighter-rouge">crystal</code> flow (columns <code class="language-plaintext highlighter-rouge">pred_value</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

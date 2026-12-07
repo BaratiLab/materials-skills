@@ -1,3 +1,10 @@
+---
+title: "polymer-md"
+parent: "Discover: polymers and CO2 solvents"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: PolyJarvis (amorphous polymer MD: cell, convergence, Tg)
 
 **Skill:** [`polymer-md`](https://github.com/BaratiLab/materials-skills/tree/main/skills/polymer-md) · **Source:**

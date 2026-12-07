@@ -1,3 +1,10 @@
+---
+title: "materials-pipeline"
+parent: "Discover: run the project and the data"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: Materials pipeline (one table, one ledger, honest gates)
 
 **Skill:** [`materials-pipeline`](https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-pipeline) · **Paper:** none. This is the workflow skill that ties the suite together. The lab's agents ([Catalyst-Agent](https://arxiv.org/abs/2603.01311), and the [Materials Knowledge Navigation Agent](https://arxiv.org/abs/2602.11123)) each run a chain of tools; this skill keeps the state of such a chain in files, so a result can be reproduced and audited.

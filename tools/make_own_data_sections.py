@@ -102,9 +102,11 @@ def main():
             bad.append(skill)
             if not check: open(p, "w").write(new)
     gp = os.path.join(ROOT, "docs", "use-your-own-data.md")
-    if not os.path.exists(gp) or open(gp).read() != guide():
+    cur = open(gp).read() if os.path.exists(gp) else ""
+    fm = cur[:cur.index("\n---\n", 4) + 6] + "\n" if cur.startswith("---\n") else ""   # keep the site navigation front matter
+    if cur != fm + guide():
         bad.append("use-your-own-data.md")
-        if not check: open(gp, "w").write(guide())
+        if not check: open(gp, "w").write(fm + guide())
     if check and bad: print("out of date:", ", ".join(bad)); sys.exit(1)
     print("all own-data sections are current" if check or not bad else f"updated {len(bad)} tutorials")
 

@@ -1,3 +1,10 @@
+---
+title: "polymer-design"
+parent: "Discover: polymers and CO2 solvents"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: Polymer-Agent (repeat units an agent can trust)
 
 **Skill:** [`polymer-design`](https://github.com/BaratiLab/materials-skills/tree/main/skills/polymer-design) · **Paper:**

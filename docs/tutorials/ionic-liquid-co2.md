@@ -1,3 +1,10 @@
+---
+title: "ionic-liquid-co2"
+parent: "Discover: polymers and CO2 solvents"
+grand_parent: Tutorials
+nav_order: 4
+---
+
 # Tutorial: CO2 in ionic liquids (ion-grouped splits and unit checks)
 
 **Skill:** [`ionic-liquid-co2`](https://github.com/BaratiLab/materials-skills/tree/main/skills/ionic-liquid-co2) · **Source:**

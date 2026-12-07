@@ -1,0 +1,84 @@
+I"�<p align="center"><img src="img/banner.svg" alt="Materials Skills" width="100%" /></p>
+
+<video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls="" playsinline="" preload="metadata" width="100%"></video>
+
+<h1 id="materials-skills">Materials Skills</h1>
+
+<p>Agent skills that give an AI agent the working habits of a materials scientist: ask for a crystal, an alloy, a catalyst or a polymer and it runs the real calculations, checks the results and keeps a record of why each candidate was kept or dropped. Each skill is a folder with instructions the agent follows and <strong>tested scripts that do the numbers</strong>. They follow the open <a href="https://skills.sh">Agent Skills</a> format and work with Claude Code, Claude.ai, Cursor, Codex and Gemini CLI.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add BaratiLab/materials-skills <span class="nt">--all</span>
+</code></pre></div></div>
+
+<p>Then ask in plain language, for example <em>“Which equimolar alloys from Co, Cr, Fe, Mn, Ni and Cu should form a single fcc phase?”</em> Only some skills? <code class="language-plaintext highlighter-rouge">--skill alloy-design --skill catalyst-screening</code>. Extra Python packages are listed on the <a href="/dependencies.html">dependencies</a> page.</p>
+
+<h2 id="where-to-start">Where to start</h2>
+
+<ul>
+  <li><strong>Your own files?</strong> <a href="/use-your-own-data.html">Use your own data</a>: which columns you can name, which are fixed, and how results enter a project.</li>
+  <li><strong>A question, not a skill name?</strong> <a href="/use-cases.html">Which skill do I need?</a> maps questions to skills, flows stage by stage and the check each skill fills.</li>
+  <li><strong>How far to trust the numbers?</strong> <a href="/results-and-limits.html">Results and limits</a> lists what the skills produced on real inputs and what that does not show.</li>
+</ul>
+
+<h2 id="tutorials">Tutorials</h2>
+
+<p>Every skill has a step-by-step tutorial that runs its commands on real inputs and shows the output.</p>
+
+<h3 id="discover-run-the-project-and-the-data">Discover: run the project and the data</h3>
+
+<ul>
+  <li><a href="/tutorials/materials-pipeline.html"><code class="language-plaintext highlighter-rouge">materials-pipeline</code></a></li>
+  <li><a href="/tutorials/materials-literature-rag.html"><code class="language-plaintext highlighter-rouge">materials-literature-rag</code></a></li>
+  <li><a href="/tutorials/materials-data.html"><code class="language-plaintext highlighter-rouge">materials-data</code></a></li>
+  <li><a href="/tutorials/materials-eval.html"><code class="language-plaintext highlighter-rouge">materials-eval</code></a></li>
+  <li><a href="/tutorials/candidate-selection.html"><code class="language-plaintext highlighter-rouge">candidate-selection</code></a></li>
+</ul>
+
+<h3 id="discover-crystals-alloys-and-processing">Discover: crystals, alloys and processing</h3>
+
+<ul>
+  <li><a href="/tutorials/crystal-structure-tools.html"><code class="language-plaintext highlighter-rouge">crystal-structure-tools</code></a></li>
+  <li><a href="/tutorials/alloy-design.html"><code class="language-plaintext highlighter-rouge">alloy-design</code></a></li>
+  <li><a href="/tutorials/mlip-relaxation.html"><code class="language-plaintext highlighter-rouge">mlip-relaxation</code></a></li>
+  <li><a href="/tutorials/crystal-property-ml.html"><code class="language-plaintext highlighter-rouge">crystal-property-ml</code></a></li>
+  <li><a href="/tutorials/crystal-augmentation.html"><code class="language-plaintext highlighter-rouge">crystal-augmentation</code></a></li>
+  <li><a href="/tutorials/crystal-text.html"><code class="language-plaintext highlighter-rouge">crystal-text</code></a></li>
+  <li><a href="/tutorials/additive-manufacturing.html"><code class="language-plaintext highlighter-rouge">additive-manufacturing</code></a></li>
+  <li><a href="/tutorials/phase-stability.html"><code class="language-plaintext highlighter-rouge">phase-stability</code></a></li>
+</ul>
+
+<h3 id="discover-catalysts">Discover: catalysts</h3>
+
+<ul>
+  <li><a href="/tutorials/catalyst-adsorption.html"><code class="language-plaintext highlighter-rouge">catalyst-adsorption</code></a></li>
+  <li><a href="/tutorials/adsorption-energy-ml.html"><code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code></a></li>
+  <li><a href="/tutorials/catalyst-screening.html"><code class="language-plaintext highlighter-rouge">catalyst-screening</code></a></li>
+</ul>
+
+<h3 id="discover-porous-materials-membranes-and-ions">Discover: porous materials, membranes and ions</h3>
+
+<ul>
+  <li><a href="/tutorials/mof-design.html"><code class="language-plaintext highlighter-rouge">mof-design</code></a></li>
+  <li><a href="/tutorials/membrane-nanopore.html"><code class="language-plaintext highlighter-rouge">membrane-nanopore</code></a></li>
+  <li><a href="/tutorials/ion-nanoconfinement.html"><code class="language-plaintext highlighter-rouge">ion-nanoconfinement</code></a></li>
+</ul>
+
+<h3 id="discover-polymers-and-co2-solvents">Discover: polymers and CO2 solvents</h3>
+
+<ul>
+  <li><a href="/tutorials/polymer-design.html"><code class="language-plaintext highlighter-rouge">polymer-design</code></a></li>
+  <li><a href="/tutorials/polymer-property-ml.html"><code class="language-plaintext highlighter-rouge">polymer-property-ml</code></a></li>
+  <li><a href="/tutorials/polymer-md.html"><code class="language-plaintext highlighter-rouge">polymer-md</code></a></li>
+  <li><a href="/tutorials/ionic-liquid-co2.html"><code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code></a></li>
+</ul>
+
+<h3 id="trust-checking-the-simulator">Trust: checking the simulator</h3>
+
+<ul>
+  <li><a href="/tutorials/simulation-input-lint.html"><code class="language-plaintext highlighter-rouge">simulation-input-lint</code></a></li>
+  <li><a href="/tutorials/xc-functional-check.html"><code class="language-plaintext highlighter-rouge">xc-functional-check</code></a></li>
+  <li><a href="/tutorials/mlff-md-stability.html"><code class="language-plaintext highlighter-rouge">mlff-md-stability</code></a></li>
+  <li><a href="/tutorials/water-model-validation.html"><code class="language-plaintext highlighter-rouge">water-model-validation</code></a></li>
+  <li><a href="/tutorials/thermal-transport-md.html"><code class="language-plaintext highlighter-rouge">thermal-transport-md</code></a></li>
+  <li><a href="/tutorials/phase-field.html"><code class="language-plaintext highlighter-rouge">phase-field</code></a></li>
+</ul>
+:ET

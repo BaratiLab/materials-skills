@@ -1,3 +1,10 @@
+---
+title: "candidate-selection"
+parent: "Discover: run the project and the data"
+grand_parent: Tutorials
+nav_order: 5
+---
+
 # Tutorial: Candidate selection (from a ranked table to the next batch)
 
 **Skill:** [`candidate-selection`](https://github.com/BaratiLab/materials-skills/tree/main/skills/candidate-selection) · **Paper:** none. This is a workflow skill: the last step of every discovery flow, where the survivors of the earlier stages become a short list. It is a transparent heuristic, not Bayesian optimisation; the lab's closed-loop agents ([Catalyst-Agent](https://arxiv.org/abs/2603.01311), the [agentic SLS optimiser](https://arxiv.org/abs/2608.25928)) make the same kind of choice with their own rules.

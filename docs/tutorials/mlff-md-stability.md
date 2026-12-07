@@ -1,3 +1,10 @@
+---
+title: "mlff-md-stability"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: Beyond Force Metrics (force fields judged by MD stability)
 
 **Skill:** [`mlff-md-stability`](https://github.com/BaratiLab/materials-skills/tree/main/skills/mlff-md-stability) · **Sources:**

@@ -1,3 +1,10 @@
+---
+title: "mlip-relaxation"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 3
+---
+
 # Tutorial: DistMLIP (relaxation with a named calculator)
 
 **Skill:** [`mlip-relaxation`](https://github.com/BaratiLab/materials-skills/tree/main/skills/mlip-relaxation) · **Paper:**

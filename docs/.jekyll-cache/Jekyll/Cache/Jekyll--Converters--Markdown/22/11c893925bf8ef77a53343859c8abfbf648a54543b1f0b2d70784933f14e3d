@@ -1,0 +1,62 @@
+I"<h1 id="dependencies">Dependencies</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Needs</th>
+      <th>Skills</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nothing (standard library)</td>
+      <td><code class="language-plaintext highlighter-rouge">materials-pipeline</code>, <code class="language-plaintext highlighter-rouge">phase-stability</code>, <code class="language-plaintext highlighter-rouge">candidate-selection</code>, <code class="language-plaintext highlighter-rouge">alloy-design</code>, <code class="language-plaintext highlighter-rouge">additive-manufacturing</code>, <code class="language-plaintext highlighter-rouge">simulation-input-lint</code>, <code class="language-plaintext highlighter-rouge">materials-data</code> (formula parsing only), <code class="language-plaintext highlighter-rouge">catalyst-screening</code> (all but <code class="language-plaintext highlighter-rouge">modify</code>), <code class="language-plaintext highlighter-rouge">polymer-md</code>, <code class="language-plaintext highlighter-rouge">thermal-transport-md</code>, <code class="language-plaintext highlighter-rouge">water-model-validation</code>, <code class="language-plaintext highlighter-rouge">xc-functional-check</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">numpy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">crystal-structure-tools</code>, <code class="language-plaintext highlighter-rouge">crystal-property-ml</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code>, <code class="language-plaintext highlighter-rouge">membrane-nanopore</code>, <code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code> (text and splits need nothing), <code class="language-plaintext highlighter-rouge">ion-nanoconfinement</code>, <code class="language-plaintext highlighter-rouge">phase-field</code>, <code class="language-plaintext highlighter-rouge">mlff-md-stability</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">numpy</code>, <code class="language-plaintext highlighter-rouge">scipy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">mof-design</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">scipy</code> (optional)</td>
+      <td><code class="language-plaintext highlighter-rouge">mlip-relaxation eos</code>: without it a cubic fit gives the volume and bulk modulus B0 but not B0’</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ase</code> (+ <code class="language-plaintext highlighter-rouge">mace-torch</code> for the machine-learned potential)</td>
+      <td><code class="language-plaintext highlighter-rouge">mlip-relaxation</code>, <code class="language-plaintext highlighter-rouge">catalyst-adsorption</code>, <code class="language-plaintext highlighter-rouge">crystal-augmentation</code>, <code class="language-plaintext highlighter-rouge">crystal-text</code>; <code class="language-plaintext highlighter-rouge">catalyst-screening modify</code>, <code class="language-plaintext highlighter-rouge">adsorption-energy-ml text</code>, <code class="language-plaintext highlighter-rouge">mlff-md-stability</code> trajectories and <code class="language-plaintext highlighter-rouge">smoothness</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td>random forest and gradient boosting in <code class="language-plaintext highlighter-rouge">crystal-property-ml</code> (optional)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rdkit</code></td>
+      <td><code class="language-plaintext highlighter-rouge">polymer-design</code>, <code class="language-plaintext highlighter-rouge">polymer-property-ml</code> (tokenizer and sequences need nothing; baselines also need <code class="language-plaintext highlighter-rouge">numpy</code>), <code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code> (baselines also need <code class="language-plaintext highlighter-rouge">numpy</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lammps</code>, <code class="language-plaintext highlighter-rouge">mpich</code> (<code class="language-plaintext highlighter-rouge">pip install lammps mpich</code>)</td>
+      <td>only the experiments and tutorials that simulate: <code class="language-plaintext highlighter-rouge">thermal-transport-md</code>, <code class="language-plaintext highlighter-rouge">water-model-validation</code>, <code class="language-plaintext highlighter-rouge">polymer-md</code> and the cutoff series in <code class="language-plaintext highlighter-rouge">simulation-input-lint</code>. The skills’ scripts read the simulation output and do not import LAMMPS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">matminer</code></td>
+      <td><code class="language-plaintext highlighter-rouge">materials-data fetch</code> (optional)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">spglib</code></td>
+      <td><code class="language-plaintext highlighter-rouge">crystal-structure-tools symmetry</code>, <code class="language-plaintext highlighter-rouge">crystal-text</code> space groups (optional)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">pypdf</code>, <code class="language-plaintext highlighter-rouge">rank_bm25</code>; optional <code class="language-plaintext highlighter-rouge">sentence-transformers</code></td>
+      <td><code class="language-plaintext highlighter-rouge">materials-literature-rag</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tests that need a missing package print <code class="language-plaintext highlighter-rouge">SKIP</code> and exit 0, so the stdlib skills can be checked anywhere. A command that needs a missing package exits with a one-line message naming it. On macOS, numpy 2.0.2 prints spurious <code class="language-plaintext highlighter-rouge">divide by zero encountered in matmul</code> warnings even for a plain matrix product; the numbers <code class="language-plaintext highlighter-rouge">mof-design</code> reports are unaffected, and a different numpy version avoids the noise.
+<code class="language-plaintext highlighter-rouge">tools/make_elements.py</code> regenerates the element table in <code class="language-plaintext highlighter-rouge">references/</code> from pymatgen; the shipped copies need nothing.</p>
+
+<p><a href="../README.md">← Back to the README</a></p>
+:ET

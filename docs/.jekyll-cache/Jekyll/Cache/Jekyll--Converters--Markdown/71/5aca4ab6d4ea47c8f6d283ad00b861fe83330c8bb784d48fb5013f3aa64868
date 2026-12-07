@@ -1,0 +1,262 @@
+I"�T<h1 id="which-skill-do-i-need">Which skill do I need?</h1>
+
+<p>Find your question below. The skills are grouped as in the <a href="../README.md#whats-inside">README</a>: five <strong>Discover</strong> groups that find candidates, and one <strong>Trust</strong> group that checks the tools behind the numbers. The flow table after the questions shows how the answers chain into a project.</p>
+
+<h2 id="discover-run-the-project-and-the-data">Discover: run the project and the data</h2>
+
+<p><strong>“I need a whole project with a paper trail.”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">materials-pipeline</code>: one candidates table, an append-only ledger, gate rules and a report.</li>
+</ul>
+
+<p><strong>“Which candidates should I compute or make next?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">candidate-selection</code>: a Pareto front over several objectives, then a batch of k that trades the best prediction against uncertainty and keeps the picks different from each other.</li>
+</ul>
+
+<p><strong>“What does the literature say?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">materials-literature-rag</code> over your own PDFs, or its 43-paper reading list.</li>
+</ul>
+
+<p><strong>“Is my property model any good?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">materials-data</code> for the task and a duplicate-label audit, then <code class="language-plaintext highlighter-rouge">materials-eval</code> for metrics against the mean baseline and a paired bootstrap.</li>
+</ul>
+
+<h2 id="discover-crystals-alloys-and-processing">Discover: crystals, alloys and processing</h2>
+
+<p><strong>“Is this CIF sane before I relax it?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">crystal-structure-tools validate</code>: distances, charge balance and density, with exit code 1 on a hard failure.</li>
+</ul>
+
+<p><strong>“Relax a structure and check it against experiment.”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">mlip-relaxation relax</code> and <code class="language-plaintext highlighter-rouge">eos</code>, which always name the calculator. Then <code class="language-plaintext highlighter-rouge">simulation-input-lint</code> before the DFT job.</li>
+</ul>
+
+<p><strong>“Is this predicted crystal stable, or will it decompose?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">phase-stability</code>: formation energy and energy above the convex hull from your own energies, and the phases an unstable candidate splits into. Only as complete as the competing phases you supply.</li>
+</ul>
+
+<p><strong>“Predict a crystal property without fooling myself.”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">crystal-property-ml</code> for chemical-system splits and baselines. <code class="language-plaintext highlighter-rouge">crystal-augmentation</code> adds training data with lineage, and <code class="language-plaintext highlighter-rouge">crystal-text</code> writes descriptions for a language model; both audit for leakage.</li>
+</ul>
+
+<p><strong>“Which alloy palette is worth trying, and can I print it?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">alloy-design enumerate</code> with the Guo and Zhang-Yang rules, then <code class="language-plaintext highlighter-rouge">additive-manufacturing window</code> for power and speed.</li>
+</ul>
+
+<h2 id="discover-catalysts">Discover: catalysts</h2>
+
+<p><strong>“Which surfaces suit ORR, NRR or CO2RR?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">catalyst-adsorption</code> for slabs, sites and energies, then <code class="language-plaintext highlighter-rouge">catalyst-screening screen</code> with the reaction’s windows. Use <code class="language-plaintext highlighter-rouge">suggest</code>, <code class="language-plaintext highlighter-rouge">modify</code> and <code class="language-plaintext highlighter-rouge">trial</code> for near misses.</li>
+</ul>
+
+<p><strong>“Can I trust this adsorption-energy model?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code>: OC20-style out-of-distribution splits, grouped baselines with EwT, feature importance and the energy-difference check.</li>
+</ul>
+
+<h2 id="discover-porous-materials-membranes-and-ions">Discover: porous materials, membranes and ions</h2>
+
+<p><strong>“Are these MOFs porous enough?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">mof-design analyze</code> (void fraction, largest cavity, pore-limiting diameter), then <code class="language-plaintext highlighter-rouge">materials-eval</code> for generator validity and novelty.</li>
+</ul>
+
+<p><strong>“Which nanopore lets water through and holds the ion back?”</strong> (the <code class="language-plaintext highlighter-rouge">membrane</code> flow; MOFs are the <code class="language-plaintext highlighter-rouge">framework</code> flow)</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">membrane-nanopore</code>: carve graphene pores and check hydrated-ion sieving.</li>
+</ul>
+
+<p><strong>“How do ions arrange in a charged nanochannel?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ion-nanoconfinement</code>: Debye length, Poisson-Boltzmann profiles, and MD profiles compared as distributions.</li>
+</ul>
+
+<h2 id="discover-polymers-and-co2-solvents">Discover: polymers and CO2 solvents</h2>
+
+<p><strong>“Which repeat units, and what will they do?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">polymer-design</code> validates the units; <code class="language-plaintext highlighter-rouge">polymer-property-ml</code> prepares TransPolymer inputs, splits by polymer and sets baselines.</li>
+</ul>
+
+<p><strong>“Is my polymer MD run equilibrated, and is its Tg right?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">polymer-md box</code>, <code class="language-plaintext highlighter-rouge">converge</code>, <code class="language-plaintext highlighter-rouge">tg</code>, <code class="language-plaintext highlighter-rouge">modulus</code> and <code class="language-plaintext highlighter-rouge">grade</code>.</li>
+</ul>
+
+<p><strong>“Which ionic liquid takes up the most CO2?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code>: cation and anion parsing, solubility units, ion-grouped splits and baselines.</li>
+</ul>
+
+<h2 id="trust-checking-the-simulator">Trust: checking the simulator</h2>
+
+<p><strong>“Will this DFT or LAMMPS input do what I think?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">simulation-input-lint</code> checks INCAR, KPOINTS, POSCAR and LAMMPS inputs against the task.</li>
+</ul>
+
+<p><strong>“Is this new XC functional physically sound and actually better?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">xc-functional-check constraints</code>, <code class="language-plaintext highlighter-rouge">splits</code> and <code class="language-plaintext highlighter-rouge">errors --baseline</code>.</li>
+</ul>
+
+<p><strong>“Can this machine-learned force field run production MD?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">mlff-md-stability</code>: errors, stability time, NVE drift, RDF error and force smoothness.</li>
+</ul>
+
+<p><strong>“Does my water model match experiment?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">water-model-validation</code>: density, compressibility, expansion, finite-size-corrected diffusion and heat of vaporization.</li>
+</ul>
+
+<p><strong>“What is the thermal conductivity or interface conductance?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">thermal-transport-md green-kubo</code>, <code class="language-plaintext highlighter-rouge">nemd</code>, <code class="language-plaintext highlighter-rouge">tbc</code> and <code class="language-plaintext highlighter-rouge">size</code>.</li>
+</ul>
+
+<p><strong>“Does my phase-separation surrogate match Cahn-Hilliard?”</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">phase-field</code>: spinodal check, simulation, morphology statistics and the coarsening exponent.</li>
+</ul>
+
+<h2 id="the-flows-stage-by-stage">The flows, stage by stage</h2>
+
+<p><code class="language-plaintext highlighter-rouge">materials-pipeline</code> runs a project through one of these flows. Each cell names the skills for that stage, and every stage records its output in the candidates table.</p>
+
+<!-- flows:start (generated by tools/make_fit_sections.py) -->
+<p><strong>crystal</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>, <code class="language-plaintext highlighter-rouge">materials-data</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code>, <code class="language-plaintext highlighter-rouge">alloy-design</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">density_g_cm3</code>)</li>
+  <li>relax: <code class="language-plaintext highlighter-rouge">mlip-relaxation</code>, <code class="language-plaintext highlighter-rouge">simulation-input-lint</code> (fills <code class="language-plaintext highlighter-rouge">energy_per_atom_eV</code>)</li>
+  <li>stability: <code class="language-plaintext highlighter-rouge">phase-stability</code> (fills <code class="language-plaintext highlighter-rouge">e_above_hull_eV</code>)</li>
+  <li>predict: <code class="language-plaintext highlighter-rouge">crystal-property-ml</code>, <code class="language-plaintext highlighter-rouge">crystal-augmentation</code>, <code class="language-plaintext highlighter-rouge">crystal-text</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">pred_value</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>alloy</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>, <code class="language-plaintext highlighter-rouge">materials-data</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">alloy-design</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">alloy-design</code> (fills <code class="language-plaintext highlighter-rouge">vec</code>, <code class="language-plaintext highlighter-rouge">delta_pct</code>)</li>
+  <li>predict: <code class="language-plaintext highlighter-rouge">crystal-property-ml</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">pred_value</code>)</li>
+  <li>process: <code class="language-plaintext highlighter-rouge">additive-manufacturing</code> (fills <code class="language-plaintext highlighter-rouge">regime</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>process</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">additive-manufacturing</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">additive-manufacturing</code> (fills <code class="language-plaintext highlighter-rouge">regime</code>)</li>
+  <li>validate: <code class="language-plaintext highlighter-rouge">additive-manufacturing</code>, <code class="language-plaintext highlighter-rouge">simulation-input-lint</code> (fills <code class="language-plaintext highlighter-rouge">width_um</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>catalyst</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>, <code class="language-plaintext highlighter-rouge">catalyst-screening</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">catalyst-adsorption</code>, <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code></li>
+  <li>relax: <code class="language-plaintext highlighter-rouge">mlip-relaxation</code>, <code class="language-plaintext highlighter-rouge">phase-stability</code>, <code class="language-plaintext highlighter-rouge">simulation-input-lint</code> (fills <code class="language-plaintext highlighter-rouge">energy_per_atom_eV</code>)</li>
+  <li>adsorb: <code class="language-plaintext highlighter-rouge">catalyst-adsorption</code>, <code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code> (fills <code class="language-plaintext highlighter-rouge">e_ads_eV</code>)</li>
+  <li>screen: <code class="language-plaintext highlighter-rouge">catalyst-screening</code> (fills <code class="language-plaintext highlighter-rouge">distance_to_window_eV</code>)</li>
+  <li>validate: <code class="language-plaintext highlighter-rouge">simulation-input-lint</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">e_ads_dft_eV</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>framework</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>, <code class="language-plaintext highlighter-rouge">materials-data</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">mof-design</code>, <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">crystal-structure-tools</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">density_g_cm3</code>)</li>
+  <li>pores: <code class="language-plaintext highlighter-rouge">mof-design</code> (fills <code class="language-plaintext highlighter-rouge">lcd_A</code>)</li>
+  <li>validate: <code class="language-plaintext highlighter-rouge">simulation-input-lint</code>, <code class="language-plaintext highlighter-rouge">mlip-relaxation</code> (fills <code class="language-plaintext highlighter-rouge">energy_per_atom_eV</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>membrane</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">membrane-nanopore</code></li>
+  <li>sieve: <code class="language-plaintext highlighter-rouge">membrane-nanopore</code> (fills <code class="language-plaintext highlighter-rouge">pore_diameter_A</code>)</li>
+  <li>channel: <code class="language-plaintext highlighter-rouge">ion-nanoconfinement</code> (fills <code class="language-plaintext highlighter-rouge">debye_length_nm</code>)</li>
+  <li>validate: <code class="language-plaintext highlighter-rouge">membrane-nanopore</code>, <code class="language-plaintext highlighter-rouge">simulation-input-lint</code> (fills <code class="language-plaintext highlighter-rouge">permeance_L_m2_h_bar</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>polymer</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>, <code class="language-plaintext highlighter-rouge">polymer-property-ml</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">polymer-design</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">polymer-design</code> (fills <code class="language-plaintext highlighter-rouge">mass_per_unit</code>)</li>
+  <li>predict: <code class="language-plaintext highlighter-rouge">polymer-property-ml</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">pred_value</code>)</li>
+  <li>simulate: <code class="language-plaintext highlighter-rouge">polymer-md</code>, <code class="language-plaintext highlighter-rouge">mlff-md-stability</code> (fills <code class="language-plaintext highlighter-rouge">tg_K</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>solvent</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+  <li>generate: <code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code></li>
+  <li>triage: <code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code> (fills <code class="language-plaintext highlighter-rouge">molar_mass_g_mol</code>)</li>
+  <li>predict: <code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code>, <code class="language-plaintext highlighter-rouge">materials-eval</code> (fills <code class="language-plaintext highlighter-rouge">pred_value</code>)</li>
+  <li>select: <code class="language-plaintext highlighter-rouge">candidate-selection</code> (fills <code class="language-plaintext highlighter-rouge">batch_rank</code>)</li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+</ol>
+
+<p><strong>simulator</strong></p>
+
+<ol>
+  <li>scope: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code></li>
+  <li>inputs: <code class="language-plaintext highlighter-rouge">simulation-input-lint</code></li>
+  <li>functional: <code class="language-plaintext highlighter-rouge">xc-functional-check</code></li>
+  <li>forcefield: <code class="language-plaintext highlighter-rouge">mlff-md-stability</code>, <code class="language-plaintext highlighter-rouge">mlip-relaxation</code></li>
+  <li>properties: <code class="language-plaintext highlighter-rouge">water-model-validation</code>, <code class="language-plaintext highlighter-rouge">thermal-transport-md</code>, <code class="language-plaintext highlighter-rouge">phase-field</code></li>
+  <li>report: <code class="language-plaintext highlighter-rouge">materials-literature-rag</code>
+<!-- flows:end --></li>
+</ol>
+
+<h2 id="a-pattern-shared-across-the-skills">A pattern shared across the skills</h2>
+<p>The model proposes; something deterministic checks. The check takes a different form in each skill:</p>
+<ul>
+  <li><strong>crystal-structure-tools:</strong> <code class="language-plaintext highlighter-rouge">validate</code> exits with code 1 on a hard failure, so an agent can branch on it.</li>
+  <li><strong>mlip-relaxation:</strong> every result names the calculator, and EMT is never presented as DFT.</li>
+  <li><strong>crystal-property-ml:</strong> chemical-system splits with a leakage report, and baselines to beat.</li>
+  <li><strong>additive-manufacturing:</strong> keyhole and lack-of-fusion flags beside every melt-pool number.</li>
+  <li><strong>materials-pipeline:</strong> gates are written as rules and logged in an append-only ledger.</li>
+  <li><strong>catalyst-screening:</strong> a missing descriptor fails the window, and every strain or dopant run is logged.</li>
+  <li><strong>polymer-property-ml:</strong> <code class="language-plaintext highlighter-rouge">audit</code> fails when a test polymer, in any spelling, sits in training.</li>
+  <li><strong>polymer-md</strong> and <strong>mlff-md-stability:</strong> a convergence gate and a collapse time, not a single number.</li>
+  <li><strong>crystal-augmentation</strong> and <strong>crystal-text:</strong> lineage and leakage audits that fail loudly.</li>
+</ul>
+
+<p>When you add a skill, keep this pattern: a deterministic check the agent can’t talk its way past.</p>
+
+<p><a href="../README.md">← Back to the README</a></p>
+:ET

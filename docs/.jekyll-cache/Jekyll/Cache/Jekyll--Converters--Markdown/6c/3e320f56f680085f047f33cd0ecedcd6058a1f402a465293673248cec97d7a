@@ -1,0 +1,11 @@
+I"C<h1 id="discover-polymers-and-co2-solvents">Discover: polymers and CO2 solvents</h1>
+
+<p>The <code class="language-plaintext highlighter-rouge">polymer</code> flow (repeat unit, prediction, then MD) and the <code class="language-plaintext highlighter-rouge">solvent</code> flow for ionic liquids.</p>
+
+<ul>
+  <li><a href="/tutorials/polymer-design.html"><code class="language-plaintext highlighter-rouge">polymer-design</code></a></li>
+  <li><a href="/tutorials/polymer-property-ml.html"><code class="language-plaintext highlighter-rouge">polymer-property-ml</code></a></li>
+  <li><a href="/tutorials/polymer-md.html"><code class="language-plaintext highlighter-rouge">polymer-md</code></a></li>
+  <li><a href="/tutorials/ionic-liquid-co2.html"><code class="language-plaintext highlighter-rouge">ionic-liquid-co2</code></a></li>
+</ul>
+:ET

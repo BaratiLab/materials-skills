@@ -1,3 +1,10 @@
+---
+title: "mof-design"
+parent: "Discover: porous materials, membranes and ions"
+grand_parent: Tutorials
+nav_order: 1
+---
+
 # Tutorial: MOFGPT and MOFormer (geometric descriptors for frameworks)
 
 **Skill:** [`mof-design`](https://github.com/BaratiLab/materials-skills/tree/main/skills/mof-design) · **Papers:**

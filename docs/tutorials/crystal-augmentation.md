@@ -1,3 +1,10 @@
+---
+title: "crystal-augmentation"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 5
+---
+
 # Tutorial: AugLiChem (crystal augmentation without leakage)
 
 **Skill:** [`crystal-augmentation`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-augmentation) · **Source:**

@@ -1,3 +1,8 @@
+---
+title: "Which skill do I need?"
+nav_order: 4
+---
+
 # Which skill do I need?
 
 Find your question below. The skills are grouped as in the [README](../README.md#whats-inside): five **Discover** groups that find candidates, and one **Trust** group that checks the tools behind the numbers. The flow table after the questions shows how the answers chain into a project.

@@ -1,3 +1,10 @@
+---
+title: "membrane-nanopore"
+parent: "Discover: porous materials, membranes and ions"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: Deep reinforcement learning for graphene nanopores (geometry and sieving)
 
 **Skill:** [`membrane-nanopore`](https://github.com/BaratiLab/materials-skills/tree/main/skills/membrane-nanopore) · **Paper:**

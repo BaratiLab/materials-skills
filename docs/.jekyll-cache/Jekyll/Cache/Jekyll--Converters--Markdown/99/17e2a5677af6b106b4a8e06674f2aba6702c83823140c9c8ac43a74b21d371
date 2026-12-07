@@ -1,0 +1,189 @@
+I"�8<h1 id="tutorial-catberta-multimodal-and-explainable-adsorption-models-text-splits-baselines">Tutorial: CatBERTa, multimodal and explainable adsorption models (text, splits, baselines)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/adsorption-energy-ml"><code class="language-plaintext highlighter-rouge">adsorption-energy-ml</code></a> · <strong>Papers:</strong></p>
+<ul>
+  <li>Janghoon Ock, Chakradhar Guntuboina, Amir Barati Farimani, <em>Catalyst Property Prediction with CatBERTa: Unveiling Feature Exploration Strategies through Large Language Models</em>, arXiv 2023, <a href="https://arxiv.org/abs/2309.00563">arXiv:2309.00563</a></li>
+  <li>Janghoon Ock, Srivathsan Badrinarayanan, Rishikesh Magar, Akshay Antony, Amir Barati Farimani, <em>Multimodal Language and Graph Learning of Adsorption Configuration in Catalysis</em>, arXiv 2024, <a href="https://arxiv.org/abs/2401.07408">arXiv:2401.07408</a></li>
+  <li>Tirtha Vinchurkar, Janghoon Ock, Amir Barati Farimani, <em>Explainable Data-driven Modeling of Adsorption Energy in Heterogeneous Catalysis</em>, arXiv 2024, <a href="https://arxiv.org/abs/2405.20397">arXiv:2405.20397</a></li>
+</ul>
+
+<p>CatBERTa predicts adsorption energy from a text description of the adsorbate and the surface; the multimodal model aligns that text with a graph; the explainable study asks which physical features carry the prediction. The trained models live in <a href="https://github.com/hoon-ock/CatBERTa">hoon-ock/CatBERTa</a> and <a href="https://github.com/hoon-ock/multi-view">hoon-ock/multi-view</a>. This skill prepares the text, makes splits that do not leak, sets the baseline and runs the checks.</p>
+
+<p>The table used here was <strong>computed with this repo’s own tools</strong>: <code class="language-plaintext highlighter-rouge">catalyst-adsorption</code> relaxed five adsorbates (C, H, N, O, CO) at every site of three facets of seven metals with ASE’s EMT (<a href="../../experiments/11_adsorption_dataset.sh"><code class="language-plaintext highlighter-rouge">experiments/11_adsorption_dataset.sh</code></a> reproduces it in about three minutes). EMT is a cheap model potential, so the energies are not DFT and the ranking of metals is not a catalysis result. The table is real output, with 280 rows, but it is pure metals only: there is no alloy diversity, which limits what the models can learn (the steps below show where).</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Inputs for a language model:</strong> three-section text from a table or a structure</li>
+  <li><strong>Honest evaluation:</strong> OC20-style out-of-distribution splits with a leakage count; grouped baselines with EwT</li>
+  <li><strong>Explanation and ranking:</strong> permutation importance; error on energy differences against error on energies</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> npx skills add ./ <span class="nt">--skill</span> adsorption-energy-ml
+pip <span class="nb">install </span>numpy
+<span class="nb">cd </span>skills/adsorption-energy-ml
+<span class="nb">cp</span> ../../docs/results/adsorption_table.csv systems.csv    <span class="c"># 280 EMT adsorption energies: adsorbate, bulk, miller, site, energy</span>
+</code></pre></div></div>
+
+<h2 id="1-write-the-text">1. Write the text</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">head</span> <span class="nt">-4</span> systems.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>adsorbate,bulk,miller,site,energy
+*C,Ag,100,Ag Ag Ag Ag,-3.6543
+*C,Ag,100,Ag Ag,-3.4783
+*C,Ag,100,Ag,-3.3313
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/adsml.py text-table systems.csv <span class="nt">--out</span> texts.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "rows": 280,
+ "invalid": 0,
+ "out": "texts.csv",
+ "example": "*C&lt;/s&gt;Ag (1 0 0)&lt;/s&gt;no configuration"
+}
+text
+*C&lt;/s&gt;Ag (1 0 0)&lt;/s&gt;no configuration
+*C&lt;/s&gt;Ag (1 0 0)&lt;/s&gt;no configuration
+</code></pre></div></div>
+
+<p>Every site of a facet of one metal gets the same string, for example <code class="language-plaintext highlighter-rouge">*C&lt;/s&gt;Ag (1 0 0)&lt;/s&gt;no configuration</code>: the text names the adsorbate, the bulk and the facet, and fills the third section from <code class="language-plaintext highlighter-rouge">connections</code> (the neighbour list), which this table does not have. With relaxed structures, <code class="language-plaintext highlighter-rouge">adsml.py text adslab.cif</code> writes that section. For a pure-metal table the text cannot tell two sites apart, so a language model would see the same input for rows with different energies.</p>
+
+<h2 id="2-split-by-adsorbate-and-bulk">2. Split by adsorbate and bulk</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/adsml.py <span class="nb">split </span>systems.csv <span class="nt">--by</span> both <span class="nt">--test-frac</span> 0.2 <span class="nt">--seed</span> 0 <span class="nt">--out</span> split.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "by": "both",
+ "n_train": 145,
+ "splits": {
+  "id": {
+   "n": 47,
+   "adsorbates_seen_in_train": 47,
+   "bulks_seen_in_train": 47
+  },
+  "ood_ads": {
+   "n": 48,
+   "adsorbates_seen_in_train": 0,
+   "bulks_seen_in_train": 48
+  },
+  "ood_cat": {
+   "n": 32,
+   "adsorbates_seen_in_train": 32,
+   "bulks_seen_in_train": 0
+  },
+  "ood_both": {
+   "n": 8,
+   "adsorbates_seen_in_train": 0,
+   "bulks_seen_in_train": 0
+  }
+ },
+ "held_out_adsorbates": [
+  "*N"
+ ],
+ "held_out_bulks": [
+  "Pt"
+ ],
+ "leakage_rows": 0,
+ "note": "report every OOD split separately; an ID-only number overstates how a model transfers to new surfaces",
+ "out": "split.csv"
+}
+</code></pre></div></div>
+
+<p>The split holds out the adsorbate <code class="language-plaintext highlighter-rouge">*N</code> and the bulk <code class="language-plaintext highlighter-rouge">Pt</code> as out-of-distribution groups. <code class="language-plaintext highlighter-rouge">ood_ads</code> rows have an adsorbate that never occurs in training, <code class="language-plaintext highlighter-rouge">ood_cat</code> rows a bulk that never occurs, <code class="language-plaintext highlighter-rouge">ood_both</code> both, and <code class="language-plaintext highlighter-rouge">leakage_rows</code> is 0. Report every OOD split separately: an in-distribution number overstates how a model transfers to a new surface.</p>
+
+<h2 id="3-the-baseline-to-beat-grouped-by-bulk">3. The baseline to beat, grouped by bulk</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/adsml.py cv systems.csv <span class="nt">--target</span> energy <span class="nt">--group</span> bulk
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "target": "energy",
+ "group": "bulk",
+ "folds": 5,
+ "n": 280,
+ "n_features": 27,
+ "cv": {
+  "mean": {
+   "mae": 1.002,
+   "rmse": 1.2625,
+   "ewt_0.02": 0.0,
+   "within_0.1": 0.0
+  },
+  "ridge": {
+   "mae": 0.0928,
+   "rmse": 0.1261,
+   "ewt_0.02": 0.1464,
+   "within_0.1": 0.6679
+  },
+  "knn": {
+   "mae": 0.0864,
+   "rmse": 0.1134,
+   "ewt_0.02": 0.1643,
+   "within_0.1": 0.6857
+  }
+ },
+ "beats_mean": true,
+ "best": "knn",
+ "note": "grouped folds keep every row of a held-out group out of training; EwT_0.02 is the OC20 'energy within threshold' (|error| &lt; 0.02 eV)"
+}
+</code></pre></div></div>
+
+<p>Grouped by bulk, every metal is held out in turn. The mean baseline is off by 1.00 eV on average, ridge regression on the named features by 0.093 eV and k-nearest neighbours by 0.086 eV, so the features do carry signal (<code class="language-plaintext highlighter-rouge">beats_mean</code> is true). Only about 15% of ridge predictions are within the OC20 threshold of 0.02 eV.</p>
+
+<h2 id="4-which-features-carry-the-prediction">4. Which features carry the prediction</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/adsml.py importance systems.csv <span class="nt">--target</span> energy <span class="nt">--group</span> bulk <span class="nt">--folds</span> 4      <span class="c"># the eight largest MAE increases</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>baseline_mae 0.091
+ads_n_atoms             0.5647
+ads_n_C                 0.5584
+ads_n_O                 0.4969
+ads_n_N                 0.4382
+ads_binding_valence     0.4053
+ads_n_H                 0.2094
+ads_binding_X           0.033
+site_coordination       0.0314
+</code></pre></div></div>
+
+<p>The eight largest increases in held-out error when a feature is shuffled are all adsorbate features (how many atoms and which elements it has, and its binding valence), followed by the site’s electronegativity and coordination at about 0.03 eV. That is physical: across seven metals the adsorbate sets most of the energy, and the metals are similar to one another in EMT. A table with alloys, which this repo does not have, would be needed to see the site features matter more.</p>
+
+<h2 id="5-differences-not-only-energies">5. Differences, not only energies</h2>
+<p><code class="language-plaintext highlighter-rouge">delta</code> asks whether errors cancel when two configurations of one system are compared. It needs a true column and a predicted column. This repo’s recorded results hold CO on the fcc(111) surface of six metals computed with two calculators, MACE-MP-0 and EMT (<a href="../results/adsorption/"><code class="language-plaintext highlighter-rouge">docs/results/adsorption/</code></a>). Treat MACE-MP-0 as the reference and EMT as the cheap model whose errors we want to understand:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># pair each CO site's EMT energy with its MACE-MP-0 energy from the recorded runs (builds co_pairs.csv), then:</span>
+python scripts/adsml.py delta co_pairs.csv <span class="nt">--true</span> mace_mp0 <span class="nt">--pred</span> emt <span class="nt">--key</span> metal
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>18 CO site energies, same sites from both calculators
+{
+ "n_rows": 18,
+ "n_pairs": 18,
+ "mae_energy": 0.7638,
+ "mae_energy_difference": 0.2097,
+ "ordering_accuracy": 0.7778,
+ "error_cancellation": true,
+ "note": "independent errors would give a difference MAE near sqrt(2) x the energy MAE; less means systematic errors cancel within a system (CatBERTa's observation)"
+}
+</code></pre></div></div>
+
+<p>EMT and MACE-MP-0 disagree by 0.76 eV on average for the same CO site, but the error on the energy <em>difference</em> between two sites of one metal is 0.21 eV, well under the 1.08 eV (sqrt 2 times 0.76) that independent errors would give. The cheap model’s error is mostly a per-metal offset, which cancels when sites are compared, and it orders 78% of site pairs correctly. This is the effect CatBERTa reports for its own predictions. Here neither number is a measurement of accuracy against experiment or DFT: MACE-MP-0 is a reference only in the sense that it is the other calculator.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>One reference scheme per table; OC20 references to H2O, H2, CO and N2.</li>
+  <li>Random splits leak through shared bulks; report every OOD split.</li>
+  <li>The text keeps neighbour lists only, so distinct geometries can share a string.</li>
+</ul>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> a CSV of adsorption systems with their energies.</li>
+  <li><strong>Names that are fixed:</strong> <code class="language-plaintext highlighter-rouge">adsorbate</code>, <code class="language-plaintext highlighter-rouge">bulk</code>, <code class="language-plaintext highlighter-rouge">miller</code> and <code class="language-plaintext highlighter-rouge">connections</code> for <code class="language-plaintext highlighter-rouge">text-table</code>; the target and grouping columns for <code class="language-plaintext highlighter-rouge">cv</code>, <code class="language-plaintext highlighter-rouge">split</code> and <code class="language-plaintext highlighter-rouge">importance</code> are named with <code class="language-plaintext highlighter-rouge">--target</code> and <code class="language-plaintext highlighter-rouge">--group</code>; <code class="language-plaintext highlighter-rouge">delta</code> takes any true and predicted columns and a <code class="language-plaintext highlighter-rouge">--key</code> column.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>adsorb</strong> stage of the <code class="language-plaintext highlighter-rouge">catalyst</code> flow (columns <code class="language-plaintext highlighter-rouge">e_ads_eV</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

@@ -1,0 +1,114 @@
+I"�<h1 id="tutorial-deep-learning-phase-segregation-cahn-hilliard-statistics">Tutorial: Deep learning phase segregation (Cahn-Hilliard statistics)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/phase-field"><code class="language-plaintext highlighter-rouge">phase-field</code></a> · <strong>Source:</strong></p>
+<ul>
+  <li>Amir Barati Farimani, Joseph Gomes, Rishi Sharma, Franklin L. Lee, Vijay S. Pande, <em>Deep Learning Phase Segregation</em>, arXiv 2018, <a href="https://arxiv.org/abs/1803.08993">arXiv:1803.08993</a></li>
+</ul>
+
+<p>The paper judged its generative model by phase fraction, perimeter and free energy of the segregated field. These commands produce reference fields and the same statistics.</p>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> npx skills add ./ <span class="nt">--skill</span> phase-field
+pip <span class="nb">install </span>numpy
+<span class="nb">cd </span>skills/phase-field
+</code></pre></div></div>
+
+<h2 id="1-regime">1. Regime</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/phase.py spinodal <span class="nt">--c0</span> <span class="nt">-0</span>.3
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "c0": -0.3,
+ "f''(c0)": -0.73,
+ "inside_spinodal": true,
+ "spinodal_c": [
+  -0.57735,
+  0.57735
+ ],
+ "binodal_c": [
+  -1.0,
+  1.0
+ ],
+ "regime": "spinodal decomposition (spontaneous)",
+ "phase_fraction_at_equilibrium": 0.35
+}
+</code></pre></div></div>
+
+<h2 id="2-simulate">2. Simulate</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/phase.py simulate <span class="nt">--n</span> 96 <span class="nt">--c0</span> <span class="nt">-0</span>.3 <span class="nt">--steps</span> 3000 <span class="nt">--dt</span> 0.05 <span class="nt">--snap</span> 100 <span class="nt">--seed</span> 0 <span class="nt">--out</span> run.npz
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "out": "run.npz",
+ "snapshots": 31,
+ "final": {
+  "mean_c": -0.299736,
+  "area_fraction_plus": 0.309896,
+  "interface_length": 1562,
+  "length_scale": 13.566373,
+  "free_energy": 1124.143093,
+  "c_range": [
+   -0.9826175920590203,
+   1.035325913654006
+  ],
+  "frame": 30,
+  "time": 150.0,
+  "mass_drift": 0.0,
+  "mass_conserved": true,
+  "separated": true
+ }
+}
+</code></pre></div></div>
+
+<h2 id="3-coarsening">3. Coarsening</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/phase.py coarsen run.npz <span class="nt">--from</span> 0.3
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "alpha": 0.1878,
+ "expected": "1/3 (Lifshitz-Slyozov, diffusive coarsening)",
+ "fit_times": [
+  45.0,
+  150.0
+ ],
+ "L_first_last": [
+  10.824,
+  13.566
+ ],
+ "consistent_with_1_3": false,
+ "note": "early times are not in the scaling regime; small boxes saturate when L reaches ~1/4 of the box"
+}
+</code></pre></div></div>
+
+<p>Check <code class="language-plaintext highlighter-rouge">consistent_with_1_3</code> before quoting an exponent: a short run on a small grid is still in early coarsening and the script reports a miss instead of hiding it.</p>
+
+<h2 id="4-compare-two-realisations">4. Compare two realisations</h2>
+<p>Run the same quench with another noise seed. A surrogate should match statistics, not pixels, when its noise differs from the reference:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/phase.py simulate <span class="nt">--n</span> 96 <span class="nt">--c0</span> <span class="nt">-0</span>.3 <span class="nt">--steps</span> 3000 <span class="nt">--dt</span> 0.05 <span class="nt">--snap</span> 3000 <span class="nt">--seed</span> 5 <span class="nt">--out</span> other.npz  <span class="c"># output trimmed to the keys shown</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "snapshots": 2
+}
+</code></pre></div></div>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/phase.py compare run.npz other.npz
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "area_fraction_rel_error": 0.00385,
+ "interface_length_rel_error": 0.00128,
+ "free_energy_rel_error": 0.00057,
+ "pixel_agreement": 0.55935,
+ "mean_c_difference": 0.000902,
+ "note": "statistical agreement (fraction, perimeter, energy) is the fair test for a chaotic process; pixel agreement only for the same initial condition"
+}
+</code></pre></div></div>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> an <code class="language-plaintext highlighter-rouge">.npz</code> from your own phase-field code (<code class="language-plaintext highlighter-rouge">analyze run.npz</code>, <code class="language-plaintext highlighter-rouge">coarsen run.npz</code>).</li>
+  <li><strong>Names that are fixed:</strong> <code class="language-plaintext highlighter-rouge">frames</code> (time, ny, nx) and <code class="language-plaintext highlighter-rouge">times</code>; <code class="language-plaintext highlighter-rouge">compare</code> also reads two such files or two <code class="language-plaintext highlighter-rouge">.npy</code> arrays.</li>
+  <li><strong>In the pipeline:</strong> This skill is a check on the trust ladder (<code class="language-plaintext highlighter-rouge">pipeline.py checks</code>) and fills no candidate column; cite its result in the report’s caveats.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

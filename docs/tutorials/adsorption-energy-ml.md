@@ -1,3 +1,10 @@
+---
+title: "adsorption-energy-ml"
+parent: "Discover: catalysts"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: CatBERTa, multimodal and explainable adsorption models (text, splits, baselines)
 
 **Skill:** [`adsorption-energy-ml`](https://github.com/BaratiLab/materials-skills/tree/main/skills/adsorption-energy-ml) · **Papers:**

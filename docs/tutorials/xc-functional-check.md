@@ -1,3 +1,10 @@
+---
+title: "xc-functional-check"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 2
+---
+
 # Tutorial: Agent-discovered XC functionals (constraints and benchmark errors)
 
 **Skill:** [`xc-functional-check`](https://github.com/BaratiLab/materials-skills/tree/main/skills/xc-functional-check) · **Source:**

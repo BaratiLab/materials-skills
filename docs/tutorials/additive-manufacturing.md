@@ -1,3 +1,10 @@
+---
+title: "additive-manufacturing"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 7
+---
+
 # Tutorial: Agentic AM alloy evaluation and MeltpoolNet (process windows from power and speed)
 
 **Skill:** [`additive-manufacturing`](https://github.com/BaratiLab/materials-skills/tree/main/skills/additive-manufacturing) · **Papers:**

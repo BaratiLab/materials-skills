@@ -1,3 +1,10 @@
+---
+title: "materials-eval"
+parent: "Discover: run the project and the data"
+grand_parent: Tutorials
+nav_order: 4
+---
+
 # Tutorial: Materials evaluation (compare models and generators without fooling yourself)
 
 **Skill:** [`materials-eval`](https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-eval) · **Paper:** none. This is a workflow skill: the scoring step for the lab's property predictors and generators ([MatInformer](https://arxiv.org/abs/2308.16259), [Crystal Twins](https://arxiv.org/abs/2205.01893), [Text to Band Gap](https://arxiv.org/abs/2501.03456), and the crystal generators in the [Materials Knowledge Navigation Agent](https://arxiv.org/abs/2602.11123) work). It makes the honest comparison cheap.

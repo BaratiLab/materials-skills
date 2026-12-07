@@ -1,0 +1,204 @@
+I"�9<h1 id="tutorial-simulation-input-lint-catch-the-input-mistake-before-the-job-runs">Tutorial: Simulation input lint (catch the input mistake before the job runs)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/simulation-input-lint"><code class="language-plaintext highlighter-rouge">simulation-input-lint</code></a> · <strong>Paper:</strong> none. This is a workflow skill: it packages the review an experienced user does before submitting a job, so the lab’s DFT and MD agents (for example the <a href="https://arxiv.org/abs/2603.01311">Catalyst-Agent</a> workflow) do not lose runs to avoidable input errors.</p>
+
+<p>Most failed atomistic jobs fail on the input, not on the physics. This tutorial lints <strong>real, public input files</strong>: an INCAR (a hybrid-functional relaxation), a POSCAR and a KPOINTS file from the <a href="https://github.com/materialsproject/pymatgen">pymatgen</a> test files (they are not necessarily from one calculation) and two example scripts from the <a href="https://github.com/lammps/lammps">LAMMPS</a> distribution. They are downloaded when you run the commands and linted exactly as published; the findings are whatever the linter reports for them. A convergence series then comes from a real LAMMPS run. The tutorial ships no input files.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Before submitting:</strong> errors (the job will fail or cannot do the task) and warnings (look at this) for INCAR, POSCAR, KPOINTS and LAMMPS inputs</li>
+  <li><strong>Convergence tests:</strong> the first cutoff or k-point setting after which the energy stays within a tolerance</li>
+  <li><strong>A pipeline gate:</strong> exit code 1 on any error, so an agent cannot submit a broken input</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> npx skills add ./ <span class="nt">--skill</span> simulation-input-lint
+<span class="nb">cd </span>skills/simulation-input-lint
+<span class="k">for </span>f <span class="k">in </span>INCAR POSCAR KPOINTS<span class="p">;</span> <span class="k">do </span>curl <span class="nt">-sLO</span> https://raw.githubusercontent.com/materialsproject/pymatgen/master/test-files/io/vasp/inputs/<span class="nv">$f</span><span class="p">;</span> <span class="k">done
+</span>curl <span class="nt">-sLO</span> https://raw.githubusercontent.com/lammps/lammps/develop/examples/melt/in.melt<span class="p">;</span> curl <span class="nt">-sLO</span> https://raw.githubusercontent.com/lammps/lammps/develop/examples/KAPPA/in.heatflux
+</code></pre></div></div>
+<p>The linter uses only the Python standard library.</p>
+
+<h2 id="1-lint-a-vasp-incar">1. Lint a VASP INCAR</h2>
+<p>The file asks for a structure relaxation (<code class="language-plaintext highlighter-rouge">NSW=99</code>, <code class="language-plaintext highlighter-rouge">ISIF=3</code>) with a hybrid functional. The linter checks tags against the task; <code class="language-plaintext highlighter-rouge">--enmax</code> takes the POTCAR’s <code class="language-plaintext highlighter-rouge">ENMAX</code> if you want the cutoff checked against it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py incar INCAR <span class="nt">--task</span> relax
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "EDIFFG not set: default 10 x EDIFF energy criterion; set a force criterion such as -0.02",
+  "EDIFF 0.0001 is loose for relaxations; use 1e-5 or tighter so forces are meaningful"
+ ],
+ "notes": [],
+ "tags": 28
+}
+</code></pre></div></div>
+
+<p>Exit code 0: nothing will make the job fail, and the two warnings are fair for a relaxation: no force criterion (<code class="language-plaintext highlighter-rouge">EDIFFG</code>) is set, and <code class="language-plaintext highlighter-rouge">EDIFF = 1E-4</code> is looser than the 1E-5 the linter wants for meaningful forces. The linter does not know the pseudopotential, the functional’s cost, or whether <code class="language-plaintext highlighter-rouge">ISPIN = 2</code> has sensible starting moments; the skill says so, and a report should too. To see an error, check the same file against a POTCAR whose <code class="language-plaintext highlighter-rouge">ENMAX</code> is higher than the <code class="language-plaintext highlighter-rouge">ENCUT</code> it sets:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py incar INCAR <span class="nt">--task</span> relax <span class="nt">--enmax</span> 600      <span class="c"># pretend the POTCAR's ENMAX is 600 eV</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": false,
+ "errors": [
+  "ENCUT 500 is below ENMAX 600 of the POTCAR"
+ ],
+ "warnings": [
+  "EDIFFG not set: default 10 x EDIFF energy criterion; set a force criterion such as -0.02",
+  "EDIFF 0.0001 is loose for relaxations; use 1e-5 or tighter so forces are meaningful"
+ ],
+ "notes": [],
+ "tags": 28
+}
+exit code 1
+</code></pre></div></div>
+
+<h2 id="2-check-the-structure-and-the-k-point-grid">2. Check the structure and the k-point grid</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py poscar POSCAR
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "no species line (VASP 4 format): the POTCAR order is the only record of the elements"
+ ],
+ "notes": [],
+ "atoms": 24,
+ "volume_A3": 300.657,
+ "volume_per_atom_A3": 12.527,
+ "shortest_distance_A": 1.538
+}
+</code></pre></div></div>
+
+<p>The POSCAR is a 24-atom cell (4 Fe, 4 P, 16 O) with a volume of 300.7 A^3 and a shortest distance of 1.54 A, which is a P-O bond and is plausible. It is in the VASP 4 format, which lists no element symbols, so the linter warns that the POTCAR order is the only record of the species. Now the k-points:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py kpoints KPOINTS <span class="nt">--poscar</span> POSCAR
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "notes": [],
+ "grid": [
+  2,
+  4,
+  6
+ ],
+ "spacing_1_per_A": [
+  0.302,
+  0.259,
+  0.22
+ ],
+ "total_kpoints": 48,
+ "reciprocal_lengths": [
+  0.603,
+  1.036,
+  1.32
+ ]
+}
+</code></pre></div></div>
+
+<p>A 2x4x6 grid gives spacings of 0.22 to 0.30 per angstrom, inside the 0.4 the linter allows for a semiconductor (use <code class="language-plaintext highlighter-rouge">--metal</code> for metals).</p>
+
+<h2 id="3-lint-lammps-scripts">3. Lint LAMMPS scripts</h2>
+<p>The LAMMPS <code class="language-plaintext highlighter-rouge">melt</code> example (a Lennard-Jones liquid) and the <code class="language-plaintext highlighter-rouge">KAPPA/in.heatflux</code> example (a heat-flux calculation):</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py lammps <span class="k">in</span>.melt
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "no timestep: LAMMPS default for units lj is used",
+  "no minimize before dynamics: a bad starting structure can blow up the first steps"
+ ],
+ "notes": [],
+ "units": "lj",
+ "timestep": null,
+ "steps": 250,
+ "commands": 15
+}
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py lammps <span class="k">in</span>.heatflux      <span class="c"># key fields</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>True ['no timestep: LAMMPS default for units lj is used', 'no minimize before dynamics: a bad starting structure can blow up the first steps'] lj 52
+</code></pre></div></div>
+
+<p>Both scripts are valid and both draw the same two warnings, which are fair for examples: <code class="language-plaintext highlighter-rouge">lj</code> units with no explicit timestep fall back to the LAMMPS default, and neither minimizes before dynamics. The linter does not expand included files, variables or loops (<code class="language-plaintext highlighter-rouge">in.heatflux</code> has many of them), so a clean report is not a guarantee. To see an error, remove the <code class="language-plaintext highlighter-rouge">pair_style</code> line from the melt example and lint again:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">grep</span> <span class="nt">-v</span> <span class="s1">'^pair_style'</span> <span class="k">in</span>.melt <span class="o">&gt;</span> <span class="k">in</span>.broken
+python scripts/lint.py lammps <span class="k">in</span>.broken
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": false,
+ "errors": [
+  "pair_coeff before pair_style",
+  "no pair_style: atoms do not interact"
+ ],
+ "warnings": [
+  "no timestep: LAMMPS default for units lj is used",
+  "no minimize before dynamics: a bad starting structure can blow up the first steps"
+ ],
+ "notes": [],
+ "units": "lj",
+ "timestep": null,
+ "steps": 250,
+ "commands": 14
+}
+exit code 1
+</code></pre></div></div>
+
+<h2 id="4-convergence-not-just-settings">4. Convergence, not just settings</h2>
+<p>A clean input can still be unconverged. The example series is the static energy per atom of solid argon (864 atoms, Lennard-Jones, 5.30 A lattice) in LAMMPS for pair cutoffs from 4 to 12 A, recorded in <a href="/results/lint/convergence.csv"><code class="language-plaintext highlighter-rouge">docs/results/lint/convergence.csv</code></a> (written by <code class="language-plaintext highlighter-rouge">python experiments/lammps_runs.py cutoff</code>). Any CSV with one column for the setting and one for the energy works:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cat</span> ../../docs/results/lint/convergence.csv
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cutoff_A,energy_per_atom_eV
+4,-0.060834
+5,-0.060834
+6,-0.068914
+7,-0.078999
+8,-0.081153
+9,-0.083368
+10,-0.085415
+11,-0.085551
+12,-0.086400
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/lint.py convergence ../../docs/results/lint/convergence.csv <span class="nt">--x</span> cutoff_A <span class="nt">--y</span> energy_per_atom_eV <span class="nt">--tol</span> 0.001
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "notes": [
+  "reference = value at largest cutoff_A (-0.0864)"
+ ],
+ "converged_at": 10.0,
+ "tolerance": 0.001,
+ "last_step_change": 0.000849,
+ "points": 9
+}
+</code></pre></div></div>
+
+<p>The first cutoff after which every value is within 1 meV of the value at 12 A is <strong>10 A</strong>. The energy keeps changing slowly with cutoff because a truncated Lennard-Jones tail still contributes: at 9 A the energy is still 3 meV off. If the last two points still differed by more than the tolerance, the command would exit with an error instead of naming a value. Energy convergence does not guarantee that forces or energy differences are converged: test the quantity you will report. The same command applies to <code class="language-plaintext highlighter-rouge">ENCUT</code> and k-point series from a DFT code.</p>
+
+<h2 id="5-where-this-sits-in-a-project">5. Where this sits in a project</h2>
+<p><code class="language-plaintext highlighter-rouge">simulation-input-lint</code> is the bottom rung of the trust ladder (inputs) and the <code class="language-plaintext highlighter-rouge">inputs</code> stage of the <code class="language-plaintext highlighter-rouge">simulator</code> flow. Once the settings are frozen, record them on the project with <code class="language-plaintext highlighter-rouge">pipeline.py record-all</code> so every candidate shares them and the ledger says where they came from. The <a href="/tutorials/materials-pipeline.html"><code class="language-plaintext highlighter-rouge">materials-pipeline</code> tutorial</a> shows the ledger.</p>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> your own INCAR, POSCAR, KPOINTS, LAMMPS script or convergence series (<code class="language-plaintext highlighter-rouge">convergence series.csv --x &lt;column&gt; --y &lt;column&gt;</code>).</li>
+  <li><strong>Names that are fixed:</strong> none; pass <code class="language-plaintext highlighter-rouge">--enmax</code> from your POTCAR and <code class="language-plaintext highlighter-rouge">--task</code> for the job type.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>relax</strong> stage of the <code class="language-plaintext highlighter-rouge">crystal</code> flow (columns <code class="language-plaintext highlighter-rouge">energy_per_atom_eV</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

@@ -1,12 +1,30 @@
+---
+title: "Home"
+permalink: /
+nav_order: 1
+---
+
 <p align="center"><img src="img/banner.svg" alt="Materials Skills" width="100%"></p>
 
 <video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls playsinline preload="metadata" width="100%"></video>
 
-# Materials Skills: tutorials
+Agent skills that give an AI agent the working habits of a materials scientist: ask for a crystal, an alloy, a catalyst or a polymer and it runs the real calculations, checks the results and keeps a record of why each candidate was kept or dropped. Each skill is a folder with instructions the agent follows and **tested scripts that do the numbers**. They follow the open [Agent Skills](https://skills.sh) format and work with Claude Code, Claude.ai, Cursor, Codex and Gemini CLI.
 
-Every skill has a step-by-step tutorial that runs its commands on real inputs and shows the output. What the skills are, how to install them and how they fit together is in the [README](https://github.com/BaratiLab/materials-skills/blob/main/README.md); this page is the list of tutorials.
+```bash
+npx skills add BaratiLab/materials-skills --all
+```
 
-New here with your own files? Start with [Use your own data](use-your-own-data.md): which columns you can name, which are fixed, and how results enter a project.
+Then ask in plain language, for example *"Which equimolar alloys from Co, Cr, Fe, Mn, Ni and Cu should form a single fcc phase?"* Only some skills? `--skill alloy-design --skill catalyst-screening`. Extra Python packages are listed on the [dependencies](dependencies.md) page.
+
+## Where to start
+
+- **Your own files?** [Use your own data](use-your-own-data.md): which columns you can name, which are fixed, and how results enter a project.
+- **A question, not a skill name?** [Which skill do I need?](use-cases.md) maps questions to skills, flows stage by stage and the check each skill fills.
+- **How far to trust the numbers?** [Results and limits](results-and-limits.md) lists what the skills produced on real inputs and what that does not show.
+
+## Tutorials
+
+Every skill has a step-by-step tutorial that runs its commands on real inputs and shows the output.
 
 ### Discover: run the project and the data
 
@@ -54,10 +72,3 @@ New here with your own files? Start with [Use your own data](use-your-own-data.m
 - [`water-model-validation`](tutorials/water-model-validation.md)
 - [`thermal-transport-md`](tutorials/thermal-transport-md.md)
 - [`phase-field`](tutorials/phase-field.md)
-
-## More
-
-- [Which skill do I need?](use-cases.md): questions mapped to skills, the flows stage by stage and the check each skill fills
-- [Real results and limits](results-and-limits.md): numbers the skills produced on real inputs, and what they do not show
-- [Videos](videos.md)
-- [Contributing a skill](https://github.com/BaratiLab/materials-skills/blob/main/CONTRIBUTING.md)

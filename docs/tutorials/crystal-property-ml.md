@@ -1,3 +1,10 @@
+---
+title: "crystal-property-ml"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 4
+---
+
 # Tutorial: MatInformer and Crystal Twins (leakage-free baselines for crystal properties)
 
 **Skill:** [`crystal-property-ml`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-property-ml) · **Papers:**

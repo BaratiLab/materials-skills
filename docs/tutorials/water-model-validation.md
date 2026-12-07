@@ -1,3 +1,10 @@
+---
+title: "water-model-validation"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 4
+---
+
 # Tutorial: Agentic water models (validation against experiment)
 
 **Skill:** [`water-model-validation`](https://github.com/BaratiLab/materials-skills/tree/main/skills/water-model-validation) · **Source:**

@@ -1,3 +1,10 @@
+---
+title: "phase-field"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 6
+---
+
 # Tutorial: Deep learning phase segregation (Cahn-Hilliard statistics)
 
 **Skill:** [`phase-field`](https://github.com/BaratiLab/materials-skills/tree/main/skills/phase-field) · **Source:**

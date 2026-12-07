@@ -1,3 +1,9 @@
+---
+title: "Use your own data"
+nav_order: 2
+---
+
+
 # Use your own data
 
 Nothing in the skills is tied to the data in the tutorials. Every script reads a file you point it at, and the tutorials' files are only examples of the format.

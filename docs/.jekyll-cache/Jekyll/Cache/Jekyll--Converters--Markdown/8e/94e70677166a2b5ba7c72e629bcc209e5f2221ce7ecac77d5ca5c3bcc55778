@@ -1,0 +1,106 @@
+I",+<h1 id="tutorial-beyond-force-metrics-force-fields-judged-by-md-stability">Tutorial: Beyond Force Metrics (force fields judged by MD stability)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/mlff-md-stability"><code class="language-plaintext highlighter-rouge">mlff-md-stability</code></a> · <strong>Sources:</strong></p>
+<ul>
+  <li>Shagun Maheshwari, Zhengxian Tang, Janghoon Ock, Adeesh Kolluru, Amir Barati Farimani, John R. Kitchin, <em>Beyond Force Metrics: Pre-Training MLFFs for Stable MD Simulations</em>, arXiv 2025, <a href="https://arxiv.org/abs/2506.14850">arXiv:2506.14850</a></li>
+  <li>Yuyang Wang, Changwen Xu, Zijie Li, Amir Barati Farimani, <em>Denoise Pretraining on Nonequilibrium Molecules for Accurate and Transferable Neural Potentials</em>, arXiv 2023, <a href="https://arxiv.org/abs/2303.02216">arXiv:2303.02216</a></li>
+  <li>Zhang, Li, Barati Farimani, <em>Pretraining Strategy for Neural Potentials</em>, <a href="https://arxiv.org/abs/2402.15921">arXiv:2402.15921</a></li>
+</ul>
+
+<p>Two force fields with the same force error can behave very differently in MD, so a force-field check should run the dynamics and analyse the trajectory. The skill reads trajectories and energy series from any MD code. The example inputs are recorded in <a href="../results/mlff/"><code class="language-plaintext highlighter-rouge">docs/results/mlff/</code></a>: an 8 ps Langevin trajectory of a 256-atom fcc copper cell at 300 K, one at 2500 K, and a 300 K NVE energy series, all from ASE’s EMT potential (<a href="../../experiments/15_emt_md.sh"><code class="language-plaintext highlighter-rouge">experiments/15_emt_md.sh</code></a>). EMT is a classical potential, not a machine-learned one, so these runs exercise the skill’s measurements and say nothing about a machine-learned force field. The paper’s trained models are not part of this repository.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Stability:</strong> the first frame in which a bond present at the start has stretched by more than 0.5 A</li>
+  <li><strong>Energy conservation:</strong> drift and fluctuation of the NVE total energy</li>
+  <li><strong>Structure:</strong> how far the radial distribution function of one trajectory is from another</li>
+  <li><strong>Smoothness:</strong> how much the forces change for a small displacement</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> npx skills add ./ <span class="nt">--skill</span> mlff-md-stability <span class="nt">--skill</span> crystal-structure-tools
+pip <span class="nb">install </span>numpy ase
+<span class="nb">cd </span>skills/mlff-md-stability
+</code></pre></div></div>
+
+<h2 id="1-inputs">1. Inputs</h2>
+<p>Trajectories are <code class="language-plaintext highlighter-rouge">.npz</code> files with <code class="language-plaintext highlighter-rouge">positions</code> (frames, atoms, 3), <code class="language-plaintext highlighter-rouge">cell</code> and <code class="language-plaintext highlighter-rouge">symbols</code>, written every 80 fs (40 steps of 2 fs); the NVE energy series is a CSV with time and total energy.</p>
+
+<h2 id="2-stability">2. Stability</h2>
+<p>Bonds are the pairs closer than 1.2 times the sum of covalent radii in the first frame; the 0.5 A threshold is the one used in MD stability studies. Frames are 80 fs apart (40 steps of 2 fs):</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/mlffmd.py stability ../../docs/results/mlff/t300.npz <span class="nt">--dt-fs</span> 80      <span class="c"># key fields</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{'frames': 102, 'bonds': 1536, 'max_deviation_A': 0.4294, 'stable': True, 'collapse_time_ps': None, 'simulated_time_ps': 8.08}
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/mlffmd.py stability ../../docs/results/mlff/t2500.npz <span class="nt">--dt-fs</span> 80      <span class="c"># key fields</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{'frames': 102, 'bonds': 1536, 'max_deviation_A': 4.1366, 'stable': False, 'collapse_frame': 2, 'collapse_time_ps': 0.16}
+</code></pre></div></div>
+
+<p>At 300 K no bond moves by more than the threshold; the largest excursion over 1,536 bonds and 8 ps (0.43 A) is not far below it, which is why the threshold should be set from a reference trajectory at the same temperature. At 2500 K the check fires in the third frame (0.16 ps): thermal motion alone moves a bond by more than 0.5 A. That is physics, not a force-field failure, but it is the signal the skill is built to catch: a model whose MD tears a structure apart at a temperature where the reference does not.</p>
+
+<h2 id="3-energy-conservation">3. Energy conservation</h2>
+<p>An NVE run after a 1 ps thermalisation; the total energy should stay flat:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/mlffmd.py drift nve.csv <span class="nt">--time</span> t_ps <span class="nt">--energy</span> etot_eV <span class="nt">--atoms</span> 256
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "drift_meV_atom_ps": -0.0,
+ "fluctuation_meV_atom": 0.0019,
+ "span_ps": 8.0,
+ "note": "NVE only; a drift of order 1 meV/atom/ps or more signals non-conservative forces or too large a time step"
+}
+</code></pre></div></div>
+
+<p>The drift is indistinguishable from zero and the fluctuation is 0.002 meV per atom, far below the roughly 1 meV/atom/ps at which the skill’s note suspects non-conservative forces or too long a time step. EMT’s forces are exact derivatives of its energy, so this is the expected result for a conservative potential.</p>
+
+<h2 id="4-structure">4. Structure</h2>
+<p><code class="language-plaintext highlighter-rouge">rdf</code> compares the radial distribution functions of two trajectories. Here they are the 300 K and 2500 K runs, so the mean absolute difference (0.66) is large; the tallest bin falls in the same place in both (2.58 A). For a force-field check the second trajectory would be the reference method at the same temperature and density:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/mlffmd.py rdf t300.npz t2500.npz <span class="nt">--rmax</span> 6
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "rmax_A": 6.0,
+ "bins": 120,
+ "rdf_mae": 0.65869,
+ "first_peak_A": [
+  2.575,
+  2.575
+ ],
+ "periodic": true,
+ "note": "compare against a reference trajectory from the training method (DFT/AIMD) at the same T and density"
+}
+</code></pre></div></div>
+
+<h2 id="5-smoothness">5. Smoothness</h2>
+<p>The size of the force change for small random displacements of a structure, in eV/A per A, and its spread. Rough force fields show large values and spread:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/mlffmd.py smoothness Cu.cif <span class="nt">--calc</span> emt
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+ "calculator": "emt",
+ "delta_A_rms": 0.01,
+ "samples": 20,
+ "dF_dx_mean_eV_A2": 10.0792,
+ "dF_dx_cv": 0.1994,
+ "note": "compare two force fields on the same structures: a larger or more variable |dF|/|dx| at fixed accuracy means rougher forces (Beyond Force Metrics)"
+}
+</code></pre></div></div>
+
+<h2 id="what-this-does-not-tell-you">What this does not tell you</h2>
+<p>It cannot tell you whether a <em>machine-learned</em> force field is good: that needs that model’s trajectories and a reference to compare with (<code class="language-plaintext highlighter-rouge">errors</code> reads prediction arrays with keys <code class="language-plaintext highlighter-rouge">E_true E_pred F_true F_pred</code> from the model you test; no such file is included here). A stable run is not an accurate one, and a drift near zero says only that forces are conservative.</p>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> a trajectory ASE reads (extxyz, LAMMPS dump, traj) or an <code class="language-plaintext highlighter-rouge">.npz</code> file, an NVE energy CSV (<code class="language-plaintext highlighter-rouge">drift nve.csv --time &lt;column&gt; --energy &lt;column&gt; --atoms &lt;n&gt;</code>), and for <code class="language-plaintext highlighter-rouge">errors</code> an <code class="language-plaintext highlighter-rouge">.npz</code> of predictions.</li>
+  <li><strong>Names that are fixed:</strong> <code class="language-plaintext highlighter-rouge">positions</code> (frames, atoms, 3) and optionally <code class="language-plaintext highlighter-rouge">cell</code> and <code class="language-plaintext highlighter-rouge">symbols</code> in a trajectory <code class="language-plaintext highlighter-rouge">.npz</code>; <code class="language-plaintext highlighter-rouge">E_true</code>, <code class="language-plaintext highlighter-rouge">E_pred</code>, <code class="language-plaintext highlighter-rouge">F_true</code> and <code class="language-plaintext highlighter-rouge">F_pred</code> in a predictions <code class="language-plaintext highlighter-rouge">.npz</code>.</li>
+  <li><strong>In the pipeline:</strong> In a project, this skill fills the <strong>simulate</strong> stage of the <code class="language-plaintext highlighter-rouge">polymer</code> flow (columns <code class="language-plaintext highlighter-rouge">tg_K</code>). Bring its output into the candidates table with <code class="language-plaintext highlighter-rouge">pipeline.py record</code> (CSV) or <code class="language-plaintext highlighter-rouge">collect</code> (JSON), then gate on it; the stage’s requirements are printed by <code class="language-plaintext highlighter-rouge">pipeline.py status</code>. The skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> lists every flow it appears in.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET

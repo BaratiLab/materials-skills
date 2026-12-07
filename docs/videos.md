@@ -1,3 +1,8 @@
+---
+title: "Video"
+nav_order: 7
+---
+
 # Materials Skills: video
 
 <video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls playsinline preload="metadata" width="100%"></video>

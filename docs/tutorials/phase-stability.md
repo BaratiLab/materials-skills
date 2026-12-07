@@ -1,3 +1,10 @@
+---
+title: "phase-stability"
+parent: "Discover: crystals, alloys and processing"
+grand_parent: Tutorials
+nav_order: 8
+---
+
 # Tutorial: Phase stability (formation energy and the convex hull)
 
 **Skill:** [`phase-stability`](https://github.com/BaratiLab/materials-skills/tree/main/skills/phase-stability) · **Paper:** none. This is a workflow skill: the thermodynamic check that sits between the lab's crystal generators and property predictors ([Materials Knowledge Navigation Agent](https://arxiv.org/abs/2602.11123), [MatInformer](https://arxiv.org/abs/2308.16259)) and any claim that a generated compound could be made.

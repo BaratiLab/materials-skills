@@ -1,3 +1,10 @@
+---
+title: "thermal-transport-md"
+parent: "Trust: checking the simulator"
+grand_parent: Tutorials
+nav_order: 5
+---
+
 # Tutorial: Thermal conductivity of solid argon (Green-Kubo, NEMD, size extrapolation)
 
 **Skill:** [`thermal-transport-md`](https://github.com/BaratiLab/materials-skills/tree/main/skills/thermal-transport-md) · **Lab background:**

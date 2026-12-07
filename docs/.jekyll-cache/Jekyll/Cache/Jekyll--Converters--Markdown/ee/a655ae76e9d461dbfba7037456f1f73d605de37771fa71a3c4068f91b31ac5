@@ -1,0 +1,80 @@
+I"�<h1 id="tutorial-amgpt-and-the-material-database-agent-page-cited-answers-from-your-papers">Tutorial: AMGPT and the Material Database Agent (page-cited answers from your papers)</h1>
+
+<p><strong>Skill:</strong> <a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-literature-rag"><code class="language-plaintext highlighter-rouge">materials-literature-rag</code></a> · <strong>Papers:</strong></p>
+<ul>
+  <li>Achuth Chandrasekhar, Jonathan Chan, Francis Ogoke, Olabode Ajenifujah, Amir Barati Farimani, <em>AMGPT: a Large Language Model for Contextual Querying in Additive Manufacturing</em>, arXiv 2024, <a href="https://arxiv.org/abs/2406.00031">arXiv:2406.00031</a></li>
+  <li>Achuth Chandrasekhar, Omid Barati Farimani, Radheesh Sharma Meda, Amir Barati Farimani, <em>Material Database Agent: A Multimodal Agentic Framework for Scientific Literature Mining</em>, arXiv 2026, <a href="https://arxiv.org/abs/2605.04278">arXiv:2605.04278</a></li>
+</ul>
+
+<p>AMGPT answers questions about additive manufacturing from a retrieval index, and the Material Database Agent mines the literature for data. This skill is the retrieval layer: ingest your own PDFs, search them with BM25 (and dense retrieval if sentence-transformers is installed) and return page-cited passages, so the agent quotes sources and not memory.</p>
+
+<h2 id="use-cases">Use cases</h2>
+<ul>
+  <li><strong>Page-cited answers</strong> from a local PDF library.</li>
+  <li><strong>A starting reading list</strong> when you have no papers yet: 43 laboratory papers with arXiv links.</li>
+  <li><strong>Measuring retrieval</strong> with hit-rate@k on your own questions.</li>
+</ul>
+
+<h2 id="setup">Setup</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/BaratiLab/materials-skills.git
+<span class="nb">cd </span>materials-skills <span class="o">&amp;&amp;</span> <span class="nb">cp</span> <span class="nt">-r</span> skills/materials-literature-rag ~/.claude/skills/   <span class="c"># or: npx skills add ./ --skill materials-literature-rag</span>
+pip <span class="nb">install </span>pypdf rank_bm25          <span class="c"># optional: sentence-transformers</span>
+<span class="nb">cd </span>skills/materials-literature-rag
+</code></pre></div></div>
+
+<h2 id="1-no-papers-yet-start-from-the-labs-reading-list">1. No papers yet? Start from the lab’s reading list</h2>
+<p>Topics: MOFs, Catalysis, Additive manufacturing, Alloys, Crystals and property prediction, Interatomic potentials, Membranes and nanopores, Polymers, Literature and agents, 2D materials and thermal transport.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/litrag.py reading-list <span class="nt">--topic</span> <span class="s1">'Additive manufacturing'</span>
+</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[
+ {
+  "title": "Agentic Additive Manufacturing Alloy Evaluation",
+  "doi": "https://arxiv.org/abs/2510.02567",
+  "topic": "Additive manufacturing",
+  "source": "arXiv 2025"
+ },
+ {
+  "title": "AI Agentic Selective Laser Sintering Process Optimization",
+  "doi": "https://arxiv.org/abs/2608.25928",
+  "topic": "Additive manufacturing",
+  "source": "arXiv 2026"
+ },
+ {
+  "title": "AMGPT: a Large Language Model for Contextual Querying in Additive Manufacturing",
+  "doi": "https://arxiv.org/abs/2406.00031",
+  "topic": "Additive manufacturing",
+  "source": "arXiv 2024"
+ },
+ {
+  "title": "MeltpoolNet: Melt pool Characteristic Prediction in Metal Additive Manufacturing Using Machine Learning",
+  "doi": "https://arxiv.org/abs/2201.11662",
+  ...
+</code></pre></div></div>
+
+<h2 id="2-ingest-and-query-your-own-pdfs">2. Ingest and query your own PDFs</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python scripts/litrag.py ingest ~/papers/<span class="k">*</span>.pdf <span class="nt">--index</span> lib/
+python scripts/litrag.py query <span class="s2">"what laser power gives keyholing in 316L?"</span> <span class="nt">--index</span> lib/ <span class="nt">--k</span> 5 <span class="nt">--per-doc</span> 2
+python scripts/litrag.py <span class="nb">eval </span>questions.json <span class="nt">--index</span> lib/
+</code></pre></div></div>
+<p>Ingestion is incremental and de-duplicates by file hash. Each hit carries the file, page and score. These commands need PDFs; none ship with the repository, so no output is shown here.</p>
+
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<ul>
+  <li>Retrieval quality depends on your library; measure it with <code class="language-plaintext highlighter-rouge">eval</code> before relying on it.</li>
+  <li>Only papers whose titles and authors were checked against the arXiv listing are in the reading list.</li>
+</ul>
+
+<p>Run the skill’s tests with <code class="language-plaintext highlighter-rouge">python skills/materials-literature-rag/tests/*.py</code>. <a href="/">← Back to the skills</a></p>
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+<h2 id="use-your-own-data">Use your own data</h2>
+
+<ul>
+  <li><strong>What each command reads:</strong> your own PDFs (<code class="language-plaintext highlighter-rouge">ingest papers/*.pdf --index lib/</code>) and, for <code class="language-plaintext highlighter-rouge">eval</code>, a JSON file of your own questions and the papers that answer them.</li>
+  <li><strong>Names that are fixed:</strong> none; the column and file names above are all chosen on the command line.</li>
+  <li><strong>In the pipeline:</strong> This skill is a check on the trust ladder (<code class="language-plaintext highlighter-rouge">pipeline.py checks</code>) and fills no candidate column; cite its result in the report’s caveats.</li>
+  <li><strong>The files in this tutorial:</strong> the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in <a href="../../experiments/"><code class="language-plaintext highlighter-rouge">experiments/</code></a> that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end --></li>
+</ul>
+:ET
