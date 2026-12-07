@@ -41,7 +41,7 @@ The description decides whether the skill fires. Put the *when* in it: task verb
 ## 5. Give it a place
 
 Every skill either runs a stage of a discovery flow or checks a rung of the trust ladder, or both.
-1. Add it to `FLOWS` or `CHECKS` in `skills/materials-pipeline/scripts/pipeline.py`. If it fills a stage, name the column it emits as that stage's required column.
+1. Add it to `FLOWS` (a discovery flow, or the `simulator` flow) or `CHECKS` in `skills/materials-pipeline/scripts/pipeline.py`. If it fills a stage, name the column it emits as that stage's required column.
 2. Run `python tools/make_fit_sections.py`. This writes the "Where this fits" section of every SKILL.md.
 
 `tests/test_coherence.py` fails until both steps are done.

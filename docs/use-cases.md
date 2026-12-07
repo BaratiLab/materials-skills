@@ -7,6 +7,9 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 **"I need a whole project with a paper trail."**
 - `materials-pipeline`: one candidates table, an append-only ledger, gate rules and a report.
 
+**"Which candidates should I compute or make next?"**
+- `candidate-selection`: a Pareto front over several objectives, then a batch of k that trades the best prediction against uncertainty and keeps the picks different from each other.
+
 **"What does the literature say?"**
 - `materials-literature-rag` over your own PDFs, or its 43-paper reading list.
 
@@ -20,6 +23,9 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 
 **"Relax a structure and check it against experiment."**
 - `mlip-relaxation relax` and `eos`, which always name the calculator. Then `simulation-input-lint` before the DFT job.
+
+**"Is this predicted crystal stable, or will it decompose?"**
+- `phase-stability`: formation energy and energy above the convex hull from your own energies, and the phases an unstable candidate splits into. Only as complete as the competing phases you supply.
 
 **"Predict a crystal property without fooling myself."**
 - `crystal-property-ml` for chemical-system splits and baselines. `crystal-augmentation` adds training data with lineage, and `crystal-text` writes descriptions for a language model; both audit for leakage.
@@ -40,7 +46,7 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 **"Are these MOFs porous enough?"**
 - `mof-design analyze` (void fraction, largest cavity, pore-limiting diameter), then `materials-eval` for generator validity and novelty.
 
-**"Which nanopore lets water through and holds the ion back?"**
+**"Which nanopore lets water through and holds the ion back?"** (the `membrane` flow; MOFs are the `framework` flow)
 - `membrane-nanopore`: carve graphene pores and check hydrated-ion sieving.
 
 **"How do ions arrange in a charged nanochannel?"**
@@ -88,8 +94,10 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 2. generate: `crystal-structure-tools`, `alloy-design`
 3. triage: `crystal-structure-tools`, `materials-eval` (fills `density_g_cm3`)
 4. relax: `mlip-relaxation`, `simulation-input-lint` (fills `energy_per_atom_eV`)
-5. predict: `crystal-property-ml`, `crystal-augmentation`, `crystal-text`, `materials-eval` (fills `pred_value`)
-6. report: `materials-literature-rag`
+5. stability: `phase-stability` (fills `e_above_hull_eV`)
+6. predict: `crystal-property-ml`, `crystal-augmentation`, `crystal-text`, `materials-eval` (fills `pred_value`)
+7. select: `candidate-selection` (fills `batch_rank`)
+8. report: `materials-literature-rag`
 
 **alloy**
 
@@ -98,7 +106,8 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 3. triage: `alloy-design` (fills `vec`, `delta_pct`)
 4. predict: `crystal-property-ml`, `materials-eval` (fills `pred_value`)
 5. process: `additive-manufacturing` (fills `regime`)
-6. report: `materials-literature-rag`
+6. select: `candidate-selection` (fills `batch_rank`)
+7. report: `materials-literature-rag`
 
 **process**
 
@@ -106,26 +115,39 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 2. generate: `additive-manufacturing`
 3. triage: `additive-manufacturing` (fills `regime`)
 4. validate: `additive-manufacturing`, `simulation-input-lint` (fills `width_um`)
-5. report: `materials-literature-rag`
+5. select: `candidate-selection` (fills `batch_rank`)
+6. report: `materials-literature-rag`
 
 **catalyst**
 
 1. scope: `materials-literature-rag`, `catalyst-screening`
 2. generate: `catalyst-adsorption`, `crystal-structure-tools`
-3. relax: `mlip-relaxation`, `simulation-input-lint` (fills `energy_per_atom_eV`)
+3. relax: `mlip-relaxation`, `phase-stability`, `simulation-input-lint` (fills `energy_per_atom_eV`)
 4. adsorb: `catalyst-adsorption`, `adsorption-energy-ml` (fills `e_ads_eV`)
 5. screen: `catalyst-screening` (fills `distance_to_window_eV`)
 6. validate: `simulation-input-lint`, `materials-eval` (fills `e_ads_dft_eV`)
-7. report: `materials-literature-rag`
+7. select: `candidate-selection` (fills `batch_rank`)
+8. report: `materials-literature-rag`
 
-**porous**
+**framework**
 
 1. scope: `materials-literature-rag`, `materials-data`
 2. generate: `mof-design`, `crystal-structure-tools`
 3. triage: `crystal-structure-tools`, `materials-eval` (fills `density_g_cm3`)
-4. pores: `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (fills `lcd_A`)
+4. pores: `mof-design` (fills `lcd_A`)
 5. validate: `simulation-input-lint`, `mlip-relaxation` (fills `energy_per_atom_eV`)
-6. report: `materials-literature-rag`
+6. select: `candidate-selection` (fills `batch_rank`)
+7. report: `materials-literature-rag`
+
+**membrane**
+
+1. scope: `materials-literature-rag`
+2. generate: `membrane-nanopore`
+3. sieve: `membrane-nanopore` (fills `pore_diameter_A`)
+4. channel: `ion-nanoconfinement` (fills `debye_length_nm`)
+5. validate: `membrane-nanopore`, `simulation-input-lint` (fills `permeance_L_m2_h_bar`)
+6. select: `candidate-selection` (fills `batch_rank`)
+7. report: `materials-literature-rag`
 
 **polymer**
 
@@ -134,7 +156,8 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 3. triage: `polymer-design` (fills `mass_per_unit`)
 4. predict: `polymer-property-ml`, `materials-eval` (fills `pred_value`)
 5. simulate: `polymer-md`, `mlff-md-stability` (fills `tg_K`)
-6. report: `materials-literature-rag`
+6. select: `candidate-selection` (fills `batch_rank`)
+7. report: `materials-literature-rag`
 
 **solvent**
 
@@ -142,7 +165,17 @@ Find your question below. The skills are grouped as in the [skill list](index.md
 2. generate: `ionic-liquid-co2`
 3. triage: `ionic-liquid-co2` (fills `molar_mass_g_mol`)
 4. predict: `ionic-liquid-co2`, `materials-eval` (fills `pred_value`)
-5. report: `materials-literature-rag`
+5. select: `candidate-selection` (fills `batch_rank`)
+6. report: `materials-literature-rag`
+
+**simulator**
+
+1. scope: `materials-literature-rag`
+2. inputs: `simulation-input-lint`
+3. functional: `xc-functional-check`
+4. forcefield: `mlff-md-stability`, `mlip-relaxation`
+5. properties: `water-model-validation`, `thermal-transport-md`, `phase-field`
+6. report: `materials-literature-rag`
 <!-- flows:end -->
 
 ## A pattern shared across the skills

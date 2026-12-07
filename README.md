@@ -1,7 +1,7 @@
-<p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 27 agent skills" width="100%"></p>
+<p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 29 agent skills" width="100%"></p>
 
-<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 27 skills"></a></p>
-<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the video (2:12)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library: the seven discovery flows, the trust ladder, and all 27 skills group by group<br>
+<p align="center"><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md"><img src="docs/media/preview_full.gif" width="100%" alt="Video: a cartoon morning of six tasks, then a tour of the discovery flows, the trust ladder and all 29 skills"></a></p>
+<p align="center"><b><a href="https://github.com/BaratiLab/materials-skills/blob/main/docs/videos.md">▶ Watch the video (2:15)</a></b>: a cartoon morning of six tasks asked by voice and text, then a tour of the library: the eight discovery flows, the trust ladder, and all 29 skills group by group<br>
 <sub>Preview runs at 4× speed. Download the <a href="docs/media/ms_full.mp4">full MP4</a>, or the two parts: the <a href="docs/media/ms_cartoon.mp4">cartoon</a> and the <a href="docs/media/ms_launch.mp4">library tour</a>.</sub></p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 <a href="docs/use-cases.md">Which skill do I need?</a>
 </p>
 
-Agent skills that take a materials project from question to shortlist. **23 of the 27 (🔬)** package papers from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University, each with a step-by-step tutorial whose outputs were captured from the skill's own commands.
+Agent skills that take a materials project from question to shortlist. **23 of the 29 (🔬)** package papers from the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University, each with a step-by-step tutorial whose outputs were captured from the skill's own commands.
 
 Each skill is a folder of instructions the agent follows plus **tested scripts that do the numbers**: the agent orchestrates, the scripts compute. The papers' learned models stay in their own repositories. These skills are the deterministic layer around them: structure parsing and validation, process-window physics, phase-formation rules, leakage-free splits, baselines, relaxation and adsorption with a named calculator, and bookkeeping. They follow the open [Agent Skills](https://skills.sh) format, so they work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and similar agents.
 
@@ -34,17 +34,20 @@ Then ask your agent in plain language, for example *"Screen these surfaces for C
 
 Every number in a materials project raises two questions: **is this candidate worth keeping**, and **can the tool that produced the number be trusted**. The skills split along those two questions.
 
-**Discover** finds the candidates. [`materials-pipeline`](skills/materials-pipeline) runs a project through one of seven flows. It keeps one candidates table and an append-only ledger, and collects each skill's JSON or CSV output into the table. It applies gate rules such as `vec<6.87`, where a missing value fails the gate. It also says which skill runs next and writes the report.
+**Discover** finds the candidates. [`materials-pipeline`](skills/materials-pipeline) runs a project through one of eight discovery flows. It keeps one candidates table and an append-only ledger, and collects each skill's JSON or CSV output into the table. It applies gate rules such as `vec<6.87`, where a missing value fails the gate. It also says which skill runs next and writes the report.
 
 ```
-crystal    scope -> generate -> triage -> relax -> predict -> report
-alloy      scope -> generate -> triage -> predict -> process -> report
-process    scope -> generate -> triage -> validate -> report
-catalyst   scope -> generate -> relax -> adsorb -> screen -> validate -> report
-porous     scope -> generate -> triage -> pores -> validate -> report
-polymer    scope -> generate -> triage -> predict -> simulate -> report
-solvent    scope -> generate -> triage -> predict -> report
+crystal    scope -> generate -> triage -> relax -> stability -> predict -> select -> report
+alloy      scope -> generate -> triage -> predict -> process -> select -> report
+process    scope -> generate -> triage -> validate -> select -> report
+catalyst   scope -> generate -> relax -> adsorb -> screen -> validate -> select -> report
+framework  scope -> generate -> triage -> pores -> validate -> select -> report
+membrane   scope -> generate -> sieve -> channel -> validate -> select -> report
+polymer    scope -> generate -> triage -> predict -> simulate -> select -> report
+solvent    scope -> generate -> triage -> predict -> select -> report
 ```
+
+Every discovery flow ends the same way: `select` ranks the survivors on every objective and picks the next batch to compute or make (`candidate-selection`), so a flow ends in a decision, not only a table. The `crystal` flow also has a `stability` stage (`phase-stability`: energy above the convex hull) so that a candidate is not ranked before it is checked against the phases it could decompose into. The hull is only as complete as the competing phases you supply, and stability is not synthesizability; the skill says both.
 
 `pipeline.py stages <flow>` names the skill that runs each stage. In the catalyst flow, for example:
 - `catalyst-adsorption` computes adsorption energies, or `adsorption-energy-ml` predicts them.
@@ -61,7 +64,13 @@ functional            xc-functional-check
 inputs                simulation-input-lint
 ```
 
-The rungs run from the physics up to the statistics. A simulated property is only as good as the force field behind it. A machine-learned force field is only as good as its MD stability and the functional its training data came from. A model trained on simulated labels inherits every rung below it, and is still only as good as the split it was scored on. When a rung is skipped, the report should list it as a caveat.
+The `simulator` flow walks the same rungs for someone building or choosing a simulator, so those skills have an entry point too:
+
+```
+simulator  scope -> inputs -> functional -> forcefield -> properties -> report
+```
+
+The rungs run from the physics up to the statistics. A simulated property is only as good as the force field behind it. A machine-learned force field is only as good as its MD stability and the functional its training data came from. A model trained on simulated labels inherits every rung below it, and is still only as good as the split it was scored on. Five of the models-rung skills (`crystal-text`, `crystal-augmentation`, `adsorption-energy-ml`, `polymer-property-ml`, `ionic-liquid-co2`) share one pattern: prepare the data for the representation, split by the group the model will meet as new (chemical system, polymer, ion, surface), score against a baseline, and audit for leakage. When a rung is skipped, the report should list it as a caveat.
 
 The lab's papers cover both halves:
 - **Discover:** models and agents that propose crystals, alloys, polymers, catalysts and frameworks.
@@ -78,7 +87,7 @@ Every skill in this repo sits in a flow, on the ladder, or both, and a test enfo
 
 ### Discover: run the project and the data
 
-Used by every flow: the project tracker, the literature, the data and the metrics.
+Used by every flow: the project tracker, the literature, the data, the metrics and the choice of what to run next.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -86,11 +95,12 @@ Used by every flow: the project tracker, the literature, the data and the metric
 <tr><td><img src="docs/icons/materials-literature-rag.svg" width="80" alt=""></td><td><a href="skills/materials-literature-rag"><b><code>materials-literature-rag</code></b></a> 🔬</td><td>Page-cited answers from your own PDF library, plus the lab&#x27;s materials reading list (43 papers)</td><td><a href="https://arxiv.org/abs/2406.00031">AMGPT</a> · <a href="https://arxiv.org/abs/2605.04278">Material Database Agent</a> · <a href="docs/tutorials/materials-literature-rag.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/materials-data.svg" width="80" alt=""></td><td><a href="skills/materials-data"><b><code>materials-data</code></b></a></td><td>Matbench tasks, table summary, duplicate-label audit, element and value filters</td><td>Matbench benchmark (Dunn et al. 2020)</td></tr>
 <tr><td><img src="docs/icons/materials-eval.svg" width="80" alt=""></td><td><a href="skills/materials-eval"><b><code>materials-eval</code></b></a></td><td>Metrics against the mean baseline, paired bootstrap, generator validity, uniqueness and novelty, CIF folders</td><td>Benchmark and generator metrics</td></tr>
+<tr><td><img src="docs/icons/candidate-selection.svg" width="80" alt=""></td><td><a href="skills/candidate-selection"><b><code>candidate-selection</code></b></a></td><td>Pareto fronts and a diverse, uncertainty-aware batch of k to compute or make next</td><td>Choosing the next batch</td></tr>
 </table>
 
 ### Discover: crystals, alloys and processing
 
-The `crystal`, `alloy` and `process` flows: build and check structures, relax them, predict properties without leakage, and find a printing window.
+The `crystal`, `alloy` and `process` flows: build and check structures, relax them, test their stability against competing phases, predict properties without leakage, and find a printing window.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -101,6 +111,7 @@ The `crystal`, `alloy` and `process` flows: build and check structures, relax th
 <tr><td><img src="docs/icons/crystal-augmentation.svg" width="80" alt=""></td><td><a href="skills/crystal-augmentation"><b><code>crystal-augmentation</code></b></a> 🔬</td><td>Perturb, rotate, swap, translate, supercell and remove with lineage; structural checks; parent-level leakage audit</td><td><a href="https://arxiv.org/abs/2111.15112">AugLiChem</a> · <a href="docs/tutorials/crystal-augmentation.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/crystal-text.svg" width="80" alt=""></td><td><a href="skills/crystal-text"><b><code>crystal-text</code></b></a> 🔬</td><td>Template crystal descriptions for language models, target-leakage scan, token lengths</td><td><a href="https://arxiv.org/abs/2501.03456">Text to Band Gap</a> · <a href="docs/tutorials/crystal-text.md">tutorial</a></td></tr>
 <tr><td><img src="docs/icons/additive-manufacturing.svg" width="80" alt=""></td><td><a href="skills/additive-manufacturing"><b><code>additive-manufacturing</code></b></a> 🔬</td><td>Rosenthal melt pool, keyhole and lack-of-fusion flags, power-speed windows, G-code lint</td><td><a href="https://arxiv.org/abs/2510.02567">Agentic AM alloy evaluation</a> · <a href="https://arxiv.org/abs/2201.11662">MeltpoolNet</a> · <a href="docs/tutorials/additive-manufacturing.md">tutorial</a></td></tr>
+<tr><td><img src="docs/icons/phase-stability.svg" width="80" alt=""></td><td><a href="skills/phase-stability"><b><code>phase-stability</code></b></a></td><td>Formation energy and energy above the convex hull from your own energies, with the decomposition</td><td>Thermodynamic stability filter</td></tr>
 </table>
 
 ### Discover: catalysts
@@ -116,7 +127,7 @@ The `catalyst` flow: build the surface, compute or predict adsorption energies, 
 
 ### Discover: porous materials, membranes and ions
 
-The `porous` flow: pore geometry, sieving by hydrated size, and ions in charged channels.
+The `framework` flow (pore geometry of MOFs) and the `membrane` flow (sieving by hydrated size, and ions in charged channels).
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -139,7 +150,7 @@ The `polymer` flow (repeat unit, prediction, then MD) and the `solvent` flow for
 
 ### Trust: checking the simulator
 
-The lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
+The `simulator` flow and the lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -164,9 +175,9 @@ npx skills add ./ --list                                 # see what's inside wit
 Or install one group from [What's inside](#whats-inside):
 ```bash
 # Run the project and the data
-npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval
+npx skills add ./ --skill materials-pipeline --skill materials-literature-rag --skill materials-data --skill materials-eval --skill candidate-selection
 # Crystals, alloys and processing
-npx skills add ./ --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing
+npx skills add ./ --skill crystal-structure-tools --skill alloy-design --skill mlip-relaxation --skill crystal-property-ml --skill crystal-augmentation --skill crystal-text --skill additive-manufacturing --skill phase-stability
 # Catalysts
 npx skills add ./ --skill catalyst-adsorption --skill adsorption-energy-ml --skill catalyst-screening
 # Porous materials, membranes and ions
@@ -188,8 +199,10 @@ Everything below was produced by the skills' own commands, grouped as in [What's
 | Crystals | Same forest, split by chemical system, `expt_gap` | MAE 0.465 eV (5-fold) and 0.532 eV on one held-out set, k-NN 0.630; the forest wins by a paired-bootstrap interval of [-0.153, -0.046] eV |
 | Crystals | `steels` split by chemical system | only 12 systems exist; the forest's MAE rises from 97 to 129 MPa and k-NN is barely better than the mean (216 against 221 MPa) |
 | Crystals | 21 cubic crystals relaxed from a 5% too-large start | MACE-MP-0 lattice constants 0.98% too large on average (18 of 21 above experiment); EMT on 7 fcc metals 0.67% mean absolute error |
+| Crystals | Hull check, B2 CuAu with EMT against fcc Cu and Au | formation energy -0.002 eV/atom, so it sits on a three-phase hull by 2 meV; the real Cu-Au ground state (L1_0) is not among the prototypes, so this shows the method and the completeness caveat, not that CuAu is stable |
 | Crystals | Crystal flow, 23 cubic binaries | 23 -> 23 -> 23 -> 4 survive a gap >= 3 eV gate; for the 8 held-out compounds with measured gaps the forest underestimates all 8 (MAE 4.5 eV against a 7.3 eV mean baseline, Spearman 0.83) |
 | Alloys and processing | 792 equimolar alloys from 11 elements | 84 pass the fcc rule, 451 the bcc rule, 610 the size-mismatch rule alone; the Cantor alloy has VEC 8.0 and delta 1.12% |
+| Alloys and processing | The 610 single-solid-solution alloys ranked on mixing entropy against size mismatch, then a batch of five | the Pareto front holds 2 alloys (CrFeMnCu, CoCrFeMnCu); the five-element alloys tie on entropy (1.609 R), and the diversity filter skips 10 near-copies to pick five different ones |
 | Alloys and processing | Process maps, 49 settings each (100-400 W, 400-1600 mm/s) | conduction mode in 5 settings for 316L, 17-4PH and Ti-6Al-4V, 3 for IN718, 18 for AlSi10Mg with the table's absorptivity |
 | Catalysts | CO on eight fcc(111) metals | EMT ranks Ni > Pt > Pd > Cu > Ag > Au; MACE-MP-0 gives -0.06 eV on Ni and -2.09 eV on Pd. The two rankings are uncorrelated (Spearman 0.03) |
 | Catalysts | Catalyst-Agent's ORR log re-screened (227 unmodified facets, 80 oxides) | 19 materials pass the 0.9-1.1 eV *OH window, all of them in the agent's own success list; the agent's 7 other successes reach the window only after strain or doping |
@@ -206,7 +219,7 @@ Everything below was produced by the skills' own commands, grouped as in [What's
 
 | Needs | Skills |
 |---|---|
-| nothing (standard library) | `materials-pipeline`, `alloy-design`, `additive-manufacturing`, `simulation-input-lint`, `materials-data` (formula parsing only), `catalyst-screening` (all but `modify`), `polymer-md`, `thermal-transport-md`, `water-model-validation`, `xc-functional-check` |
+| nothing (standard library) | `materials-pipeline`, `phase-stability`, `candidate-selection`, `alloy-design`, `additive-manufacturing`, `simulation-input-lint`, `materials-data` (formula parsing only), `catalyst-screening` (all but `modify`), `polymer-md`, `thermal-transport-md`, `water-model-validation`, `xc-functional-check` |
 | `numpy` | `crystal-structure-tools`, `crystal-property-ml`, `materials-eval`, `membrane-nanopore`, `adsorption-energy-ml` (text and splits need nothing), `ion-nanoconfinement`, `phase-field`, `mlff-md-stability` |
 | `numpy`, `scipy` | `mof-design` |
 | `scipy` (optional) | `mlip-relaxation eos`: without it a cubic fit gives the volume and bulk modulus B0 but not B0' |
@@ -232,6 +245,7 @@ python skills/<skill>/tests/test_*.py        # one skill
 - These skills do not reproduce the papers' trained models or benchmark numbers. Each SKILL.md says which part is the paper's and which part is the script.
 - Screening rules (VEC, size mismatch, keyhole number, lack-of-fusion index, hydrated-ion sieving) are necessary conditions or locating aids. None replaces an experiment or a first-principles calculation.
 - No DFT or experiment was run for the results above. The adsorption energies are therefore unvalidated, and EMT and MACE-MP-0 disagree on them. The process windows come from an analytic model with table properties, so they are screening aids, not predictions of a build. Composition-only models cannot extrapolate to chemistries absent from their training data; the held-out halides in the crystal flow show this.
+- `phase-stability` judges a candidate only against the phases you supply: a missing competing phase makes it look more stable than it is, and stability against decomposition is not synthesizability. `candidate-selection` is a transparent heuristic for choosing a batch, not Bayesian optimisation, and its exploration term is only as good as the calibration of the uncertainty you give it.
 - Energies from different calculators are never comparable; every relaxation and adsorption output names its calculator.
 - The reading list holds only papers whose titles and authors were checked against the arXiv listing. Check a paper's page before citing details from it.
 - Every number a SKILL.md attributes to a paper (accuracies, counts, conductivities, descriptor windows) was checked against the paper's arXiv abstract or its public repository; GitHub links point to public repositories.

@@ -22,7 +22,7 @@ def wcsv(path, rows):
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
 scripts = {os.path.basename(os.path.dirname(os.path.dirname(f))): f for f in glob.glob(os.path.join(ROOT, "*", "scripts", "*.py"))}
-check("every skill ships exactly one script and a SKILL.md and a test", all(os.path.exists(os.path.join(ROOT, s, "SKILL.md")) and glob.glob(os.path.join(ROOT, s, "tests", "test_*.py")) for s in scripts) and len(scripts) == len(os.listdir(ROOT)) == 27)
+check("every skill ships exactly one script and a SKILL.md and a test", all(os.path.exists(os.path.join(ROOT, s, "SKILL.md")) and glob.glob(os.path.join(ROOT, s, "tests", "test_*.py")) for s in scripts) and len(scripts) == len(os.listdir(ROOT)) == 29)
 for s, f in sorted(scripts.items()):
     r = subprocess.run([sys.executable, f, "-h"], capture_output=True, text=True); check(f"{s}: --help runs", r.returncode == 0 and "usage" in r.stdout.lower())
 MAT = {"mof-design"}      # numpy + scipy
@@ -74,6 +74,12 @@ with tempfile.TemporaryDirectory() as d:
     # catalyst-screening (stdlib) and the text/split parts of adsorption-energy-ml and polymer-property-ml
     wcsv(p("e.csv"), [{"material": "Pb3Y", "facet": "111", "E_CO": "-0.7384", "E_H": "0.3791", "formation_energy_eV_atom": "-0.287"}, {"material": "Tl3La", "facet": "111", "E_CO": "-0.613", "E_H": "0.2369", "formation_energy_eV_atom": "-0.347"}])
     o = json.loads(run("catalyst-screening", "screen.py", "screen", p("e.csv"), "--reaction", "CO2RR")); check("screen: Pb3Y passes CO2RR, Tl3La is a near miss", o["materials_with_a_passing_facet"] == ["Pb3Y"] and o["near_misses"][0]["material"] == "Tl3La")
+    # phase-stability and candidate-selection (stdlib)
+    wcsv(p("ph.csv"), [{"formula": f, "energy_per_atom_eV": e} for f, e in (("Cu", 0), ("Zn", 0), ("CuZn", -0.5), ("Cu3Zn", -0.1))])
+    o = json.loads(run("phase-stability", "stability.py", "hull", p("ph.csv"), "--candidates", "Cu3Zn")); check("stability: Cu3Zn is 0.15 eV/atom above the hull", abs(o["results"][0]["e_above_hull_eV"] - 0.15) < 1e-9)
+    wcsv(p("sel.csv"), [{"id": "a", "gap": 3.0, "ehull": 0.0}, {"id": "b", "gap": 4.0, "ehull": 0.1}, {"id": "c", "gap": 2.0, "ehull": 0.2}])
+    o = json.loads(run("candidate-selection", "select_batch.py", "pareto", p("sel.csv"), "--max", "gap", "--min", "ehull")); check("select: c is dominated, a and b are on front 1", sorted(o["front_1"]) == ["a", "b"])
+    run("phase-stability", "stability.py", "hull", p("ph.csv"), "--candidates", "Nope", expect=1)
     o = json.loads(run("catalyst-screening", "screen.py", "orr", "--g-oh", 0.8)); check("screen: ORR limiting potential 0.80 V at dG_OH 0.8 eV", abs(o["limiting_potential_V"] - 0.8) < 1e-9)
     wcsv(p("s.csv"), [{"adsorbate": a, "bulk": b, "miller": "111", "site": b[:2]} for a in ("*CO", "*OH", "*H", "*O", "*N") for b in ("Pt3Ni", "Pd3Cu", "Ni3Fe", "Cu3Au", "Ag3Pt")])
     run("adsorption-energy-ml", "adsml.py", "text-table", p("s.csv"), "--out", p("t.csv")); check("adsml: CatBERTa-style text has three </s>-separated sections", next(csv.DictReader(open(p("t.csv"))))["text"].count("</s>") == 2)
@@ -102,7 +108,7 @@ with tempfile.TemporaryDirectory() as d:
         o = json.loads(run("crystal-text", "crystext.py", "describe", p("aug_src.cif"))); check("crystal-text: description names the formula", "Formula: ClNa" in o["text"] or "Formula: NaCl" in o["text"])
     else: print("SKIP crystal-augmentation and crystal-text (ase)"); skipped += 1
     # pipeline
-    run("materials-pipeline", "pipeline.py", "init", p("proj"), "--name", "x", "--target", "y", "--modality", "porous")
+    run("materials-pipeline", "pipeline.py", "init", p("proj"), "--name", "x", "--target", "y", "--modality", "framework")
     check("pipeline: a new project starts at scope", json.loads(run("materials-pipeline", "pipeline.py", "status", p("proj")))["stage"] == "scope")
-    run("materials-pipeline", "pipeline.py", "init", p("proj"), "--name", "x", "--target", "y", "--modality", "porous", expect=1)
+    run("materials-pipeline", "pipeline.py", "init", p("proj"), "--name", "x", "--target", "y", "--modality", "framework", expect=1)
 print(f"\n{ok} smoke checks passed" + (f" ({skipped} groups skipped)" if skipped else ""))

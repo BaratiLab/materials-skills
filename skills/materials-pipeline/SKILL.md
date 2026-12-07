@@ -1,21 +1,23 @@
 ---
 name: materials-pipeline
-description: Orchestrate a materials-discovery project across the suite. Keeps one candidates table and an append-only ledger, defines the stage flow for crystals, alloys, processes, catalysts, porous materials, polymers and CO2 solvents, lists the trust ladder of checks under the numbers, applies numeric gates that record why each candidate was dropped, blocks advancing until required columns exist, and writes a report with funnel, shortlist, provenance and caveats. Use whenever a task spans more than one materials skill, or when a result must be reproducible and auditable. Standard library only.
+description: Orchestrate a materials-discovery project across the suite. Keeps one candidates table and an append-only ledger, defines the stage flow for crystals, alloys, processes, catalysts, porous frameworks, membranes, polymers and CO2 solvents, and for checking a simulator, lists the trust ladder of checks under the numbers, applies numeric gates that record why each candidate was dropped, blocks advancing until required columns exist, and writes a report with funnel, shortlist, provenance and caveats. Use whenever a task spans more than one materials skill, or when a result must be reproducible and auditable. Standard library only.
 ---
 
 # Materials pipeline
 
-The other skills each answer one question. A project needs to know which candidates are still alive, which skill ran on them with which settings, and why the others were dropped. This skill is that bookkeeping, with seven flows:
+The other skills each answer one question. A project needs to know which candidates are still alive, which skill ran on them with which settings, and why the others were dropped. This skill is that bookkeeping, with nine flows, eight that find candidates and one (`simulator`) that walks the trust ladder:
 
 | Flow | Stages |
 |---|---|
-| `crystal` | scope, generate, triage, relax, predict, report |
-| `alloy` | scope, generate, triage, predict, process, report |
-| `process` | scope, generate, triage, validate, report |
-| `catalyst` | scope, generate, relax, adsorb, screen, validate, report |
-| `porous` | scope, generate, triage, pores, validate, report |
-| `polymer` | scope, generate, triage, predict, simulate, report |
-| `solvent` | scope, generate, triage, predict, report |
+| `crystal` | scope, generate, triage, relax, stability, predict, select, report |
+| `alloy` | scope, generate, triage, predict, process, select, report |
+| `process` | scope, generate, triage, validate, select, report |
+| `catalyst` | scope, generate, relax, adsorb, screen, validate, select, report |
+| `framework` | scope, generate, triage, pores, validate, select, report |
+| `membrane` | scope, generate, sieve, channel, validate, select, report |
+| `polymer` | scope, generate, triage, predict, simulate, select, report |
+| `solvent` | scope, generate, triage, predict, select, report |
+| `simulator` | scope, inputs, functional, forcefield, properties, report |
 
 `python scripts/pipeline.py stages <flow>` prints each stage with the skills that run it and what to do.
 

@@ -52,9 +52,9 @@ Next skill
 
 - `crystal` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to `materials-eval` (triage).
 - `crystal` flow, **triage** stage (fills `density_g_cm3`): comes after `alloy-design` (generate); hands on to `mlip-relaxation`, `simulation-input-lint` (relax).
-- `catalyst` flow, **generate** stage: comes after `materials-literature-rag`, `catalyst-screening` (scope); hands on to `mlip-relaxation`, `simulation-input-lint` (relax).
-- `porous` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to `materials-eval` (triage).
-- `porous` flow, **triage** stage (fills `density_g_cm3`): comes after `mof-design` (generate); hands on to `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (pores).
+- `catalyst` flow, **generate** stage: comes after `materials-literature-rag`, `catalyst-screening` (scope); hands on to `mlip-relaxation`, `phase-stability`, `simulation-input-lint` (relax).
+- `framework` flow, **generate** stage: comes after `materials-literature-rag`, `materials-data` (scope); hands on to `materials-eval` (triage).
+- `framework` flow, **triage** stage (fills `density_g_cm3`): comes after `mof-design` (generate); hands on to `mof-design` (pores).
 
 The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).
 <!-- where-this-fits:end -->

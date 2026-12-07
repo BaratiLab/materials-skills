@@ -1,0 +1,38 @@
+{
+ "calculator": "emt",
+ "converged": true,
+ "steps": 2,
+ "fmax_target": 0.03,
+ "cell_relaxed": true,
+ "before": {
+  "n_atoms": 4,
+  "formula": "Cu",
+  "energy_eV": -0.022726,
+  "energy_per_atom_eV": -0.005682,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 47.04588,
+  "volume_per_atom_A3": 11.76147,
+  "pressure_GPa": -2.182
+ },
+ "after": {
+  "n_atoms": 4,
+  "formula": "Cu",
+  "energy_eV": -0.028144,
+  "energy_per_atom_eV": -0.007036,
+  "max_force_eV_A": 0.0,
+  "volume_A3": 46.2482,
+  "volume_per_atom_A3": 11.56205,
+  "pressure_GPa": 0.0388
+ },
+ "volume_change_pct": -1.696,
+ "energy_change_eV_per_atom": -0.001354,
+ "lattice_A": [
+  3.58948,
+  3.58948,
+  3.58948,
+  90.0,
+  90.0,
+  90.0
+ ],
+ "written": "Cu_relaxed.cif"
+}

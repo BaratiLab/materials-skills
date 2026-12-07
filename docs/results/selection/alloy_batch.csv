@@ -1,0 +1,6 @@
+composition,elements,vec,delta_pct,dX,dS_mix_R,dS_mix_J_mol_K,Tm_mix_K,density_g_cm3,mean_atomic_mass,vec_phase_hint,size_mismatch_ok,batch_rank,ucb_score
+CoCrFeMnCu,5,8.2,0.92,0.1363,1.6094,13.382,1727.2,8.041,57.052,fcc,True,1,1.6094
+CoFeMnNiCu,5,9.0,1.122,0.1348,1.6094,13.382,1636.8,8.394,58.391,fcc,True,2,1.6094
+CoCrFeNiCu,5,8.8,1.268,0.0922,1.6094,13.382,1769.0,8.327,57.803,fcc,True,3,1.6094
+CrFeMnCuV,5,7.4,2.177,0.1303,1.6094,13.382,1810.2,7.455,55.453,fcc+bcc mixture,True,4,1.6094
+FeMnNiCuV,5,8.2,2.637,0.1469,1.6094,13.382,1719.8,7.78,56.793,fcc,True,5,1.6094

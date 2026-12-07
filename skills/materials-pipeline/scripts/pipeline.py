@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Materials project tracker: one candidates table, one ledger, stage gates, a funnel and a report (stdlib only).
 
-  stages   python pipeline.py stages [crystal|alloy|process|catalyst|porous|polymer|solvent]   the flow and which skill runs each stage
+  stages   python pipeline.py stages [crystal|alloy|process|catalyst|framework|membrane|polymer|solvent|simulator]   the flow and which skill runs each stage
   checks   python pipeline.py checks                                        the trust ladder: which skill checks each layer under the numbers
   init     python pipeline.py init DIR --name NAME --target "TARGET" --modality crystal
   add      python pipeline.py add DIR --file cands.csv --col formula [--source "prototype enumeration"] [--stage generate]
@@ -26,7 +26,9 @@ FLOWS = {
         ("generate", ["crystal-structure-tools", "alloy-design"], [], "Enumerate prototypes and substitutions, or import structures from your generator or a database."),
         ("triage", ["crystal-structure-tools", "materials-eval"], ["density_g_cm3"], "Parse, check overlaps, charge balance and symmetry. Score the generator for validity, uniqueness and novelty."),
         ("relax", ["mlip-relaxation", "simulation-input-lint"], ["energy_per_atom_eV"], "Relax with a universal potential, fit an equation of state, and lint the DFT inputs for the survivors."),
+        ("stability", ["phase-stability"], ["e_above_hull_eV"], "Compute the energy above the convex hull against the competing phases, all from the same calculator, and drop candidates above your tolerance."),
         ("predict", ["crystal-property-ml", "crystal-augmentation", "crystal-text", "materials-eval"], ["pred_value"], "Predict the target property on a split that matches the deployment, with a baseline and a paired comparison. Augmented copies and text descriptions stay on their parent's side of the split."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Rank the survivors on the property and the hull distance together and choose the next batch to compute with DFT or make, with a diversity filter."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance, caveats and the DFT or experiments that would confirm it."),
     ],
     "alloy": [
@@ -35,31 +37,44 @@ FLOWS = {
         ("triage", ["alloy-design"], ["vec", "delta_pct"], "Screen with the valence-electron-concentration, size-mismatch and entropy rules (necessary conditions only)."),
         ("predict", ["crystal-property-ml", "materials-eval"], ["pred_value"], "Predict the property with a model trained on a chemical-system split; compare to the baseline."),
         ("process", ["additive-manufacturing"], ["regime"], "Check that the alloy can be printed or cast in a defect-free window."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Rank the printable alloys on the property and choose the next batch to make."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
     ],
     "process": [
         ("scope", ["materials-literature-rag"], [], "State the material, the machine and the quality target."),
         ("generate", ["additive-manufacturing"], [], "Lay out the power-speed grid or the candidate parameter sets."),
         ("triage", ["additive-manufacturing"], ["regime"], "Classify each setting as conduction, keyhole, lack of fusion or acceptable."),
-        ("validate", ["additive-manufacturing", "simulation-input-lint"], ["width_um"], "Compute melt-pool size, lint the G-code, and choose settings for trial prints."),
+        ("validate", ["additive-manufacturing", "simulation-input-lint"], ["width_um"], "Compute melt-pool size and lint the G-code."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose the settings for the trial prints: spread across the window, not clustered at one corner."),
         ("report", ["materials-literature-rag"], [], "Write the window and the print plan with caveats."),
     ],
     "catalyst": [
         ("scope", ["materials-literature-rag", "catalyst-screening"], [], "State the reaction, its descriptor windows and the metal palette."),
         ("generate", ["catalyst-adsorption", "crystal-structure-tools"], [], "Build the surfaces and list adsorption sites."),
-        ("relax", ["mlip-relaxation", "simulation-input-lint"], ["energy_per_atom_eV"], "Relax the bulk and check lattice constants against experiment."),
+        ("relax", ["mlip-relaxation", "phase-stability", "simulation-input-lint"], ["energy_per_atom_eV"], "Relax the bulk, check lattice constants against experiment, and compute the formation energy that some reactions' windows require."),
         ("adsorb", ["catalyst-adsorption", "adsorption-energy-ml"], ["e_ads_eV"], "Compute adsorption energies at every site and classify the final geometry, or predict them with a model checked on an out-of-distribution split."),
         ("screen", ["catalyst-screening"], ["distance_to_window_eV"], "Apply the reaction's descriptor windows per facet; nudge near misses with strain or dopants and log every trial."),
         ("validate", ["simulation-input-lint", "materials-eval"], ["e_ads_dft_eV"], "Re-compute the best sites with DFT, using linted inputs, and compare to the potential."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose which surfaces and sites to re-compute with DFT first, from the distance to the window and the model's uncertainty."),
         ("report", ["materials-literature-rag"], [], "Write the ranking with provenance and caveats."),
     ],
-    "porous": [
-        ("scope", ["materials-literature-rag", "materials-data"], [], "State the guest molecule or ion and the separation target."),
+    "framework": [
+        ("scope", ["materials-literature-rag", "materials-data"], [], "State the guest molecule and the separation or storage target."),
         ("generate", ["mof-design", "crystal-structure-tools"], [], "Collect or generate frameworks; prepare CIFs."),
         ("triage", ["crystal-structure-tools", "materials-eval"], ["density_g_cm3"], "Check structural validity, uniqueness and novelty."),
-        ("pores", ["mof-design", "membrane-nanopore", "ion-nanoconfinement"], ["lcd_A"], "Compute pore sizes and void fraction, compare to the guest's size and hydrated size, and for ions in charged pores check the Debye length against the pore width."),
+        ("pores", ["mof-design"], ["lcd_A"], "Compute void fraction, largest cavity and pore-limiting diameter, and compare them to the guest's size."),
         ("validate", ["simulation-input-lint", "mlip-relaxation"], ["energy_per_atom_eV"], "Relax the survivors and lint the inputs for adsorption or transport simulations."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose the frameworks to simulate for adsorption first: the best on the target and different from each other."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
+    ],
+    "membrane": [
+        ("scope", ["materials-literature-rag"], [], "State what must pass and what must be blocked, their hydrated sizes, the pressure and the salt concentration."),
+        ("generate", ["membrane-nanopore"], [], "Build pores of a range of sizes in the 2D sheet."),
+        ("sieve", ["membrane-nanopore"], ["pore_diameter_A"], "Test which water and hydrated ions each pore passes by size, and keep the ones that separate the target."),
+        ("channel", ["ion-nanoconfinement"], ["debye_length_nm"], "For ions in a charged pore, compare the Debye length with the pore width and check the Poisson-Boltzmann profile."),
+        ("validate", ["membrane-nanopore", "simulation-input-lint"], ["permeance_L_m2_h_bar"], "Lint the MD inputs, then turn crossing counts into permeance and rejection with block error."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose the pore sizes to simulate or fabricate: the best trade-off of permeance and rejection, not all at one size."),
+        ("report", ["materials-literature-rag"], [], "Write the pore window and the simulation plan with caveats."),
     ],
     "polymer": [
         ("scope", ["materials-literature-rag", "polymer-property-ml"], [], "State the property and target; pick the matching TransPolymer benchmark or your own data."),
@@ -67,6 +82,7 @@ FLOWS = {
         ("triage", ["polymer-design"], ["mass_per_unit"], "Validate each repeat unit and compute descriptors; invalid units are dropped."),
         ("predict", ["polymer-property-ml", "materials-eval"], ["pred_value"], "Predict the property on a polymer-grouped split, with a fingerprint baseline and a leakage audit."),
         ("simulate", ["polymer-md", "mlff-md-stability"], ["tg_K"], "Build the cell, run MD, gate convergence, extract Tg and density and grade them against references. A machine-learned force field must pass the stability checks first."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose the polymers to synthesise or simulate longer, using the prediction and its uncertainty."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
     ],
     "solvent": [
@@ -74,7 +90,16 @@ FLOWS = {
         ("generate", ["ionic-liquid-co2"], [], "List cation-anion pairs as dot-separated SMILES."),
         ("triage", ["ionic-liquid-co2"], ["molar_mass_g_mol"], "Parse each pair into cation and anion and check charge neutrality."),
         ("predict", ["ionic-liquid-co2", "materials-eval"], ["pred_value"], "Predict solubility on an ion-grouped split against a fingerprint baseline; read fragment effects as hypotheses."),
+        ("select", ["candidate-selection"], ["batch_rank"], "Choose the ionic liquids to measure next, covering different cations and anions."),
         ("report", ["materials-literature-rag"], [], "Write the shortlist with provenance and caveats."),
+    ],
+    "simulator": [
+        ("scope", ["materials-literature-rag"], [], "State the quantity the simulator must reproduce, the reference data and the accuracy you need."),
+        ("inputs", ["simulation-input-lint"], [], "Lint the DFT, MD and G-code inputs against the task before anything runs."),
+        ("functional", ["xc-functional-check"], [], "For a DFT functional: test it against the exact constraints, then against its baseline on every held-out split."),
+        ("forcefield", ["mlff-md-stability", "mlip-relaxation"], [], "Name the potential. A machine-learned force field must stay stable in MD, not only match forces."),
+        ("properties", ["water-model-validation", "thermal-transport-md", "phase-field"], [], "Grade each simulated property against experiment or theory, with the units and finite-size corrections right."),
+        ("report", ["materials-literature-rag"], [], "State which rungs of the trust ladder were checked, and list the ones that were not as caveats."),
     ],
 }
 # The flows find candidates. The ladder checks the tools those candidates were scored with, from the inputs up to the models.

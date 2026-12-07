@@ -1,0 +1,24 @@
+{
+ "calculator_note": "all energies must come from one calculator",
+ "reference_energies_eV_atom": {
+  "Au": -0.000133,
+  "Cu": -0.007036
+ },
+ "phases": [
+  {
+   "formula": "Cu",
+   "energy_per_atom_eV": -0.007036,
+   "formation_energy_eV_atom": 0.0
+  },
+  {
+   "formula": "Au",
+   "energy_per_atom_eV": -0.000133,
+   "formation_energy_eV_atom": 0.0
+  },
+  {
+   "formula": "CuAu",
+   "energy_per_atom_eV": -0.005437,
+   "formation_energy_eV_atom": -0.001852
+  }
+ ]
+}

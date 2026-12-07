@@ -2,13 +2,13 @@
 
 <video src="media/ms_full.mp4" poster="media/poster_full.jpg" controls playsinline preload="metadata" width="100%"></video>
 
-**Watch** (2:12): a cartoon morning of six tasks asked by voice and text, then a tour of the seven discovery flows, the trust ladder and all 27 skills group by group ([video page](videos.md)).
+**Watch** (2:15): a cartoon morning of six tasks asked by voice and text, then a tour of the eight discovery flows, the trust ladder and all 29 skills group by group ([video page](videos.md)).
 
 # Materials Skills — Barati Farimani Lab, Carnegie Mellon University
 
 Agent skills for materials discovery: crystals, alloys, polymers, molecular simulation, electronic structure, additive-manufacturing processes, catalyst surfaces and porous materials. Each skill packages instructions and tested scripts. The agent orchestrates and the tools compute. They work with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and other agents that follow the open Agent Skills format.
 
-The skills answer two questions about every number: is the candidate worth keeping (**Discover**: `materials-pipeline` runs seven flows: crystal, alloy, process, catalyst, porous, polymer and solvent), and can the tool behind it be trusted (**Trust**: a ladder from simulation inputs through the DFT functional and the force field to the simulated properties, the data and the models). `python skills/materials-pipeline/scripts/pipeline.py stages` and `... checks` print both.
+The skills answer two questions about every number: is the candidate worth keeping (**Discover**: `materials-pipeline` runs eight discovery flows: crystal, alloy, process, catalyst, framework, membrane, polymer and solvent, each ending in a choice of what to run next), and can the tool behind it be trusted (**Trust**: a ladder from simulation inputs through the DFT functional and the force field to the simulated properties, the data and the models). `python skills/materials-pipeline/scripts/pipeline.py stages` and `... checks` print both.
 
 ```bash
 git clone https://github.com/BaratiLab/materials-skills.git
@@ -19,7 +19,7 @@ cd materials-skills && npx skills add ./ --all
 
 ### Discover: run the project and the data
 
-Used by every flow: the project tracker, the literature, the data and the metrics.
+Used by every flow: the project tracker, the literature, the data, the metrics and the choice of what to run next.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -27,11 +27,12 @@ Used by every flow: the project tracker, the literature, the data and the metric
 <tr><td><img src="icons/materials-literature-rag.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-literature-rag"><b><code>materials-literature-rag</code></b></a> 🔬</td><td>Page-cited answers from your own PDF library, plus the lab&#x27;s materials reading list (43 papers)</td><td><a href="https://arxiv.org/abs/2406.00031">AMGPT</a> · <a href="https://arxiv.org/abs/2605.04278">Material Database Agent</a> · <a href="tutorials/materials-literature-rag.md">tutorial</a></td></tr>
 <tr><td><img src="icons/materials-data.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-data"><b><code>materials-data</code></b></a></td><td>Matbench tasks, table summary, duplicate-label audit, element and value filters</td><td>Matbench benchmark (Dunn et al. 2020)</td></tr>
 <tr><td><img src="icons/materials-eval.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/materials-eval"><b><code>materials-eval</code></b></a></td><td>Metrics against the mean baseline, paired bootstrap, generator validity, uniqueness and novelty, CIF folders</td><td>Benchmark and generator metrics</td></tr>
+<tr><td><img src="icons/candidate-selection.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/candidate-selection"><b><code>candidate-selection</code></b></a></td><td>Pareto fronts and a diverse, uncertainty-aware batch of k to compute or make next</td><td>Choosing the next batch</td></tr>
 </table>
 
 ### Discover: crystals, alloys and processing
 
-The `crystal`, `alloy` and `process` flows: build and check structures, relax them, predict properties without leakage, and find a printing window.
+The `crystal`, `alloy` and `process` flows: build and check structures, relax them, test their stability against competing phases, predict properties without leakage, and find a printing window.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -42,6 +43,7 @@ The `crystal`, `alloy` and `process` flows: build and check structures, relax th
 <tr><td><img src="icons/crystal-augmentation.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-augmentation"><b><code>crystal-augmentation</code></b></a> 🔬</td><td>Perturb, rotate, swap, translate, supercell and remove with lineage; structural checks; parent-level leakage audit</td><td><a href="https://arxiv.org/abs/2111.15112">AugLiChem</a> · <a href="tutorials/crystal-augmentation.md">tutorial</a></td></tr>
 <tr><td><img src="icons/crystal-text.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-text"><b><code>crystal-text</code></b></a> 🔬</td><td>Template crystal descriptions for language models, target-leakage scan, token lengths</td><td><a href="https://arxiv.org/abs/2501.03456">Text to Band Gap</a> · <a href="tutorials/crystal-text.md">tutorial</a></td></tr>
 <tr><td><img src="icons/additive-manufacturing.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/additive-manufacturing"><b><code>additive-manufacturing</code></b></a> 🔬</td><td>Rosenthal melt pool, keyhole and lack-of-fusion flags, power-speed windows, G-code lint</td><td><a href="https://arxiv.org/abs/2510.02567">Agentic AM alloy evaluation</a> · <a href="https://arxiv.org/abs/2201.11662">MeltpoolNet</a> · <a href="tutorials/additive-manufacturing.md">tutorial</a></td></tr>
+<tr><td><img src="icons/phase-stability.svg" width="80" alt=""></td><td><a href="https://github.com/BaratiLab/materials-skills/tree/main/skills/phase-stability"><b><code>phase-stability</code></b></a></td><td>Formation energy and energy above the convex hull from your own energies, with the decomposition</td><td>Thermodynamic stability filter</td></tr>
 </table>
 
 ### Discover: catalysts
@@ -57,7 +59,7 @@ The `catalyst` flow: build the surface, compute or predict adsorption energies, 
 
 ### Discover: porous materials, membranes and ions
 
-The `porous` flow: pore geometry, sieving by hydrated size, and ions in charged channels.
+The `framework` flow (pore geometry of MOFs) and the `membrane` flow (sieving by hydrated size, and ions in charged channels).
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>
@@ -80,7 +82,7 @@ The `polymer` flow (repeat unit, prediction, then MD) and the `solvent` flow for
 
 ### Trust: checking the simulator
 
-The lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
+The `simulator` flow and the lower rungs of the trust ladder: inputs, functional, force field and simulated properties. The data and models rungs are covered by skills listed above.
 
 <table>
 <tr><th width="96"></th><th align="left">Skill</th><th align="left">What you can ask for</th><th align="left">Paper · Tutorial</th></tr>

@@ -28,12 +28,12 @@ JSON with the metric table, the baseline and its source, the comparison verdict 
 ## Where this fits
 
 - `crystal` flow, **triage** stage (fills `density_g_cm3`): comes after `crystal-structure-tools`, `alloy-design` (generate); hands on to `mlip-relaxation`, `simulation-input-lint` (relax).
-- `crystal` flow, **predict** stage (fills `pred_value`): comes after `mlip-relaxation`, `simulation-input-lint` (relax); hands on to `materials-literature-rag` (report).
+- `crystal` flow, **predict** stage (fills `pred_value`): comes after `phase-stability` (stability); hands on to `candidate-selection` (select).
 - `alloy` flow, **predict** stage (fills `pred_value`): comes after `alloy-design` (triage); hands on to `additive-manufacturing` (process).
-- `catalyst` flow, **validate** stage (fills `e_ads_dft_eV`): comes after `catalyst-screening` (screen); hands on to `materials-literature-rag` (report).
-- `porous` flow, **triage** stage (fills `density_g_cm3`): comes after `mof-design`, `crystal-structure-tools` (generate); hands on to `mof-design`, `membrane-nanopore`, `ion-nanoconfinement` (pores).
+- `catalyst` flow, **validate** stage (fills `e_ads_dft_eV`): comes after `catalyst-screening` (screen); hands on to `candidate-selection` (select).
+- `framework` flow, **triage** stage (fills `density_g_cm3`): comes after `mof-design`, `crystal-structure-tools` (generate); hands on to `mof-design` (pores).
 - `polymer` flow, **predict** stage (fills `pred_value`): comes after `polymer-design` (triage); hands on to `polymer-md`, `mlff-md-stability` (simulate).
-- `solvent` flow, **predict** stage (fills `pred_value`): comes after `ionic-liquid-co2` (triage); hands on to `materials-literature-rag` (report).
+- `solvent` flow, **predict** stage (fills `pred_value`): comes after `ionic-liquid-co2` (triage); hands on to `candidate-selection` (select).
 - Trust ladder, rung 6 of 6 (**models**): Is the split grouped the way the model will be used, is there a baseline, and does the gain survive a paired test? Checked alongside `crystal-property-ml`, `crystal-text`, `adsorption-energy-ml`, `polymer-property-ml`, `ionic-liquid-co2`.
 
 The `materials-pipeline` skill lists the flows (`pipeline.py stages`) and this ladder (`pipeline.py checks`).

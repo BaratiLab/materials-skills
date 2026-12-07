@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "skills", "materials-pipeline", "scripts")
 import pipeline as PIPE
 from skill_groups import GROUPS
 INFO = {  # skill: (paper chip or None for a workflow skill, tagline, image)
-    'materials-pipeline': (None, 'One candidates table, seven flows, and a reason for every drop.', 'fig_pipeline.png'),
+    'materials-pipeline': (None, 'One candidates table, nine flows, and a reason for every drop.', 'fig_pipeline.png'),
     'materials-literature-rag': ('AMGPT · Material Database Agent', 'Page-cited answers from your own materials papers.', None),
     'materials-data': (None, 'Matbench tasks, duplicate labels and filters before any model.', None),
     'materials-eval': (None, 'The mean baseline, a paired bootstrap and generator scores.', None),
@@ -47,6 +47,8 @@ INFO = {  # skill: (paper chip or None for a workflow skill, tagline, image)
     'mlff-md-stability': ('Beyond Force Metrics', 'Low force error is not stable MD. Measure both.', None),
     'water-model-validation': ('Single-site water agents', 'Grade a water model against experiment, property by property.', 'fig_water.png'),
     'thermal-transport-md': ('MoS2 thermal transport', 'Green-Kubo, NEMD and interface conductance, units right.', None),
+    'phase-stability': (None, 'Energy above the convex hull, and what an unstable candidate decomposes into.', None),
+    'candidate-selection': (None, 'Pareto fronts and a diverse batch to run next.', None),
     'phase-field': ('Deep learning phase segregation', 'Cahn-Hilliard fields and the statistics a surrogate must match.', 'fig_phase.png'),
 }
 GROUP_COLORS = [('#173eac', '#2159f8'), ('#06748e', '#09a6cc'), ('#bb4609', '#ff650d'), ('#106630', '#189346'), ('#632ebd', '#8e42ff'), ('#92400e', '#f59e0b')]
@@ -285,11 +287,11 @@ def scene_structure(f, n):
     im = background(t, "#3b82f6", 0.5, 0.35)
     put_text(im, "Two questions about every number", F("Inter-ExtraBold.otf", 68), W / 2, 70, alpha=clamp01(f / 10), anchor="c")
     put_text(im, NAME.upper(), F("Inter-SemiBold.otf", 24), 110, 30, (148, 163, 184), alpha=clamp01(f / 10))
-    # left: Discover, the seven flows
+    # left: Discover, the eight discovery flows (the simulator flow belongs to Trust)
     a = clamp01((f - 8) / 10)
     put_text(im, "DISCOVER", F("Inter-Black.otf", 44), 110, 210, (96, 165, 250), alpha=a)
     put_text(im, "Is this candidate worth keeping?", F("Inter-SemiBold.otf", 30), 110, 268, (226, 232, 240), alpha=a)
-    for k, (flow, stages) in enumerate(PIPE.FLOWS.items()):
+    for k, (flow, stages) in enumerate((f, v) for f, v in PIPE.FLOWS.items() if f != "simulator"):
         st = 14 + k * 4
         if f < st: continue
         al = clamp01((f - st) / 6); dx = (1 - ease_out((f - st) / 10)) * -30
@@ -314,6 +316,7 @@ def scene_structure(f, n):
         d.rounded_rectangle((1290, y, 1810, y + 78), 14, fill=(146, 64, 14, int(255 * al)))
         put_text(im, f"{k + 1}  {rung}", F("Inter-Bold.otf", 30), 1312, y + 8, (255, 255, 255), alpha=al)
         put_text(im, f"{len(sks)} skill" + ("s" if len(sks) > 1 else ""), F("Inter-Medium.otf", 22), 1312, y + 46, (253, 230, 138), alpha=al)
+    put_text(im, "the simulator flow walks these rungs", F("Inter-Medium.otf", 24), 1290, 960, (203, 213, 225), alpha=clamp01((f - 78) / 10))
     return im
 
 

@@ -13,6 +13,7 @@ Each script runs the skills' own commands on real inputs and writes JSON, CSV or
 | `07_generator_eval.sh` | Score the alloy enumeration as a generator against the Matbench `steels` table (downloaded with `materials-data fetch`) | numpy, matminer, internet | seconds |
 | `08_published_values.sh` | Catalyst-Agent's ORR and CO2RR logs re-screened and compared verdict by verdict; the single-site water model c34 graded; PBE and revPBE against exact constraints. Inputs and their sources are in `data/` | none | seconds |
 | `09_physics_checks.sh` | A 192 x 192 Cahn-Hilliard quench and its coarsening exponent; a nonlinear Poisson-Boltzmann profile in a charged 3 nm slit against Gouy-Chapman | numpy | 15 s |
+| `10_stability_and_selection.sh` | B2 CuAu against fcc Cu and Au with EMT energies (formation energy and hull); the alloy screen ranked on entropy against size mismatch and a diverse batch of five | ase, numpy | seconds |
 
 ```bash
 PY=/path/to/python bash experiments/01_data_and_baselines.sh      # set W=/some/dir to keep intermediates (created if missing)

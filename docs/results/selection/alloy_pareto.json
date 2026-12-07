@@ -1,0 +1,18 @@
+{
+ "objectives": {
+  "maximise": [
+   "dS_mix_R"
+  ],
+  "minimise": [
+   "delta_pct"
+  ]
+ },
+ "n_ranked": 610,
+ "n_missing": 0,
+ "missing": [],
+ "front_1": [
+  "CrFeMnCu",
+  "CoCrFeMnCu"
+ ],
+ "fronts": 252
+}
