@@ -13,3 +13,5 @@ tools/make_cartoon.py
 tools/make_figures.py
 tools/make_icons.py
 tools/make_video.py
+.jekyll-cache/
+_site/
