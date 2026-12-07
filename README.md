@@ -8,6 +8,7 @@
 <a href="docs/videos.md">Video</a> ·
 <a href="#install">Install</a> ·
 <a href="#what-do-you-want-to-do">What do you want to do?</a> ·
+<a href="docs/use-your-own-data.md">Use your own data</a> ·
 <a href="#whats-inside">All 29 skills</a> ·
 <a href="docs/use-cases.md">Which skill do I need?</a>
 </p>
@@ -192,7 +193,7 @@ Every number in the tutorials and in [`docs/results/`](docs/results/) was produc
 
 - The skills do not reproduce the papers' trained models or benchmark numbers; each SKILL.md says which part is the paper's and which is the script.
 - Screening rules are filters, not replacements for a calculation or an experiment, and energies from different calculators are never compared.
-- Tutorials say which inputs are synthetic and which are published ([provenance](docs/tutorials/data/README.md)).
+- Tutorials run on real outputs and say where every input file came from ([provenance](docs/tutorials/data/README.md)).
 
 ## For contributors
 

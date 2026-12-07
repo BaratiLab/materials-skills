@@ -7,9 +7,11 @@
  "phases_used": [
   "Cu",
   "Au",
-  "CuAu"
+  "CuAu",
+  "CuAu2",
+  "Cu2Au"
  ],
- "n_phases": 3,
+ "n_phases": 5,
  "stable_within_tol": [
   "CuAu"
  ],
@@ -21,6 +23,22 @@
    "on_hull": true,
    "stable_within_tol": true,
    "decomposes_to": ""
+  },
+  {
+   "formula": "CuAu2",
+   "formation_energy_eV_atom": 0.262273,
+   "e_above_hull_eV": 0.263508,
+   "on_hull": false,
+   "stable_within_tol": false,
+   "decomposes_to": "Aux0.333333 + CuAux0.666667"
+  },
+  {
+   "formula": "Cu2Au",
+   "formation_energy_eV_atom": 0.390993,
+   "e_above_hull_eV": 0.392228,
+   "on_hull": false,
+   "stable_within_tol": false,
+   "decomposes_to": "Cux0.333333 + CuAux0.666667"
   }
  ],
  "caveat": "the hull is only as complete as phases.csv; a missing competing phase makes candidates look more stable"

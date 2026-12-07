@@ -1,0 +1,16 @@
+{
+ "tg_K": 0.4,
+ "tg_95ci_K": [
+  0.4,
+  0.4
+ ],
+ "slope_glassy": -0.13098195,
+ "slope_rubbery": -0.23623517,
+ "expansion_glassy_per_K": 0.12450736,
+ "expansion_rubbery_per_K": 0.22455779,
+ "sse_hinge": 0.00010489261751715286,
+ "sse_single_line": 0.0013999652222372128,
+ "hinge_improves_fit": true,
+ "slope_ratio_rubbery_over_glassy": 1.804,
+ "note": "for density, slopes are negative and the rubbery slope is steeper; MD cooling rates (1e9-1e11 K/s) raise Tg by ~10-30 K over DSC"
+}

@@ -29,6 +29,7 @@ rows = C.table(d)
 check("table: three descriptions", len(rows) == 3)
 bad = [{"id": "GaAs", "text": g["text"] + " Band gap: 1.42 eV."}, {"id": "NaCl", "text": rows[1]["text"]}]
 check("leak: a description stating the band gap is caught; a clean one is not", C.leak(bad, "band_gap")["mention_target"] == 1 and C.leak(rows, "band_gap")["clean"])
+check("leak: the formula GaP is not a mention of a band gap", C.leak([{"id": "GaP", "text": "Formula: GaP. Elements: Ga, P. Crystal system: cubic."}], "band_gap")["clean"])
 val = [{"id": "GaAs", "text": g["text"] + " Formation energy 1.42."}]
 check("leak: the target value hidden under another name is caught", C.leak(val, "band_gap", {"GaAs": 1.42})["contain_target_value"] == 1)
 check("lengths: template descriptions are well under 512 tokens", C.lengths(rows)["over_limit"] == 0)

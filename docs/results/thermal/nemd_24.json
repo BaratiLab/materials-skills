@@ -1,0 +1,12 @@
+{
+ "gradient_K_per_A": 0.79786,
+ "fit_region_A": [
+  13.78,
+  51.145
+ ],
+ "r2": 0.9886,
+ "flux_W_m2": 3130525664.559852,
+ "kappa_W_mK": 0.3924,
+ "linear": true,
+ "note": "exclude the bath regions and the nonlinear zones next to them; check that kappa does not change when the fit window shrinks"
+}

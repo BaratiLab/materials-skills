@@ -15,6 +15,8 @@ placed = {k for m in P.FLOWS.values() for _, ks, _, _ in m for k in ks} | {k for
 check("every skill sits in a flow or on the trust ladder", set(skills) <= placed)
 r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_fit_sections.py"), "--check"], capture_output=True, text=True)
 check("every SKILL.md has a current 'Where this fits' section", r.returncode == 0)
+r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_own_data_sections.py"), "--check"], capture_output=True, text=True)
+check("every tutorial has a current 'Use your own data' section", r.returncode == 0)
 readme = open(os.path.join(ROOT, "README.md")).read()
 for flow, stages in P.FLOWS.items():
     check(f"README shows the {flow} flow as the pipeline defines it", f"{flow:10s} " + " -> ".join(s[0] for s in stages) in readme)
@@ -27,16 +29,15 @@ check("the shared groups hold every skill exactly once", sorted(k for g in GROUP
 heads = re.findall(r"^### (.+)$", readme[readme.index("## What's inside"):readme.index("## Install")], re.M)
 check("README groups follow tools/skill_groups.py, in order", heads == [heading(h, t) for h, t, _, _ in GROUPS])
 check("README tables list the skills in the group order", listed == [k for g in GROUPS for k in g[3]])
-for page in ("README.md", os.path.join("docs", "index.md")):
-    text = open(os.path.join(ROOT, page)).read()
-    check(f"{page}: each group heading is followed by the shared group blurb", all(f"### {heading(h, t)}\n\n{blurb}\n" in text for h, t, blurb, _ in GROUPS))
+check("README: each group heading is followed by the shared group blurb", all(f"### {heading(h, t)}\n\n{blurb}\n" in readme for h, t, blurb, _ in GROUPS))
+index = open(os.path.join(ROOT, "docs", "index.md")).read()
+check("docs/index.md: the tutorial list follows the same groups", re.findall(r"^### (.+)$", index, re.M) == [heading(h, t) for h, t, _, _ in GROUPS])
 check("README skill tables list each skill exactly once", sorted(listed) == skills)
 # every skill has a tutorial, the README and docs/index.md link to it, and the relative links inside the tutorials resolve
 tut = os.path.join(ROOT, "docs", "tutorials")
 check("every skill has a tutorial", all(os.path.isfile(os.path.join(tut, k + ".md")) for k in skills))
-for page, pre in (("README.md", "docs/"), (os.path.join("docs", "index.md"), "")):
-    text = open(os.path.join(ROOT, page)).read()
-    check(f"{page} links every skill's tutorial", all(f'href="{pre}tutorials/{k}.md"' in text for k in skills))
+check("README links every skill's tutorial", all(f'href="docs/tutorials/{k}.md"' in readme for k in skills))
+check("docs/index.md links every skill's tutorial", all(f"](tutorials/{k}.md)" in index for k in skills))
 bad = []
 for k in skills:
     prose = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", open(os.path.join(tut, k + ".md")).read(), flags=re.S))   # SMILES such as [N+](C) are not links

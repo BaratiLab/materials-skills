@@ -1,6 +1,6 @@
 # Which skill do I need?
 
-Find your question below. The skills are grouped as in the [skill list](index.md): five **Discover** groups that find candidates, and one **Trust** group that checks the tools behind the numbers. The flow table after the questions shows how the answers chain into a project.
+Find your question below. The skills are grouped as in the [README](../README.md#whats-inside): five **Discover** groups that find candidates, and one **Trust** group that checks the tools behind the numbers. The flow table after the questions shows how the answers chain into a project.
 
 ## Discover: run the project and the data
 
@@ -192,4 +192,4 @@ The model proposes; something deterministic checks. The check takes a different 
 
 When you add a skill, keep this pattern: a deterministic check the agent can't talk its way past.
 
-[← Back to the skills](index.md)
+[← Back to the README](../README.md)

@@ -13,7 +13,11 @@ Each script runs the skills' own commands on real inputs and writes JSON, CSV or
 | `07_generator_eval.sh` | Score the alloy enumeration as a generator against the Matbench `steels` table (downloaded with `materials-data fetch`) | numpy, matminer, internet | seconds |
 | `08_published_values.sh` | Catalyst-Agent's ORR and CO2RR logs re-screened and compared verdict by verdict; the single-site water model c34 graded; PBE and revPBE against exact constraints. Inputs and their sources are in `data/` | none | seconds |
 | `09_physics_checks.sh` | A 192 x 192 Cahn-Hilliard quench and its coarsening exponent; a nonlinear Poisson-Boltzmann profile in a charged 3 nm slit against Gouy-Chapman | numpy | 15 s |
-| `10_stability_and_selection.sh` | B2 CuAu against fcc Cu and Au with EMT energies (formation energy and hull); the alloy screen ranked on entropy against size mismatch and a diverse batch of five | ase, numpy | seconds |
+| `10_stability_and_selection.sh` | B2 CuAu and two open fluorite-type compositions against fcc Cu and Au with EMT energies (formation energy and hull); the alloy screen ranked on entropy against size mismatch and a diverse batch of five | ase, numpy | seconds |
+| `11_adsorption_dataset.sh` | EMT adsorption energies of CO, H, O, N and C on fcc(111), (100) and (110) of seven metals: 280 relaxed minima in one table, the input of the adsorption-energy-ml tutorial | ase, numpy | 3 min |
+| `12_thermal_md.sh` | Solid argon (Lennard-Jones) in LAMMPS: four independent Green-Kubo runs and Mueller-Plathe NEMD at four box lengths, analysed with `thermal-transport-md` | lammps, mpich, numpy | 10 min |
+| `14_polymer_kg.sh` | A Kremer-Grest bead-spring melt in LAMMPS: the equilibration gate on a density series and the glass transition from a cooling scan, with `polymer-md`, repeated for three seeds | lammps, mpich, numpy | 10 min |
+| `15_emt_md.sh` | Copper (EMT, 256 atoms) molecular dynamics at 300 K and 2500 K plus an NVE run, scored with `mlff-md-stability`: stability, energy drift, RDF and force smoothness | ase, numpy | 3 min |
 
 ```bash
 PY=/path/to/python bash experiments/01_data_and_baselines.sh      # set W=/some/dir to keep intermediates (created if missing)

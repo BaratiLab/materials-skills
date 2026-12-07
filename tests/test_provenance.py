@@ -1,4 +1,4 @@
-"""Provenance: every tutorial input and every published experiment input is classified, and a tutorial that runs on synthetic data says so up front.
+"""Provenance: every tutorial input and every published experiment input is classified, and a tutorial with built inputs says so up front; none may be synthetic.
 Run: python tests/test_provenance.py   (standard library only)"""
 import os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -12,11 +12,8 @@ manifest = open(os.path.join(data, "README.md")).read()
 rows = dict(re.findall(r"^\| `([a-z0-9-]+)/` \| ([^|]+?) \|", manifest, re.M))
 dirs = sorted(d for d in os.listdir(data) if os.path.isdir(os.path.join(data, d)))
 check("every tutorial data directory is classified in docs/tutorials/data/README.md", dirs == sorted(rows))
-check("every kind is one of the three recognised", all(re.match(r"(synthetic|published|built by this repo)", k) for k in rows.values()))
-for d, kind in sorted(rows.items()):
-    if not kind.startswith("synthetic"): continue
-    intro = open(os.path.join(ROOT, "docs", "tutorials", d + ".md")).read().split("\n## 1.")[0]
-    check(f"the {d} tutorial says its inputs are synthetic before step 1", "synthetic" in intro.lower())
+check("every kind is one of the three recognised", all(re.match(r"(published|built by this repo)", k) for k in rows.values()))
+check("no tutorial input is synthetic", not any("synthetic" in k for k in rows.values()))
 for d, kind in sorted(rows.items()):
     if kind.startswith("built by this repo"):
         intro = open(os.path.join(ROOT, "docs", "tutorials", d + ".md")).read().split("\n## 1.")[0]

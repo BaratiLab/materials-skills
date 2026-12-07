@@ -3,26 +3,56 @@
 **Skill:** [`crystal-text`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-text) · **Source:**
 - Ying-Ting Yeh, Janghoon Ock, Achuth Chandrasekhar, Shagun Maheshwari, Amir Barati Farimani, *Text to Band Gap: Pre-trained Language Models as Encoders for Semiconductor Band Gap Prediction*, arXiv 2025, [arXiv:2501.03456](https://arxiv.org/abs/2501.03456)
 
-Template descriptions for three crystals, then a leakage scan against their (experimental) band gaps.
+Language models read a crystal as text, so the text must not contain the label. This tutorial writes template descriptions for eight cubic binaries and scans them for the experimental band gap. The structures are **idealised prototypes built here** with `crystal-structure-tools` at the seed lattice constants of the repository's `crystal` flow experiment ([`docs/results/project_cubic_binaries/`](../results/project_cubic_binaries/)); they are not database entries. The experimental gaps are the real Matbench `expt_gap` values recorded in [`docs/results/pipeline_labelled_pred.csv`](../results/pipeline_labelled_pred.csv). The tutorial ships no data files.
+
+## Use cases
+- **Descriptions:** a structured text of formula, space group, lattice, density and coordination for each structure
+- **A table of texts:** one row per structure, ready for an encoder
+- **Leakage scan:** texts that name the target or contain its value
 
 ## Setup
 ```bash
 git clone https://github.com/BaratiLab/materials-skills.git
-cd materials-skills && npx skills add ./ --skill crystal-text
+cd materials-skills && npx skills add ./ --skill crystal-text --skill crystal-structure-tools
 pip install numpy ase spglib
 cd skills/crystal-text
-cp -r ../../docs/tutorials/data/crystal-text/. .    # the tutorial's input files
 ```
-Inputs used below (`train_cifs`, `gaps.csv`) are in [`docs/tutorials/data/crystal-text/`](data/crystal-text/). The structures are idealised prototypes built with `ase`, and the band gaps are rounded textbook values (see the [data README](data/README.md)); neither comes from a dataset.
+Build the eight structures from the seed table of the experiment, and the gap table from its recorded labels:
+
+```bash
+# build cifs/<formula>.cif with crystal.py proto (prototype and a_seed from docs/results/project_cubic_binaries/candidates.csv),
+# and gaps.csv (id, band_gap in eV) from docs/results/pipeline_labelled_pred.csv
+ls cifs; cat gaps.csv
+```
+```
+GaP.cif
+KBr.cif
+KCl.cif
+KF.cif
+LiCl.cif
+LiF.cif
+NaF.cif
+SrO.cif
+id,band_gap
+GaP,2.74
+KBr,7.6
+KCl,8.5
+KF,10.3
+LiCl,9.33
+LiF,11.7
+NaF,10.5
+SrO,5.7
+```
 
 ## 1. Describe
+
 ```bash
-python scripts/crystext.py describe train_cifs/GaAs.cif
+python scripts/crystext.py describe cifs/GaP.cif
 ```
 ```
 {
- "id": "GaAs",
- "text": "Formula: GaAs. Elements: As, Ga. Crystal system: cubic. Space group: F-43m (216). Lattice: a=3.997 b=3.997 c=3.997 A, alpha=60.0 beta=60.0 gamma=60.0 deg. Sites: 2. Volume per atom: 22.58 A3. Density: 5.318 g/cm3. Nearest-neighbour distance: 2.448 A. Mean coordination: 4.00.",
+ "id": "GaP",
+ "text": "Formula: GaP. Elements: Ga, P. Crystal system: cubic. Space group: F-43m (216). Lattice: a=5.451 b=5.451 c=5.451 A, alpha=90.0 beta=90.0 gamma=90.0 deg. Sites: 8. Volume per atom: 20.25 A3. Density: 4.129 g/cm3. Nearest-neighbour distance: 2.360 A. Mean coordination: 4.00.",
  "space_group_number": 216,
  "crystal_system": "cubic",
  "note": "structured template; the paper also used LLM-written narratives, which need the same leakage scan"
@@ -30,23 +60,20 @@ python scripts/crystext.py describe train_cifs/GaAs.cif
 ```
 
 ## 2. Tabulate and scan for leakage
+
 ```bash
-python scripts/crystext.py table train_cifs/ --out texts.csv
+python scripts/crystext.py table cifs/ --out texts.csv      # key fields
 ```
 ```
-{
- "rows": 3,
- "out": "texts.csv",
- "example": "Formula: GaAs. Elements: As, Ga. Crystal system: cubic. Space group: F-43m (216). Lattice: a=3.997 b=3.997 c=3.997 A, alpha=60.0 beta=60.0 gamma=60.0 deg. Sites: 2. Volume per atom: 22.58 A3. Density: 5.318 g/cm3. Nearest-neighbour distance: 2.448 A. Mean coordination: 4.00.",
- "space_group_unknown": 0
-}
+{'rows': 8, 'out': 'texts.csv', 'space_group_unknown': 0}
 ```
+
 ```bash
 python scripts/crystext.py leak texts.csv --target band_gap --values gaps.csv --id id
 ```
 ```
 {
- "rows": 3,
+ "rows": 8,
  "mention_target": 0,
  "contain_target_value": 0,
  "examples": [],
@@ -55,4 +82,36 @@ python scripts/crystext.py leak texts.csv --target band_gap --values gaps.csv --
 }
 ```
 
-If `contain_target_value` is non-zero, inspect the flagged rows: a lattice number can coincide with a gap, but a stated gap must be removed.
+The scan finds nothing: a description built from the structure alone does not contain the label. Now append a sentence that states a gap to one text, the kind of thing an LLM-written narrative can do, and scan again:
+
+```bash
+# add the sentence 'It is a wide-gap insulator with a band gap of 8.5 eV.' to the KCl text in texts_leaky.csv, then:
+python scripts/crystext.py leak texts_leaky.csv --target band_gap --values gaps.csv --id id
+```
+```
+{
+ "rows": 8,
+ "mention_target": 1,
+ "contain_target_value": 1,
+ "examples": [
+  "KCl",
+  "KCl"
+ ],
+ "clean": false,
+ "note": "also remove properties computed together with the target (e.g. DFT gaps from the same calculation, electronic structure flags such as 'metallic')"
+}
+```
+
+The scan flags the KCl row, both because the text mentions the band gap and because it contains the value 8.5. If `contain_target_value` is non-zero, inspect the flagged rows: a lattice number can coincide with a gap, but a stated gap must be removed.
+
+## What this does not tell you
+The scan finds the target's name and value, not a paraphrase or a correlated property: also remove properties computed together with the target, such as electronic-structure flags. The structures here are idealised prototypes at seed lattice constants, so a model trained on these texts would see no real structural variation.
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+## Use your own data
+
+- **What each command reads:** a folder of CIFs, optionally a properties CSV (`table cifs/ --props props.csv --id id`), and for `leak` a targets CSV (`--values targets.csv --id id`).
+- **Names that are fixed:** the id column in the properties and targets CSVs must match the CIF file names without `.cif`.
+- **In the pipeline:** In a project, this skill fills the **predict** stage of the `crystal` flow (columns `pred_value`). Bring its output into the candidates table with `pipeline.py record` (CSV) or `collect` (JSON), then gate on it; the stage's requirements are printed by `pipeline.py status`. The skill's `SKILL.md` lists every flow it appears in.
+- **The files in this tutorial:** the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in [`experiments/`](../../experiments/) that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end -->

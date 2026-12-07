@@ -4,7 +4,7 @@
 
 A generated or predicted compound is only a candidate until it is stable against the other phases of its chemical system. The skill does the bookkeeping: you bring the energies, it returns formation energy, energy above the convex hull and the mixture a compound would decompose into. It never looks energies up, because energies from different calculators cannot be mixed.
 
-This tutorial has two parts. Part A is **real**: the Cu-Au system with every energy computed here, with the same EMT calculator (recorded in `docs/results/stability/`). Part B uses **synthetic** energies (`toy_phases.csv`: made-up numbers on a Cu-Zn and a Li-Fe-O system, chosen so that every answer can be checked on paper); they are not Cu-Zn or Li-Fe-O energies.
+The inputs here are **computed by this repo's own tools**: `crystal-structure-tools` builds five Cu-Au structures from prototypes and `mlip-relaxation` relaxes each with ASE's EMT ([`experiments/10_stability_and_selection.sh`](../../experiments/10_stability_and_selection.sh) reproduces them in seconds). EMT is a cheap model potential, so the energies are not DFT, and the question answered is only "what does the hull say for these EMT energies".
 
 ## Use cases
 - **Is it stable?** Energy above the hull for each candidate, against the phases you have
@@ -17,24 +17,26 @@ This tutorial has two parts. Part A is **real**: the Cu-Au system with every ene
 git clone https://github.com/BaratiLab/materials-skills.git
 cd materials-skills && npx skills add ./ --skill phase-stability
 cd skills/phase-stability
-cp -r ../../docs/tutorials/data/phase-stability/. .    # the toy table for part B
+cp ../../docs/results/stability/cu_au_phases.csv .    # five relaxed Cu-Au phases, EMT energies
 ```
-Inputs: `toy_phases.csv` is in [`docs/tutorials/data/phase-stability/`](data/phase-stability/); the Cu-Au table of part A is [`docs/results/stability/cu_au_phases.csv`](../results/stability/cu_au_phases.csv). The script uses only the Python standard library.
+The script uses only the Python standard library.
 
-## Part A. A real hull: Cu-Au with EMT
-The table has one row per phase: `formula, energy_per_atom_eV`. Cu and Au are relaxed fcc metals, CuAu is the B2 (CsCl-type) structure. All three were relaxed with ASE's EMT by `experiments/10_stability_and_selection.sh` (the script builds each structure with `crystal-structure-tools` and relaxes it with `mlip-relaxation`).
+## 1. The table
+One row per phase: `formula, energy_per_atom_eV`. Cu and Au are relaxed fcc metals; CuAu is the B2 (CsCl-type) structure; CuAu2 and Cu2Au are the open fluorite-type prototype, which does not occur at those compositions.
 
 ```bash
-cp ../../docs/results/stability/cu_au_phases.csv . && cat cu_au_phases.csv
+cat cu_au_phases.csv
 ```
 ```
 formula,energy_per_atom_eV
 Cu,-0.007036
 Au,-0.000133
 CuAu,-0.005437
+CuAu2,0.259839
+Cu2Au,0.386258
 ```
 
-### 1. Formation energies
+## 2. Formation energies
 
 ```bash
 python scripts/stability.py formation cu_au_phases.csv
@@ -61,17 +63,27 @@ python scripts/stability.py formation cu_au_phases.csv
    "formula": "CuAu",
    "energy_per_atom_eV": -0.005437,
    "formation_energy_eV_atom": -0.001852
+  },
+  {
+   "formula": "CuAu2",
+   "energy_per_atom_eV": 0.259839,
+   "formation_energy_eV_atom": 0.262273
+  },
+  {
+   "formula": "Cu2Au",
+   "energy_per_atom_eV": 0.386258,
+   "formation_energy_eV_atom": 0.390993
   }
  ]
 }
 ```
 
-The elements get zero by definition (the lowest-energy row of each element is its reference). B2 CuAu forms with -0.0019 eV/atom under EMT: slightly favourable. This is the number `catalyst-screening` reads as `formation_energy_eV_atom`.
+The elements get zero by definition (the lowest-energy row of each element is its reference). B2 CuAu forms with -0.0019 eV/atom: slightly favourable. CuAu2 and Cu2Au have large positive formation energies. This is the number `catalyst-screening` reads as `formation_energy_eV_atom`.
 
-### 2. The hull
+## 3. The hull
 
 ```bash
-python scripts/stability.py hull cu_au_phases.csv --candidates CuAu --tol 0.05 --out hull.csv
+python scripts/stability.py hull cu_au_phases.csv --candidates CuAu,CuAu2,Cu2Au --tol 0.05 --out hull.csv
 ```
 ```
 {
@@ -83,9 +95,11 @@ python scripts/stability.py hull cu_au_phases.csv --candidates CuAu --tol 0.05 -
  "phases_used": [
   "Cu",
   "Au",
-  "CuAu"
+  "CuAu",
+  "CuAu2",
+  "Cu2Au"
  ],
- "n_phases": 3,
+ "n_phases": 5,
  "stable_within_tol": [
   "CuAu"
  ],
@@ -97,155 +111,73 @@ python scripts/stability.py hull cu_au_phases.csv --candidates CuAu --tol 0.05 -
    "on_hull": true,
    "stable_within_tol": true,
    "decomposes_to": ""
+  },
+  {
+   "formula": "CuAu2",
+   "formation_energy_eV_atom": 0.262273,
+   "e_above_hull_eV": 0.263508,
+   "on_hull": false,
+   "stable_within_tol": false,
+   "decomposes_to": "Aux0.333333 + CuAux0.666667"
+  },
+  {
+   "formula": "Cu2Au",
+   "formation_energy_eV_atom": 0.390993,
+   "e_above_hull_eV": 0.392228,
+   "on_hull": false,
+   "stable_within_tol": false,
+   "decomposes_to": "Cux0.333333 + CuAux0.666667"
   }
  ],
  "caveat": "the hull is only as complete as phases.csv; a missing competing phase makes candidates look more stable"
 }
 ```
 
-B2 CuAu sits **on** the hull (`e_above_hull_eV` 0.0): the only competing mixture is pure Cu plus pure Au, and CuAu is below that line. Read the result with its limits:
-- Only three phases competed. The real Cu-Au system has ordered L1_0 CuAu and L1_2 Cu3Au and AuCu3 phases; leaving them out can only make a candidate look *more* stable, never less.
-- A formation energy of -2 meV/atom is far smaller than EMT's error. It is a screen, not a verdict; the tolerance of 0.05 eV/atom that the command uses is the usual size of a universal potential's error.
-- `hull.csv` carries the same columns for use in the pipeline (step 4).
+You can check the numbers on paper:
+- **CuAu** sits **on** the hull (`e_above_hull_eV` 0.0): the only competing mixture is Cu plus Au, and CuAu is below that line.
+- **CuAu2** (one third Cu) lies between Au (-0.000133 eV) and CuAu (-0.005437 eV at half Cu). The tie line at one third Cu is -0.0037 eV, the candidate is at +0.2598 eV, so it is **0.2635 eV/atom above the hull** and decomposes into one third Au and two thirds CuAu.
+- **Cu2Au** is 0.392 eV/atom above the hull and decomposes into Cu and CuAu.
 
-## Part B. A hull with unstable candidates (synthetic energies)
-`toy_phases.csv` has two chemical systems in one table: Cu-Zn (five phases) and Li-Fe-O (five phases). Elements are at 0 eV/atom, so formation energy equals the listed energy. A candidate is compared only with phases made of its own elements, so the two systems do not interfere.
+`stable_within_tol` lists only CuAu. The search is exact: every mixture of at most as many phases as the candidate has elements is tried, with up to four elements and sixty competing phases per candidate. `hull.csv` carries the same columns for the pipeline (step 4). Read the result with its limits:
+- Only five phases competed. The real Cu-Au system has ordered L1_0 CuAu and L1_2 Cu3Au and AuCu3 phases, which are not among the prototypes; leaving them out can only make a candidate look *more* stable, never less.
+- A formation energy of -2 meV/atom is far smaller than EMT's error. It is a screen, not a verdict; 0.05 eV/atom is the usual size of a universal potential's error.
 
-```bash
-cat toy_phases.csv
-```
-```
-formula,energy_per_atom_eV
-Cu,0.0
-Zn,0.0
-CuZn,-0.5
-Cu3Zn,-0.1
-CuZn3,0.1
-Li,0.0
-Fe,0.0
-O,0.0
-LiFe,-1.0
-LiFeO,-0.5
-```
+## 4. Gate the pipeline on it
+Bring `e_above_hull_eV` back to a project and drop everything above the tolerance, keeping the reason ([`materials-pipeline` tutorial](materials-pipeline.md)):
 
 ```bash
-python scripts/stability.py hull toy_phases.csv --candidates Cu3Zn,CuZn3,LiFeO --tol 0.05 --out toy_hull.csv
+# cands.csv lists the three candidates, one formula per row
+python ../materials-pipeline/scripts/pipeline.py init proj --name 'Cu-Au hull' --target 'within 0.05 eV/atom of the hull' --modality crystal
+python ../materials-pipeline/scripts/pipeline.py add proj --file cands.csv --col formula --source 'cu_au_phases.csv'
+python ../materials-pipeline/scripts/pipeline.py record proj --stage stability --file hull.csv --key formula --cols e_above_hull_eV
+python ../materials-pipeline/scripts/pipeline.py gate proj --stage stability --rule 'e_above_hull_eV<=0.05'
 ```
 ```
-{
- "tolerance_eV_atom": 0.05,
- "elements": [
-  "Cu",
-  "Fe",
-  "Li",
-  "O",
-  "Zn"
- ],
- "phases_used": [
-  "Cu",
-  "Zn",
-  "CuZn",
-  "Cu3Zn",
-  "CuZn3",
-  "Li",
-  "Fe",
-  "O",
-  "LiFe",
-  "LiFeO"
- ],
- "n_phases": 10,
- "stable_within_tol": [],
- "results": [
-  {
-   "formula": "Cu3Zn",
-   "formation_energy_eV_atom": -0.1,
-   "e_above_hull_eV": 0.15,
-   "on_hull": false,
-   "stable_within_tol": false,
-   "decomposes_to": "Cux0.5 + CuZnx0.5"
-  },
-  {
-   "formula": "CuZn3",
-   "formation_energy_eV_atom": 0.1,
-   "e_above_hull_eV": 0.35,
-   "on_hull": false,
-   "stable_within_tol": false,
-   "decomposes_to": "Znx0.5 + CuZnx0.5"
-  },
-  {
-   "formula": "LiFeO",
-   "formation_energy_eV_atom": -0.5,
-   "e_above_hull_eV": 0.166667,
-   "on_hull": false,
-   "stable_within_tol": false,
-   "decomposes_to": "Ox0.333333 + LiFex0.666667"
-  }
- ],
- "caveat": "the hull is only as complete as phases.csv; a missing competing phase makes candidates look more stable"
-}
-```
-
-You can check each line on paper:
-- **Cu3Zn** (25% Zn) sits between Cu (0 eV) and CuZn (-0.5 eV at 50% Zn). The tie line at 25% Zn is -0.25 eV, the candidate is at -0.10 eV, so it is **0.15 eV/atom above the hull** and decomposes into half Cu and half CuZn.
-- **CuZn3** (75% Zn) lies between CuZn (-0.5) and Zn (0): hull at -0.25, candidate at +0.10, so 0.35 above, decomposing into CuZn and Zn.
-- **LiFeO** is a ternary. It has a *negative* formation energy (-0.5 eV/atom) and is still unstable: a mixture of two thirds LiFe (-1.0) and one third O (0) lies at -0.667, so LiFeO is 0.167 above it. A negative formation energy is not stability.
-
-`stable_within_tol` is empty because all three are above the 0.05 tolerance. The search is exact: every mixture of at most as many phases as the candidate has elements is tried, with up to four elements and sixty competing phases per candidate.
-
-## Part C. Gate the pipeline on it
-Bring `e_above_hull_eV` back to a project and drop everything above the tolerance, keeping the reason. The three toy candidates stand in for a candidate list (the [`materials-pipeline` tutorial](materials-pipeline.md) explains the project):
-
-```bash
-python ../materials-pipeline/scripts/pipeline.py init proj --name 'toy hull' --target 'stable within 0.05 eV/atom' --modality crystal
-python ../materials-pipeline/scripts/pipeline.py add proj --file cands.csv --col formula --source 'toy_phases.csv'
-```
-```
-{"name": "toy hull", "target": "stable within 0.05 eV/atom", "modality": "crystal", "stage": "scope", "created": "2026-12-07"}
+{"name": "Cu-Au hull", "target": "within 0.05 eV/atom of the hull", "modality": "crystal", "stage": "scope", "created": "2026-12-07"}
 {"added": 3, "duplicates_skipped": 0, "empty_skipped": 0, "total": 3}
-```
-
-```bash
-python ../materials-pipeline/scripts/pipeline.py record proj --stage stability --file toy_hull.csv --key formula --cols e_above_hull_eV && python ../materials-pipeline/scripts/pipeline.py gate proj --stage stability --rule 'e_above_hull_eV<=0.05'
-```
-```
 {"matched": 3, "unmatched": 0, "columns": ["e_above_hull_eV"]}
-{"kept": 0, "dropped": 3}
+{"kept": 1, "dropped": 2}
 ```
 
 ```bash
-python ../materials-pipeline/scripts/pipeline.py status proj
+grep -h dropped proj/candidates.csv | cut -d, -f3,6,7
 ```
 ```
-{
- "project": "toy hull",
- "target": "stable within 0.05 eV/atom",
- "modality": "crystal",
- "stage": "scope",
- "candidates": 3,
- "active": 0,
- "dropped_by_stage": {
-  "stability": 3
- },
- "missing_for_advance": {},
- "this_stage": {
-  "skills": [
-   "materials-literature-rag",
-   "materials-data"
-  ],
-  "task": "State the property, the target value and the chemical space. Pull the known compounds and benchmark data."
- },
- "next_stage": {
-  "stage": "generate",
-  "skills": [
-   "crystal-structure-tools",
-   "alloy-design"
-  ],
-  "task": "Enumerate prototypes and substitutions, or import structures from your generator or a database."
- }
-}
+representation,dropped_at,drop_reason
+CuAu2,stability,e_above_hull_eV=0.263508 fails e_above_hull_eV<=0.05
+Cu2Au,stability,e_above_hull_eV=0.392228 fails e_above_hull_eV<=0.05
 ```
 
-All three were above the tolerance, so all three were dropped, and the ledger stores each reason. A common tolerance is 0.025 to 0.1 eV/atom; say which one you used.
+One candidate stays and two are dropped, and the ledger stores each reason. A common tolerance is 0.025 to 0.1 eV/atom; say which one you used.
 
 ## What this does not tell you
 The hull is only as complete as the table, energies must come from one calculator and one set of settings, entropy, temperature, surfaces and kinetics are ignored, and stability against decomposition is not synthesizability. Report it as one filter, not as proof.
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+## Use your own data
+
+- **What each command reads:** a CSV of phases and their energies from one calculator.
+- **Names that are fixed:** `formula` and `energy_per_atom_eV`. Include the elemental reference phases (the lowest-energy row of each element is the reference); candidates must lie inside the elements you supply, with at most four elements.
+- **In the pipeline:** In a project, this skill fills the **stability** stage of the `crystal` flow (columns `e_above_hull_eV`). Bring its output into the candidates table with `pipeline.py record` (CSV) or `collect` (JSON), then gate on it; the stage's requirements are printed by `pipeline.py status`. The skill's `SKILL.md` lists every flow it appears in.
+- **The files in this tutorial:** the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in [`experiments/`](../../experiments/) that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end -->

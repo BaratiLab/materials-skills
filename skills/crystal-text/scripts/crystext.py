@@ -58,11 +58,13 @@ def table(folder, props=None, idcol="id"):
 
 def leak(rows, target, values=None):
     names = {target.lower(), target.lower().replace("_", " ")}
-    if "gap" in target.lower(): names |= {"band gap", "bandgap", "gap"}
+    gap = "gap" in target.lower()
+    if gap: names |= {"band gap", "bandgap"}
     hits, vhits = [], []
     for r in rows:
         t = r["text"].lower()
-        if any(re.search(r"\b" + re.escape(n) + r"\b", t) for n in names): hits.append(r["id"])
+        # the bare word "gap" is matched case-sensitively so that the formula GaP does not count as a mention
+        if any(re.search(r"\b" + re.escape(n) + r"\b", t) for n in names) or (gap and re.search(r"\b(gap|Gap|GAP)\b", r["text"])): hits.append(r["id"])
         v = (values or {}).get(r["id"])
         if v is not None:
             nums = [float(x) for x in re.findall(r"-?\d+\.\d+|-?\d+", r["text"])]
@@ -98,11 +100,19 @@ def main():
     print(json.dumps(o, indent=1))
 
 
+def _columns_hint():
+    """name the columns of any CSV given on the command line, so a wrong column name is easy to fix"""
+    try:
+        import os
+        return "".join(f"\n  {a} has the columns: " + ", ".join(h.strip() for h in open(a).readline().strip().replace("\t", ",").split(",")) for a in sys.argv[1:] if a.lower().endswith((".csv", ".tsv")) and os.path.isfile(a))
+    except Exception: return ""
+
+
 if __name__ == "__main__":
     try: main()
     except ImportError as e: sys.exit(f"error: this command needs the package {e.name or e}: pip install {(e.name or str(e)).replace('_', '-')}")
-    except (ValueError, OSError) as e: sys.exit(f"error: {e}")
-    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (ValueError, OSError) as e: sys.exit(f"error: {e}" + (_columns_hint() if "column" in str(e) else ""))
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input{_columns_hint()}\n  if your column has another name, pass it with the skill's column flag (see --help)")
     except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
     except Exception as e:
         if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")

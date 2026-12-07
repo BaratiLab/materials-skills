@@ -19,6 +19,16 @@
    "formula": "CuAu",
    "energy_per_atom_eV": -0.005437,
    "formation_energy_eV_atom": -0.001852
+  },
+  {
+   "formula": "CuAu2",
+   "energy_per_atom_eV": 0.259839,
+   "formation_energy_eV_atom": 0.262273
+  },
+  {
+   "formula": "Cu2Au",
+   "energy_per_atom_eV": 0.386258,
+   "formation_energy_eV_atom": 0.390993
   }
  ]
 }

@@ -1,0 +1,8 @@
+{
+ "calculator": "emt",
+ "delta_A_rms": 0.01,
+ "samples": 20,
+ "dF_dx_mean_eV_A2": 10.0792,
+ "dF_dx_cv": 0.1994,
+ "note": "compare two force fields on the same structures: a larger or more variable |dF|/|dx| at fixed accuracy means rougher forces (Beyond Force Metrics)"
+}

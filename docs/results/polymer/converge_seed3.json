@@ -1,0 +1,17 @@
+{
+ "n_window": 200,
+ "mean": 0.913333,
+ "drift_over_window": 0.001326,
+ "drift_rel": 0.001451,
+ "block_means": [
+  0.914763,
+  0.911666,
+  0.912282,
+  0.913629,
+  0.914324
+ ],
+ "block_se": 0.000591,
+ "converged": true,
+ "fails": [],
+ "rule": "|drift over the last 50%| and the block standard error both within 0.5% of the mean"
+}

@@ -24,4 +24,4 @@
 
 The soundtrack is synthesized music; there is no narration. Every number shown in the videos is taken from the repository's recorded results.
 
-[← Back to the skills](index.md)
+[← Back to the README](../README.md)

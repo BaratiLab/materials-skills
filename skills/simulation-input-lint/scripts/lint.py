@@ -226,11 +226,19 @@ def main():
     print(json.dumps(r, indent=1)); sys.exit(0 if r["ok"] else 1)
 
 
+def _columns_hint():
+    """name the columns of any CSV given on the command line, so a wrong column name is easy to fix"""
+    try:
+        import os
+        return "".join(f"\n  {a} has the columns: " + ", ".join(h.strip() for h in open(a).readline().strip().replace("\t", ",").split(",")) for a in sys.argv[1:] if a.lower().endswith((".csv", ".tsv")) and os.path.isfile(a))
+    except Exception: return ""
+
+
 if __name__ == "__main__":
     try: main()
     except ImportError as e: sys.exit(f"error: this command needs the package {e.name or e}: pip install {(e.name or str(e)).replace('_', '-')}")
-    except (ValueError, OSError) as e: sys.exit(f"error: {e}")
-    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input")
+    except (ValueError, OSError) as e: sys.exit(f"error: {e}" + (_columns_hint() if "column" in str(e) else ""))
+    except KeyError as e: sys.exit(f"error: missing column, key or name {e} in the input{_columns_hint()}\n  if your column has another name, pass it with the skill's column flag (see --help)")
     except (IndexError, StopIteration, EOFError) as e: sys.exit(f"error: input is empty or malformed ({type(e).__name__}{': ' + str(e) if str(e) else ''})")
     except Exception as e:
         if type(e).__name__ in ("UnknownFileTypeError", "BadZipFile", "UnpicklingError"): sys.exit(f"error: cannot read the input file ({type(e).__name__}: {e})")

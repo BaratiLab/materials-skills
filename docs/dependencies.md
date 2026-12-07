@@ -9,6 +9,7 @@
 | `ase` (+ `mace-torch` for the machine-learned potential) | `mlip-relaxation`, `catalyst-adsorption`, `crystal-augmentation`, `crystal-text`; `catalyst-screening modify`, `adsorption-energy-ml text`, `mlff-md-stability` trajectories and `smoothness` |
 | `scikit-learn` | random forest and gradient boosting in `crystal-property-ml` (optional) |
 | `rdkit` | `polymer-design`, `polymer-property-ml` (tokenizer and sequences need nothing; baselines also need `numpy`), `ionic-liquid-co2` (baselines also need `numpy`) |
+| `lammps`, `mpich` (`pip install lammps mpich`) | only the experiments and tutorials that simulate: `thermal-transport-md`, `water-model-validation`, `polymer-md` and the cutoff series in `simulation-input-lint`. The skills' scripts read the simulation output and do not import LAMMPS |
 | `matminer` | `materials-data fetch` (optional) |
 | `spglib` | `crystal-structure-tools symmetry`, `crystal-text` space groups (optional) |
 | `pypdf`, `rank_bm25`; optional `sentence-transformers` | `materials-literature-rag` |

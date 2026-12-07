@@ -5,7 +5,9 @@
 - Janghoon Ock, Srivathsan Badrinarayanan, Rishikesh Magar, Akshay Antony, Amir Barati Farimani, *Multimodal Language and Graph Learning of Adsorption Configuration in Catalysis*, arXiv 2024, [arXiv:2401.07408](https://arxiv.org/abs/2401.07408)
 - Tirtha Vinchurkar, Janghoon Ock, Amir Barati Farimani, *Explainable Data-driven Modeling of Adsorption Energy in Heterogeneous Catalysis*, arXiv 2024, [arXiv:2405.20397](https://arxiv.org/abs/2405.20397)
 
-CatBERTa predicts adsorption energy from a text description of the adsorbate and the surface; the multimodal model aligns that text with a graph; the explainable study asks which physical features carry the prediction. The trained models live in [hoon-ock/CatBERTa](https://github.com/hoon-ock/CatBERTa) and [hoon-ock/multi-view](https://github.com/hoon-ock/multi-view). This skill prepares the text, makes splits that do not leak, sets the baseline and runs the checks. The table used here is **synthetic** (a known linear model of site electronegativity, coordination and adsorbate, plus noise), so the right answers are known; replace it with OC20 or your own energies.
+CatBERTa predicts adsorption energy from a text description of the adsorbate and the surface; the multimodal model aligns that text with a graph; the explainable study asks which physical features carry the prediction. The trained models live in [hoon-ock/CatBERTa](https://github.com/hoon-ock/CatBERTa) and [hoon-ock/multi-view](https://github.com/hoon-ock/multi-view). This skill prepares the text, makes splits that do not leak, sets the baseline and runs the checks.
+
+The table used here was **computed with this repo's own tools**: `catalyst-adsorption` relaxed five adsorbates (C, H, N, O, CO) at every site of three facets of seven metals with ASE's EMT ([`experiments/11_adsorption_dataset.sh`](../../experiments/11_adsorption_dataset.sh) reproduces it in about three minutes). EMT is a cheap model potential, so the energies are not DFT and the ranking of metals is not a catalysis result. The table is real output, with 280 rows, but it is pure metals only: there is no alloy diversity, which limits what the models can learn (the steps below show where).
 
 ## Use cases
 - **Inputs for a language model:** three-section text from a table or a structure
@@ -15,201 +17,177 @@ CatBERTa predicts adsorption energy from a text description of the adsorbate and
 ## Setup
 ```bash
 git clone https://github.com/BaratiLab/materials-skills.git
-cd materials-skills && cp -r skills/adsorption-energy-ml ~/.claude/skills/   # or: npx skills add ./ --skill adsorption-energy-ml
-pip install numpy ase
+cd materials-skills && npx skills add ./ --skill adsorption-energy-ml
+pip install numpy
 cd skills/adsorption-energy-ml
-cp -r ../../docs/tutorials/data/adsorption-energy-ml/. .    # the tutorial's input files
+cp ../../docs/results/adsorption_table.csv systems.csv    # 280 EMT adsorption energies: adsorbate, bulk, miller, site, energy
 ```
-Inputs used below (`systems.csv`, `preds.csv`) are in [`docs/tutorials/data/adsorption-energy-ml/`](data/adsorption-energy-ml/). **The energies are synthetic**: generated from a formula on real alloy names so that the importance ranking has a known answer. They are not DFT and not CatBERTa's data.
 
 ## 1. Write the text
+
+```bash
+head -4 systems.csv
+```
+```
+adsorbate,bulk,miller,site,energy
+*C,Ag,100,Ag Ag Ag Ag,-3.6543
+*C,Ag,100,Ag Ag,-3.4783
+*C,Ag,100,Ag,-3.3313
+```
+
 ```bash
 python scripts/adsml.py text-table systems.csv --out texts.csv
 ```
 ```
 {
- "rows": 840,
+ "rows": 280,
  "invalid": 0,
  "out": "texts.csv",
- "example": "*CO</s>Pt3Pd (1 1 1)</s>no configuration"
+ "example": "*C</s>Ag (1 0 0)</s>no configuration"
 }
+text
+*C</s>Ag (1 0 0)</s>no configuration
+*C</s>Ag (1 0 0)</s>no configuration
 ```
 
+Every site of a facet of one metal gets the same string, for example `*C</s>Ag (1 0 0)</s>no configuration`: the text names the adsorbate, the bulk and the facet, and fills the third section from `connections` (the neighbour list), which this table does not have. With relaxed structures, `adsml.py text adslab.cif` writes that section. For a pure-metal table the text cannot tell two sites apart, so a language model would see the same input for rows with different energies.
+
 ## 2. Split by adsorbate and bulk
+
 ```bash
-python scripts/adsml.py split systems.csv --by both --test-frac 0.2 --seed 0 --out split.csv  # output trimmed to the keys shown
+python scripts/adsml.py split systems.csv --by both --test-frac 0.2 --seed 0 --out split.csv
 ```
 ```
 {
- "n_train": 414,
+ "by": "both",
+ "n_train": 145,
  "splits": {
   "id": {
-   "n": 126,
-   "adsorbates_seen_in_train": 126,
-   "bulks_seen_in_train": 126
+   "n": 47,
+   "adsorbates_seen_in_train": 47,
+   "bulks_seen_in_train": 47
   },
   "ood_ads": {
-   "n": 135,
+   "n": 48,
    "adsorbates_seen_in_train": 0,
-   "bulks_seen_in_train": 135
+   "bulks_seen_in_train": 48
   },
   "ood_cat": {
-   "n": 132,
-   "adsorbates_seen_in_train": 132,
+   "n": 32,
+   "adsorbates_seen_in_train": 32,
    "bulks_seen_in_train": 0
   },
   "ood_both": {
-   "n": 33,
+   "n": 8,
    "adsorbates_seen_in_train": 0,
    "bulks_seen_in_train": 0
   }
  },
  "held_out_adsorbates": [
-  "*O"
+  "*N"
  ],
  "held_out_bulks": [
-  "Ag3Cu",
-  "Co3Cu",
-  "Co3Pt",
-  "Cu3Au",
-  "Cu3Pd",
-  "Cu3Pt",
-  "Ni3Co",
-  "Ni3Cu",
-  "Ni3Pd",
-  "Pd3Co",
-  "Pt3Rh"
+  "Pt"
  ],
- "leakage_rows": 0
+ "leakage_rows": 0,
+ "note": "report every OOD split separately; an ID-only number overstates how a model transfers to new surfaces",
+ "out": "split.csv"
 }
 ```
 
+The split holds out the adsorbate `*N` and the bulk `Pt` as out-of-distribution groups. `ood_ads` rows have an adsorbate that never occurs in training, `ood_cat` rows a bulk that never occurs, `ood_both` both, and `leakage_rows` is 0. Report every OOD split separately: an in-distribution number overstates how a model transfers to a new surface.
+
 ## 3. The baseline to beat, grouped by bulk
+
 ```bash
-python scripts/adsml.py cv systems.csv --target energy --group bulk  # output trimmed to the keys shown
+python scripts/adsml.py cv systems.csv --target energy --group bulk
 ```
 ```
 {
- "n": 840,
+ "target": "energy",
+ "group": "bulk",
+ "folds": 5,
+ "n": 280,
  "n_features": 27,
  "cv": {
   "mean": {
-   "mae": 0.4292,
-   "rmse": 0.5205,
-   "ewt_0.02": 0.0262,
-   "within_0.1": 0.1298
+   "mae": 1.002,
+   "rmse": 1.2625,
+   "ewt_0.02": 0.0,
+   "within_0.1": 0.0
   },
   "ridge": {
-   "mae": 0.0386,
-   "rmse": 0.0487,
-   "ewt_0.02": 0.3202,
-   "within_0.1": 0.9607
+   "mae": 0.0928,
+   "rmse": 0.1261,
+   "ewt_0.02": 0.1464,
+   "within_0.1": 0.6679
   },
   "knn": {
-   "mae": 0.0782,
-   "rmse": 0.1063,
-   "ewt_0.02": 0.1988,
-   "within_0.1": 0.7131
+   "mae": 0.0864,
+   "rmse": 0.1134,
+   "ewt_0.02": 0.1643,
+   "within_0.1": 0.6857
   }
  },
- "best": "ridge",
- "beats_mean": true
+ "beats_mean": true,
+ "best": "knn",
+ "note": "grouped folds keep every row of a held-out group out of training; EwT_0.02 is the OC20 'energy within threshold' (|error| < 0.02 eV)"
 }
 ```
+
+Grouped by bulk, every metal is held out in turn. The mean baseline is off by 1.00 eV on average, ridge regression on the named features by 0.093 eV and k-nearest neighbours by 0.086 eV, so the features do carry signal (`beats_mean` is true). Only about 15% of ridge predictions are within the OC20 threshold of 0.02 eV.
 
 ## 4. Which features carry the prediction
+
 ```bash
-python scripts/adsml.py importance systems.csv --target energy --group bulk --folds 4  # output trimmed to the keys shown
+python scripts/adsml.py importance systems.csv --target energy --group bulk --folds 4      # the eight largest MAE increases
 ```
 ```
-{
- "baseline_mae": 0.0385,
- "importance_mae_increase": [
-  {
-   "feature": "ads_n_H",
-   "delta_mae": 0.2958
-  },
-  {
-   "feature": "site_mean_X",
-   "delta_mae": 0.2653
-  },
-  {
-   "feature": "ads_n_atoms",
-   "delta_mae": 0.2396
-  },
-  {
-   "feature": "site_coordination",
-   "delta_mae": 0.1014
-  },
-  {
-   "feature": "ads_n_N",
-   "delta_mae": 0.0812
-  },
-  {
-   "feature": "ads_n_C",
-   "delta_mae": 0.0602
-  },
-  {
-   "feature": "ads_n_O",
-   "delta_mae": 0.053
-  },
-  {
-   "feature": "ads_binding_X",
-   "delta_mae": 0.0339
-  },
-  {
-   "feature": "site_range_row",
-   "delta_mae": 0.0051
-  },
-  {
-   "feature": "ads_binding_valence",
-   "delta_mae": 0.0033
-  },
-  {
-   "feature": "site_range_Z",
-   "delta_mae": 0.002
-  },
-  {
-   "feature": "site_mean_row",
-   "delta_mae": 0.0019
-  },
-  {
-   "feature": "site_mean_r_atomic",
-   "delta_mae": 0.0005
-  },
-  {
-   "feature": "site_mean_Z",
-   "delta_mae": 0.0005
-  },
-  {
-   "feature": "bulk_mean_X",
-   "delta_mae": 0.0004
-  }
- ]
-}
+baseline_mae 0.091
+ads_n_atoms             0.5647
+ads_n_C                 0.5584
+ads_n_O                 0.4969
+ads_n_N                 0.4382
+ads_binding_valence     0.4053
+ads_n_H                 0.2094
+ads_binding_X           0.033
+site_coordination       0.0314
 ```
 
-The synthetic energy depends on the site's electronegativity, its coordination and the adsorbate; the ranking should recover those groups.
+The eight largest increases in held-out error when a feature is shuffled are all adsorbate features (how many atoms and which elements it has, and its binding valence), followed by the site's electronegativity and coordination at about 0.03 eV. That is physical: across seven metals the adsorbate sets most of the energy, and the metals are similar to one another in EMT. A table with alloys, which this repo does not have, would be needed to see the site features matter more.
 
 ## 5. Differences, not only energies
-`preds.csv` adds a model with a systematic offset per bulk, the kind of error CatBERTa found cancels when comparing configurations.
+`delta` asks whether errors cancel when two configurations of one system are compared. It needs a true column and a predicted column. This repo's recorded results hold CO on the fcc(111) surface of six metals computed with two calculators, MACE-MP-0 and EMT ([`docs/results/adsorption/`](../results/adsorption/)). Treat MACE-MP-0 as the reference and EMT as the cheap model whose errors we want to understand:
 
 ```bash
-python scripts/adsml.py delta preds.csv --true energy --pred pred --key bulk
+# pair each CO site's EMT energy with its MACE-MP-0 energy from the recorded runs (builds co_pairs.csv), then:
+python scripts/adsml.py delta co_pairs.csv --true mace_mp0 --pred emt --key metal
 ```
 ```
+18 CO site energies, same sites from both calculators
 {
- "n_rows": 840,
- "n_pairs": 5880,
- "mae_energy": 0.2173,
- "mae_energy_difference": 0.0343,
- "ordering_accuracy": 0.9867,
+ "n_rows": 18,
+ "n_pairs": 18,
+ "mae_energy": 0.7638,
+ "mae_energy_difference": 0.2097,
+ "ordering_accuracy": 0.7778,
  "error_cancellation": true,
  "note": "independent errors would give a difference MAE near sqrt(2) x the energy MAE; less means systematic errors cancel within a system (CatBERTa's observation)"
 }
 ```
 
+EMT and MACE-MP-0 disagree by 0.76 eV on average for the same CO site, but the error on the energy *difference* between two sites of one metal is 0.21 eV, well under the 1.08 eV (sqrt 2 times 0.76) that independent errors would give. The cheap model's error is mostly a per-metal offset, which cancels when sites are compared, and it orders 78% of site pairs correctly. This is the effect CatBERTa reports for its own predictions. Here neither number is a measurement of accuracy against experiment or DFT: MACE-MP-0 is a reference only in the sense that it is the other calculator.
+
 ## Limits
 - One reference scheme per table; OC20 references to H2O, H2, CO and N2.
 - Random splits leak through shared bulks; report every OOD split.
 - The text keeps neighbour lists only, so distinct geometries can share a string.
+
+<!-- own-data:start (generated by tools/make_own_data_sections.py) -->
+## Use your own data
+
+- **What each command reads:** a CSV of adsorption systems with their energies.
+- **Names that are fixed:** `adsorbate`, `bulk`, `miller` and `connections` for `text-table`; the target and grouping columns for `cv`, `split` and `importance` are named with `--target` and `--group`; `delta` takes any true and predicted columns and a `--key` column.
+- **In the pipeline:** In a project, this skill fills the **adsorb** stage of the `catalyst` flow (columns `e_ads_eV`). Bring its output into the candidates table with `pipeline.py record` (CSV) or `collect` (JSON), then gate on it; the stage's requirements are printed by `pipeline.py status`. The skill's `SKILL.md` lists every flow it appears in.
+- **The files in this tutorial:** the inputs shown are examples of the formats above. Where an input was produced by a simulation, the script in [`experiments/`](../../experiments/) that made it is only an example producer; any code that writes the same columns works.
+<!-- own-data:end -->

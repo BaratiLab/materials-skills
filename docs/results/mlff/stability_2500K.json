@@ -1,0 +1,11 @@
+{
+ "frames": 102,
+ "bonds": 1536,
+ "threshold_A": 0.5,
+ "max_deviation_A": 4.1366,
+ "stable": false,
+ "collapse_frame": 2,
+ "collapse_time_ps": 0.16,
+ "simulated_time_ps": 8.08,
+ "criterion": "first frame where any bond present at t=0 deviates by more than the threshold (0.5 A, as in MD17 stability studies); bonds from 1.2 x covalent radii in frame 0"
+}

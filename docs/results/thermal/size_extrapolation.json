@@ -1,0 +1,12 @@
+{
+ "kappa_inf": 0.6398,
+ "slope": 10.57216,
+ "r2": 0.9504,
+ "lengths": [
+  6.36,
+  9.54,
+  12.72,
+  19.08
+ ],
+ "note": "valid when lengths exceed the dominant phonon mean free path range; for materials with very long mean free paths (graphene, MoS2) the plot curves"
+}

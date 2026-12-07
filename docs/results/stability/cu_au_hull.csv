@@ -1,2 +1,4 @@
 formula,formation_energy_eV_atom,e_above_hull_eV,on_hull,stable_within_tol,decomposes_to
 CuAu,-0.001852,0.0,True,True,
+CuAu2,0.262273,0.263508,False,False,Aux0.333333 + CuAux0.666667
+Cu2Au,0.390993,0.392228,False,False,Cux0.333333 + CuAux0.666667

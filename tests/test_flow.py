@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as t:
         wcsv(p("ppred.csv"), [{"smiles": "*CC(c1ccccc1)*", "pred_value": "370"}, {"smiles": "*CC*", "pred_value": "200"}])   # stand-in predictions
         pipe("record", d, "--stage", "predict", "--file", p("ppred.csv"), "--key", "smiles"); pipe("gate", d, "--stage", "predict", "--rule", "pred_value>=350"); pipe("advance", d)
         check("polymer: simulate stage runs polymer-md and needs tg_K", status(d)["stage"] == "simulate" and "polymer-md" in status(d)["this_stage"]["skills"] and list(status(d)["missing_for_advance"]) == ["tg_K"])
-        open(p("tg.json"), "w").write(json.dumps(dict(json.loads(run("polymer-md", "polymd.py", "tg", os.path.join(DATA, "polymer-md", "cooling.csv"))), smiles="*CC(c1ccccc1)*")))
+        open(p("tg.json"), "w").write(json.dumps(dict(json.loads(run("polymer-md", "polymd.py", "tg", os.path.join(DATA, "..", "..", "results", "polymer", "cooling_seed1.csv"))), smiles="*CC(c1ccccc1)*")))
         pipe("collect", d, "--stage", "simulate", "--files", p("tg.json"), "--fields", "tg_K=tg_K", "--key-from", "smiles"); pipe("advance", d)
         check("polymer: Tg from polymd.py fills the simulate stage and the flow reaches select", status(d)["stage"] == "select")
         run("candidate-selection", "select_batch.py", "pick", p("poly", "candidates.csv"), "--id", "representation", "--where", "status=active", "--max", "pred_value", "--k", 1, "--out", p("pbatch.csv"))

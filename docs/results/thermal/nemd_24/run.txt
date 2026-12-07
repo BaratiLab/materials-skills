@@ -1,0 +1,5 @@
+length_A 127.200
+area_A2 449.440
+swap_energy_eV 14.050702
+window_ps 80.0
+power_eV_ps 0.175634

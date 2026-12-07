@@ -44,7 +44,7 @@ Every skill either runs a stage of a discovery flow or checks a rung of the trus
 1. Add it to `FLOWS` (a discovery flow, or the `simulator` flow) or `CHECKS` in `skills/materials-pipeline/scripts/pipeline.py`. If it fills a stage, name the column it emits as that stage's required column.
 2. Run `python tools/make_fit_sections.py`. This writes the "Where this fits" section of every SKILL.md.
 
-3. Write `docs/tutorials/<skill>.md`: run every command in it and paste the real output. Say what the inputs are (see `docs/tutorials/data/README.md`; synthetic inputs must be labelled before step 1).
+3. Write `docs/tutorials/<skill>.md`: run every command in it and paste the real output. Use real inputs (this repository's experiment outputs, a public dataset downloaded when the commands run, or a simulation an `experiments/` script runs) and say where they come from; hand-written example files must be labelled as such before step 1 (see `docs/tutorials/data/README.md`). Tutorials start from recorded input files; an `experiments/` script is an example producer of those files and is linked as a pointer, never required to follow the tutorial. Add the skill's input and fixed column names to `TEXT` in `tools/make_own_data_sections.py`, then run it: it appends the "Use your own data" section, which `tests/test_coherence.py` checks.
 
 `tests/test_coherence.py` fails until the steps are done.
 
@@ -59,7 +59,7 @@ Then try 3 prompts: one obvious, one phrased oddly, one that should *not* trigge
 
 ## 7. Submit
 
-Open a PR. Add a row to the README table for its group (Discover or Trust), with the paper link if the skill packages a paper, and run `python tests/run_all.py`.
+Open a PR. Add a row to the README table for its group (Discover or Trust), with the paper link if the skill packages a paper, add its tutorial to `docs/index.md`, and run `python tests/run_all.py`.
 
 ## Running the tests
 
@@ -74,7 +74,7 @@ python skills/<skill>/tests/test_*.py        # one skill
 skills/<skill-name>/
 ├── SKILL.md          # frontmatter (name, description) + instructions
 ├── scripts/          # deterministic code the agent runs
-├── tests/            # runnable checks (fixtures are synthetic unless a file under tests/data says otherwise)
+├── tests/            # runnable checks (small fixtures test plumbing, not chemistry)
 └── references/       # tables and data loaded on demand (some skills)
 _template/            # starter skill (ignored by the installer)
 tests/                # run_all.py, test_flow.py (end-to-end), test_coherence.py (flows, ladder, README), smoke_cli.py
