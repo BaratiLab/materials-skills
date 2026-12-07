@@ -97,8 +97,9 @@ The `simulator` flow and the lower rungs of the trust ladder: inputs, functional
 ## More
 
 - [Which skill do I need?](use-cases.md): questions mapped to skills, the flows stage by stage, and the check each skill enforces.
+- [Real results and limits](results-and-limits.md): numbers the skills produced on real inputs, and what they do not show.
 - [Videos](videos.md)
-- [Repository README](https://github.com/BaratiLab/materials-skills/blob/main/README.md): quick start, real results, dependencies, and scope notes.
+- [Repository README](https://github.com/BaratiLab/materials-skills/blob/main/README.md): install, the flows and the trust ladder.
 
 ## Writing your own skill
 See [CONTRIBUTING.md](https://github.com/BaratiLab/materials-skills/blob/main/CONTRIBUTING.md).
