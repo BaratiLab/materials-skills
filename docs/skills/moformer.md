@@ -23,7 +23,7 @@ Use this when the user wants to predict MOF properties from MOFid strings.
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

@@ -23,7 +23,7 @@ Use this when the user wants a pretrained neural potential or wants to pretrain 
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -33,9 +33,9 @@ The tool is placed in `~/.cache/materials-skills/denoise-pretrain-potential`; se
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- Pretrained checkpoints are in the repository (`ckpt/`). The fine-tuning datasets (ANI-1, ANI-1x, SPICE and others) are downloaded from the links in the README.
+- Fine-tuning datasets (ANI-1, ANI-1x, SPICE and others) from the links in the README. They are large and task-specific, so the script does not fetch them.
 
 ## Setup
 

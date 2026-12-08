@@ -11,7 +11,7 @@ MCP server for polymer inverse design and property optimisation: single-property
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Polymer-Agent](https://github.com/BaratiLab/Polymer-Agent) |
-| Pinned commit | `84b3e6d9209e` on `main` |
+| Pinned commit | `1aa2d6368628` on `main` |
 | Paper | [Polymer-Agent: large language model agent for polymer design, J. Chem. Inf. Model. (2026)](https://doi.org/10.1021/acs.jcim.6c00343) |
 | Group | Polymers |
 | README read | 2026-12-08 |
@@ -22,7 +22,7 @@ Use this when the user wants an agent that optimises polymers towards property t
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).
 
 ```bash
 sh scripts/setup.sh
@@ -30,21 +30,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/polymer-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
-## Also needed
-
-The script does not fetch these:
-
-- The README's install also clones `Vani-Nigam07/Polymer-Agent1` and `Polymer-Agent2` and a `BARATI-LAB/polyagent` repository that does not exist under that name, and its `pip install -e` paths do not match the cloned folder names. Follow the README, adjusting the paths, or ask the authors.
-
 ## Setup
 
-It depends on two local polymer libraries installed in editable mode, then uv:
+It depends on two companion polymer libraries installed in editable mode, then uv. The script has already cloned the companions (`Polymer-Agent2` as `transpolymer-polyagent`, `Polymer-Agent1` as `open_macromolecule-polyagent`; the folder names are matched from each companion's `setup.py`).
 ```bash
-git clone https://github.com/Vani-Nigam07/Polymer-Agent1
-git clone https://github.com/Vani-Nigam07/Polymer-Agent2
 pip install -e ./transpolymer-polyagent
 pip install -e ./open_macromolecule-polyagent
-git clone https://github.com/BARATI-LAB/polyagent.git
 uv sync
 ```
 
@@ -52,7 +43,7 @@ Update the paths in the configuration to your folders and register the server wi
 
 ## Limitations
 
-- The install steps above are copied from the README as published; check them against the current repository before relying on the clone URLs.
+- The README clones the two companions without a target folder, but its `pip install -e` lines expect `transpolymer-polyagent` and `open_macromolecule-polyagent`; the script clones them under those names.
 
 ---
 

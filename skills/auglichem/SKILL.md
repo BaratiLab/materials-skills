@@ -21,7 +21,7 @@ Use this when the user trains a crystal or molecule property model and wants aug
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/auglichem` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/auglichem` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

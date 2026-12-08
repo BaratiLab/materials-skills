@@ -21,19 +21,13 @@ Use this when the user wants a pretrained molecular graph encoder.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
 ```
 
 Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
-
-## Also needed
-
-The script does not fetch these:
-
-- Pretrained GCN and GIN checkpoints are in the repository (`ckpt/`). The pre-training data and benchmarks are on [Google Drive](https://drive.google.com/file/d/1aDtN6Qqddwwn2x612kWz9g0xQcuAtzDE/view?usp=sharing) and are needed for training and fine-tuning.
 
 ## Setup
 

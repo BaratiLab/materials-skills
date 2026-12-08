@@ -23,7 +23,7 @@ Use this when the user wants an agent to set up and analyse NAMD3 biomolecular M
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -33,9 +33,9 @@ The tool is placed in `~/.cache/materials-skills/namd-agent`; set `MATERIALS_SKI
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- NAMD3 is a separate download from the official NAMD distribution; set `NAMD3_BIN` to its path as the README describes. Some steps need network access (RCSB PDB, SwissParam).
+- NAMD3, from the official NAMD distribution; set `NAMD3_BIN` to its path as the README describes. Some steps need network access (RCSB PDB, SwissParam).
 
 ## Setup
 

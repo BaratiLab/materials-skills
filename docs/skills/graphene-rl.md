@@ -23,7 +23,7 @@ Use this when the user wants nanopore designs for desalination from the publishe
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -33,9 +33,9 @@ The tool is placed in `~/.cache/materials-skills/graphene-rl`; set `MATERIALS_SK
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- The README's clone URL (`yuyangw/Graphene-RL-DQN`) no longer exists and its `env.yml` is not in the repository; `requirements.txt` is. The script above fetches the lab repository.
+- The README's clone URL (`yuyangw/Graphene-RL-DQN`) no longer exists and its `env.yml` is not in the repository; `requirements.txt` is.
 
 ## Setup
 

@@ -20,7 +20,7 @@ Use this when the user wants a pretrained language model on crystals with interp
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/matinformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/matinformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

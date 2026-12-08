@@ -20,19 +20,13 @@ Use this when the user wants the multimodal text and graph adsorption-energy mod
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 9.4 GB): oc20_cif_train.pkl.gz (299 MB); oc20dense_full.pkl (7 MB); oc20dense_cif_train.pkl.gz (14 MB); oc20_cif_val.pkl.gz (223 MB); checkpoint.zip (3037 MB); oc20dense_test_gnoc.pkl (2 MB); and 8 more files. Source: figshare (doi 10.6084/m9.figshare.27208356.v2).
 
 ```bash
 sh scripts/setup.sh
 ```
 
 Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
-
-## Also needed
-
-The script does not fetch these:
-
-- The data and checkpoints are on [figshare](https://doi.org/10.6084/m9.figshare.27208356.v2) and are not downloaded by the script. The record lists several large files (a 3.0 GB `checkpoint.zip`, a 2.4 GB `ckpt.pt` and datasets of up to 3 GB each). Download what your task needs, place it as the README describes and update the paths in the YAML files.
 
 ## Setup
 

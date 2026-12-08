@@ -21,7 +21,7 @@ Use this when the user wants an agent to retrieve bulk structures, cut facets an
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 21 MB of files) into `~/.cache/materials-skills/catalyst-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 21 MB of files) into `~/.cache/materials-skills/catalyst-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -31,9 +31,9 @@ Run the setup and usage commands below from that directory. If a command below c
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- The Perplexity server needs a `PERPLEXITY_API_KEY`. `energy_evaluation_server` uses the bundled `fairchem`; see its README for model weights.
+- `PERPLEXITY_API_KEY` for the Perplexity server. `energy_evaluation_server` uses the bundled `fairchem`; see its README for model weights.
 
 ## Setup
 

@@ -20,7 +20,7 @@ Use this when the user wants to generate MOFs with a targeted property.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 627 MB of files) into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also downloads the pretrained MOFGPT model (382 MB, from Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)); add `--no-weights` to skip the download.
+Run the script in this skill's folder. It clones the authors' repository (about 627 MB of files) into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained MOFGPT model (382 MB, Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh

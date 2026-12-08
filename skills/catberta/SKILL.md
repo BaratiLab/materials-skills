@@ -20,7 +20,7 @@ Use this when the user wants adsorption-energy predictions or text embeddings fo
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/catberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/catberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -30,9 +30,10 @@ Run the setup and usage commands below from that directory. If a command below c
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- Model checkpoints are not in the repository: the README says to ask the authors for them. The full dataset is on [Google Drive](https://drive.google.com/drive/folders/1puiJ9FbLEA3QIHmZromecEndlemag9hg?usp=sharing); a sample is in `data/`.
+- Checkpoints: the README says to ask the authors for them.
+- Full dataset: a [Google Drive folder](https://drive.google.com/drive/folders/1puiJ9FbLEA3QIHmZromecEndlemag9hg?usp=sharing), which cannot be fetched with a plain download; a sample is in `data/`.
 
 ## Setup
 

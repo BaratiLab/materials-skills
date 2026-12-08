@@ -1,12 +1,27 @@
 #!/bin/sh
-# Fetches the published tool for this skill at the commit the skill was written against.
-# It downloads the authors' repository and any model the README points to. It installs nothing and runs nothing from it.
+# Fetches the published tool for this skill at the commit the skill was written against,
+# plus the public model files and data the tool's README points to. It installs no packages
+# and runs nothing from the tool.
+#
+# Options:
+#   --no-weights   skip the model downloads
+#   --with-data    also download the datasets (can be large)
 set -eu
 
 NAME="matinformer"
 REPO_URL="https://github.com/hongshuh/MatInFormer.git"
 COMMIT="8c4a7f588b6c0482326f79648f22c2758ea7c838"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
+
+WEIGHTS=1
+DATA=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-weights) WEIGHTS=0 ;;
+    --with-data) DATA=1 ;;
+    *) echo "unknown option: $arg (use --no-weights or --with-data)" >&2; exit 2 ;;
+  esac
+done
 
 command -v git >/dev/null 2>&1 || { echo "git is required" >&2; exit 1; }
 

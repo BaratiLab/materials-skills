@@ -40,7 +40,7 @@ npx skills add BaratiLab/materials-skills --list
 
 1. **Install** the skills you need (see above).
 2. **Ask** for the task in plain language, for example: *"Set up TransPolymer and fine-tune it on my polymer CSV."*
-3. **The agent** reads the matching skill and runs its `scripts/setup.sh`, which downloads the authors' repository at a pinned commit. It then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
+3. **The agent** reads the matching skill and runs its `scripts/setup.sh`, which downloads the authors' repository at a pinned commit, along with the public model files its README points to. It then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
 4. **You** check the tool's output against the paper and your own data before relying on it.
 
 ## Skills
@@ -113,13 +113,16 @@ npx skills add BaratiLab/materials-skills --list
 
 ## Requirements
 
-Installing a skill requires only the installer. Each tool has its own requirements, listed on its skill page. Common ones:
+**To run a skill's setup script:** `git` and `curl`; `unzip` for the skills that download zip files; `git-lfs` for `transpolymer`. The script installs nothing else.
 
-- Python environments pinned by the tool (conda or uv), often an older Python or PyTorch than your default.
+**Options:** `sh scripts/setup.sh --no-weights` skips the model downloads. `--with-data` also downloads the datasets that the README points to (`gamd`, `gpt-molberta`, `molclr` and `multi-view`; `multi-view` is about 9.4 GB). Each skill page states what is downloaded and how large it is.
+
+**What each tool needs** is on its skill page:
+
+- Its Python environment (conda or uv), often an older Python or PyTorch than your default.
 - A GPU for training and for several agents.
-- Accounts or licenses for particular tools: Thermo-Calc for `alloy-evaluation-agents`; OpenAI and Materials Project API keys for `matsci-llm-agents`.
-- Disk space for the downloaded repository: most are small, a few are large (`moformer` is about 740 MB).
-- Checkpoints or datasets that the README says are downloaded separately or available on request (for example `catberta`).
+- Accounts, licenses or keys: Thermo-Calc for `alloy-evaluation-agents`; OpenAI and Materials Project keys for `matsci-llm-agents`; an OpenAI key for `gpt-molberta`; a Perplexity key for `catalyst-agent`; NAMD3 for `namd-agent`.
+- Files the authors share only on request or outside plain downloads: `catberta` checkpoints and its full dataset; the fine-tuning datasets of `denoise-pretrain-potential`.
 
 ## Repository layout
 

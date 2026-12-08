@@ -23,7 +23,7 @@ Use this when the user wants polymer property predictions from SMILES with a pub
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
 
 ```bash
 sh scripts/setup.sh

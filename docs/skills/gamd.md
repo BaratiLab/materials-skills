@@ -23,19 +23,13 @@ Use this when the user wants a learned graph-network force model for MD.
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
 ```
 
 The tool is placed in `~/.cache/materials-skills/gamd`; set `MATERIALS_SKILLS_HOME` to use another folder.
-
-## Also needed
-
-The script does not fetch these:
-
-- Pretrained checkpoints are in the repository (`code/`). The generated and processed training data are on Google Drive and Zenodo; the links are in the README.
 
 ## Setup
 

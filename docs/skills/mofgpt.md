@@ -22,7 +22,7 @@ Use this when the user wants to generate MOFs with a targeted property.
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. It also downloads the pretrained MOFGPT model (382 MB, from Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip the download.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. By default it also downloads the pretrained MOFGPT model (382 MB, Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh

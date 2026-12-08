@@ -23,7 +23,7 @@ Use this when the user has Thermo-Calc and wants an agent workflow for alloy eva
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -33,9 +33,9 @@ The tool is placed in `~/.cache/materials-skills/alloy-evaluation-agents`; set `
 
 ## Also needed
 
-The script does not fetch these:
+The script does not fetch these. You provide them:
 
-- Requires Thermo-Calc 2025B with TC-Python, which is licensed software and is not downloaded.
+- Thermo-Calc 2025B with TC-Python, which is licensed software.
 
 ## Setup
 
