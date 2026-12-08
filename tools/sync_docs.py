@@ -133,6 +133,12 @@ def build():
     for s in skills:
         if not (ROOT / "skills" / s["name"] / "scripts" / "setup.sh").is_file():
             raise SystemExit(f"skills/{s['name']}/scripts/setup.sh is missing")
+    names = {s["name"] for s in skills}
+    for path in (ROOT / "docs" / "workflows.md", ROOT / "README.md"):
+        if path.is_file():
+            for ref in re.findall(r"(?<![\w-])skills/([a-z0-9-]+)(?:\.html|/SKILL\.md)", path.read_text()):
+                if ref not in names:
+                    raise SystemExit(f"{path.relative_to(ROOT)} links to a skill that does not exist: {ref}")
     out = {}
     for s in skills:
         out[ROOT / "docs" / "skills" / f"{s['name']}.md"] = page(s)

@@ -2,12 +2,13 @@
 
 <p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning reading list, then a tour of the skills"></a></p>
 
-<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the video (2:15)</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
+<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the video (2:26)</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
 
 <p align="center">
 <a href="https://baratilab.github.io/materials-skills/">Documentation</a> &middot;
 <a href="#install">Install</a> &middot;
 <a href="#skills">Skills</a> &middot;
+<a href="#workflows">Workflows</a> &middot;
 <a href="docs/video.md">Video</a> &middot;
 <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -113,6 +114,19 @@ npx skills add BaratiLab/materials-skills --list
 | [`graphene-rl`](skills/graphene-rl/SKILL.md) | Reinforcement-learning design of graphene nanopores for desalination | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) | [npj 2D Mater. Appl. 2021](https://doi.org/10.1038/s41699-021-00246-9) |
 
 <!-- skills-table:end -->
+
+## Workflows
+
+Tasks that chain several skills. The [Workflows page](https://baratilab.github.io/materials-skills/workflows.html) gives the steps, what the agent carries between tools, and a prompt for each.
+
+| Task | Skills |
+|---|---|
+| Design a MOF for a target property | [`mofgpt`](skills/mofgpt/SKILL.md) &rarr; [`moformer`](skills/moformer/SKILL.md) |
+| From polymer property prediction to simulation | [`transpolymer`](skills/transpolymer/SKILL.md) &rarr; [`polymer-agent`](skills/polymer-agent/SKILL.md) &rarr; [`polyjarvis`](skills/polyjarvis/SKILL.md) |
+| Find and score adsorption configurations on a catalyst | [`catalyst-agent`](skills/catalyst-agent/SKILL.md) &rarr; [`adsorb-agent`](skills/adsorb-agent/SKILL.md) &rarr; [`catberta`](skills/catberta/SKILL.md) &rarr; [`multi-view`](skills/multi-view/SKILL.md) |
+| From papers to alloy evaluation | [`material-database-agent`](skills/material-database-agent/SKILL.md) &rarr; [`alloybert`](skills/alloybert/SKILL.md) &rarr; [`meltpoolnet`](skills/meltpoolnet/SKILL.md) &rarr; [`alloy-evaluation-agents`](skills/alloy-evaluation-agents/SKILL.md) |
+| Train on few labels with self-supervised pretraining | [`auglichem`](skills/auglichem/SKILL.md) &rarr; [`crystal-twins`](skills/crystal-twins/SKILL.md) &rarr; [`molclr`](skills/molclr/SKILL.md) |
+
 ## Requirements
 
 **To run a skill's setup script:** `git` and `curl`; `unzip` for the skills that download zip files; `git-lfs` for `transpolymer`. The script installs nothing else.
