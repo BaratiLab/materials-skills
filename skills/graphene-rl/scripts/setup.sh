@@ -4,7 +4,7 @@
 set -eu
 
 NAME="graphene-rl"
-REPO_URL="https://github.com/zcao0420/Graphene-RL.git"
+REPO_URL="https://github.com/BaratiLab/Graphene-RL.git"
 COMMIT="2e134d1a8c8c8d1cd909f1011e1eae1928ae6648"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
 

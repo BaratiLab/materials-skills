@@ -30,6 +30,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/polymer-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- The README's install also clones `Vani-Nigam07/Polymer-Agent1` and `Polymer-Agent2` and a `BARATI-LAB/polyagent` repository that does not exist under that name, and its `pip install -e` paths do not match the cloned folder names. Follow the README, adjusting the paths, or ask the authors.
+
 ## Setup
 
 It depends on two local polymer libraries installed in editable mode, then uv:

@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/denoise-pretrain-potential`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- Pretrained checkpoints are in the repository (`ckpt/`). The fine-tuning datasets (ANI-1, ANI-1x, SPICE and others) are downloaded from the links in the README.
+
 ## Setup
 
 ```bash

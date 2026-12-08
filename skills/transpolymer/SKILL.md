@@ -21,7 +21,7 @@ Use this when the user wants polymer property predictions from SMILES with a pub
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
 
 ```bash
 sh scripts/setup.sh

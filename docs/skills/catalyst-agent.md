@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/catalyst-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- The Perplexity server needs a `PERPLEXITY_API_KEY`. `energy_evaluation_server` uses the bundled `fairchem`; see its README for model weights.
+
 ## Setup
 
 Python 3.10+ and uv. Install per server directory:

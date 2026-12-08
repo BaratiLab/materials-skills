@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/namd-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- NAMD3 is a separate download from the official NAMD distribution; set `NAMD3_BIN` to its path as the README describes. Some steps need network access (RCSB PDB, SwissParam).
+
 ## Setup
 
 ```bash

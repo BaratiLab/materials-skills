@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/alloy-evaluation-agents`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- Requires Thermo-Calc 2025B with TC-Python, which is licensed software and is not downloaded.
+
 ## Setup
 
 Requires Thermo-Calc 2025B with TC-Python (set `TC25B_HOME`, `LSHOST`, `JAVA_HOME`) and uv:

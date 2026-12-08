@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning reading list, then a tour of the skills"></a></p>
 
-<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the 2-minute video</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
+<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the video (2:15)</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
 
 <p align="center">
 <a href="https://baratilab.github.io/materials-skills/">Documentation</a> &middot;
@@ -109,7 +109,7 @@ npx skills add BaratiLab/materials-skills --list
 | Skill | Use it for | Tool | Paper |
 |---|---|---|---|
 | [`ionnet`](skills/ionnet/SKILL.md) | Predicted ion concentration profiles under nanoconfinement. | [zcao0420/IonNet](https://github.com/zcao0420/IonNet) | [link](https://arxiv.org/abs/2304.04896) |
-| [`graphene-rl`](skills/graphene-rl/SKILL.md) | Nanopore designs for desalination from the published agent. | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) | [link](https://doi.org/10.1038/s41699-021-00246-9) |
+| [`graphene-rl`](skills/graphene-rl/SKILL.md) | Nanopore designs for desalination from the published agent. | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) | [link](https://doi.org/10.1038/s41699-021-00246-9) |
 
 ## Requirements
 

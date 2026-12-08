@@ -71,5 +71,5 @@ Skills grouped by task. Each row links to the skill's page.
 | Skill | Use it for | Tool | Paper |
 |---|---|---|---|
 | [`ionnet`](skills/ionnet.html) | Predicted ion concentration profiles under nanoconfinement. | [zcao0420/IonNet](https://github.com/zcao0420/IonNet) | [link](https://arxiv.org/abs/2304.04896) |
-| [`graphene-rl`](skills/graphene-rl.html) | Nanopore designs for desalination from the published agent. | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) | [link](https://doi.org/10.1038/s41699-021-00246-9) |
+| [`graphene-rl`](skills/graphene-rl.html) | Nanopore designs for desalination from the published agent. | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) | [link](https://doi.org/10.1038/s41699-021-00246-9) |
 

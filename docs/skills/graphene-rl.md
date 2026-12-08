@@ -10,7 +10,7 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 
 | Field | Value |
 |---|---|
-| Code | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) |
+| Code | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) |
 | Pinned commit | `2e134d1a8c8c` on `main` |
 | License | MIT |
 | Paper | [Efficient water desalination with graphene nanopores obtained using artificial intelligence, npj 2D Mater. Appl. (2021)](https://doi.org/10.1038/s41699-021-00246-9) |
@@ -31,15 +31,19 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/graphene-rl`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- The README's clone URL (`yuyangw/Graphene-RL-DQN`) no longer exists and its `env.yml` is not in the repository; `requirements.txt` is. The script above fetches the lab repository.
+
 ## Setup
 
 ```bash
-git clone https://github.com/yuyangw/Graphene-RL-DQN.git
-cd Graphene-RL-DQN
 conda env create --name graphene-rl --file env.yml
 conda activate graphene-rl
 ```
-The clone URL is as printed in the README; the repository is also at BaratiLab/Graphene-RL.
+The README names `env.yml`, which is not in the repository; `requirements.txt` is.
 
 ## Usage
 
@@ -50,4 +54,4 @@ python main.py   # train the design agent
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/Graphene-RL#readme) if it differs. Skill source: [`skills/graphene-rl/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/graphene-rl/SKILL.md).
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Graphene-RL#readme) if it differs. Skill source: [`skills/graphene-rl/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/graphene-rl/SKILL.md).

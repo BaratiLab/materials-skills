@@ -20,13 +20,19 @@ Use this when the user wants an agent that optimises polymers towards property t
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+Run the script in this skill's folder. It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
 
 ```bash
 sh scripts/setup.sh
 ```
 
 Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
+
+## Also needed
+
+The script does not fetch these:
+
+- The README's install also clones `Vani-Nigam07/Polymer-Agent1` and `Polymer-Agent2` and a `BARATI-LAB/polyagent` repository that does not exist under that name, and its `pip install -e` paths do not match the cloned folder names. Follow the README, adjusting the paths, or ask the authors.
 
 ## Setup
 

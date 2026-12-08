@@ -30,6 +30,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/multi-view`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- The data and checkpoints are on [figshare](https://doi.org/10.6084/m9.figshare.27208356.v2) and are not downloaded by the script. The record lists several large files (a 3.0 GB `checkpoint.zip`, a 2.4 GB `ckpt.pt` and datasets of up to 3 GB each). Download what your task needs, place it as the README describes and update the paths in the YAML files.
+
 ## Setup
 
 Python 3.8 recommended (3.6 or above) with `torch==2.5.1`, `transformers==4.47.1`, `tokenizers==0.21.0`, `pandas==2.2.3`, `pydantic==2.10.3`, `tqdm` and `wandb`. Download the data (Equiformer embeddings and CatBERTa text strings) and checkpoints from the figshare link in the README, then set the paths in the YAML files. Preprocessing steps are in `data/README.md`.

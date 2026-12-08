@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/gpt-molberta`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- The pretrained RoBERTa and BERT models and the datasets are on Google Drive; the links are in the README. Descriptions are generated with an OpenAI account and a GPT API key saved as a text file, as the README describes.
+
 ## Setup
 
 ```bash

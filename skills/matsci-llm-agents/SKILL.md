@@ -21,13 +21,19 @@ Use this when the user wants an LLM agent that coordinates materials databases a
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also downloads the CrystaLLM v1 small model (285 MB, from Zenodo (record 10642388)); add `--no-weights` to skip the download.
+Run the script in this skill's folder. It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also downloads the CrystaLLM v1 small model (285 MB, from Zenodo (record 10642388)); add `--no-weights` to skip the download.
 
 ```bash
 sh scripts/setup.sh
 ```
 
 Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
+
+## Also needed
+
+The script does not fetch these:
+
+- An OpenAI API key (and a Materials Project API key) go in a `.env` file as the README describes.
 
 ## Setup
 

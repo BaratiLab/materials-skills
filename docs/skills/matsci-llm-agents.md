@@ -31,6 +31,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/matsci-llm-agents`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- An OpenAI API key (and a Materials Project API key) go in a `.env` file as the README describes.
+
 ## Setup
 
 Needs `OPENAI_API` and `MP_API` keys in the environment.

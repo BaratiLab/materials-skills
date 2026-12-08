@@ -30,6 +30,12 @@ sh scripts/setup.sh
 
 The tool is placed in `~/.cache/materials-skills/catberta`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
+## Also needed
+
+The script does not fetch these:
+
+- Model checkpoints are not in the repository: the README says to ask the authors for them. The full dataset is on [Google Drive](https://drive.google.com/drive/folders/1puiJ9FbLEA3QIHmZromecEndlemag9hg?usp=sharing); a sample is in `data/`.
+
 ## Setup
 
 Python 3.8, PyTorch 1.11, transformers 4.29 (see the README for the full list).
