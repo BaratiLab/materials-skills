@@ -18,7 +18,7 @@ Use this when the user wants the multimodal text and graph adsorption-energy mod
 
 ## Setup (from the repository README)
 
-The README's prerequisites section is marked as under construction. The training data (Equiformer embeddings and CatBERTa text strings) and checkpoints are linked from the README.
+Python 3.8 recommended (3.6 or above) with `torch==2.5.1`, `transformers==4.47.1`, `tokenizers==0.21.0`, `pandas==2.2.3`, `pydantic==2.10.3`, `tqdm` and `wandb`. Download the data (Equiformer embeddings and CatBERTa text strings) and checkpoints from the figshare link in the README, then set the paths in the YAML files. Preprocessing steps are in `data/README.md`.
 
 ## Run
 
@@ -29,6 +29,10 @@ python regress_predict.py --data_path <PATH_TO_DATA> --pt_ckpt_dir_path <PATH_TO
 ```
 
 Analysis scripts in `analysis/`: `parity_plot.py`, `get_section_attention.py`, `get_text_embedding.py`.
+
+## Caveats
+
+- The README marks its Prerequisites section as under construction; the package pins above are the ones it lists.
 
 ## Agent guidance
 

@@ -23,8 +23,8 @@ Needs `OPENAI_API` and `MP_API` keys in the environment.
 ```bash
 conda create -n matllm python=3.10
 conda activate matllm
-git clone https://github.com/cakshat/Multi-Agent-LLM-Framework-MatSci.git
-cd Multi-Agent-LLM-Framework-MatSci
+git clone https://github.com/cakshat/MatSci-LLM-Agents.git
+cd MatSci-LLM-Agents
 pip install -r requirements.txt
 ```
 
@@ -36,11 +36,9 @@ mat_sci_agent = MatSciAgent()
 mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2. List your results.")
 ```
 
-The clone URL is as printed in the README; the repository is listed on GitHub as cakshat/MatSci-LLM-Agents.
-
 ## Caveats
 
-- The README says the framework uses GPT-3.5-turbo.
+- The README says the framework uses GPT-3.5-turbo. Its clone URL (`Multi-Agent-LLM-Framework-MatSci`) is the repository's former name and redirects here.
 
 ## Agent guidance
 
