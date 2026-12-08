@@ -11,7 +11,7 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 | Field | Value |
 |---|---|
 | Code | [cakshat/MatSci-LLM-Agents](https://github.com/cakshat/MatSci-LLM-Agents) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Modular large language model agents for multi-task computational materials science, Commun. Mater. (2026)](https://doi.org/10.1038/s43246-025-00994-x) |
 | Group | Data and literature |
 | README read | 2026-12-08 |

@@ -10,7 +10,7 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 ## Source
 
 - Code: <https://github.com/RishikeshMagar/Crystal-Twins>
-- Licence: MIT
+- License: MIT
 - Paper: [Magar, Wang, Barati Farimani, Crystal Twins: self-supervised learning for crystalline material property prediction, npj Comput. Mater. (2022)](https://doi.org/10.1038/s41524-022-00921-5)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -35,5 +35,5 @@ For your own dataset the README requires an `id_prop.csv` in the dataset folder.
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

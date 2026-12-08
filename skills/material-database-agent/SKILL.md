@@ -10,7 +10,7 @@ Extracts materials measurements from research articles and figures: a PDF conver
 ## Source
 
 - Code: <https://github.com/BaratiLab/Material-Database-Agent>
-- Licence: MIT
+- License: MIT
 - Paper: [Material Database Agent: a multimodal agentic framework for scientific literature mining, arXiv (2026)](https://doi.org/10.48550/arxiv.2605.04278)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -33,5 +33,5 @@ For new papers, follow `docs/extraction.md` to configure the Marker MCP server a
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

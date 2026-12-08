@@ -15,7 +15,7 @@
 
 # Materials Skills
 
-Materials Skills is a set of 26 [Agent Skills](https://skills.sh) that guide an AI agent through installing and running tools published by the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University and its collaborators. Each skill is a `SKILL.md` that names the tool's repository, paper and licence, and gives the setup and run steps from that repository's README.
+Materials Skills is a set of 26 [Agent Skills](https://skills.sh) that guide an AI agent through installing and running tools published by the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University and its collaborators. Each skill is a `SKILL.md` that names the tool's repository, paper and license, and gives the setup and run steps from that repository's README.
 
 ## Install
 
@@ -40,7 +40,7 @@ npx skills add BaratiLab/materials-skills --list
 
 1. **Install** the skills you need (see above).
 2. **Ask** for the task in plain language, for example: *"Set up TransPolymer and fine-tune it on my polymer CSV."*
-3. **The agent** reads the matching skill, then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, licence, checkpoints), it is instructed to say so and give you the commands.
+3. **The agent** reads the matching skill, then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
 4. **You** check the tool's output against the paper and your own data before relying on it.
 
 ## Skills
@@ -117,7 +117,7 @@ Installing a skill requires only the installer. Each tool has its own requiremen
 
 - Python environments pinned by the tool (conda or uv), often an older Python or PyTorch than your default.
 - A GPU for training and for several agents.
-- Accounts or licences for particular tools: Thermo-Calc for `alloy-evaluation-agents`; OpenAI and Materials Project API keys for `matsci-llm-agents`.
+- Accounts or licenses for particular tools: Thermo-Calc for `alloy-evaluation-agents`; OpenAI and Materials Project API keys for `matsci-llm-agents`.
 - Checkpoints or datasets that the README says are downloaded separately or available on request (for example `catberta`).
 
 ## Repository layout
@@ -144,6 +144,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Cite the paper of each tool you use; its skill page links it. This repository only points to them.
 
-## Licence
+## License
 
-MIT, for the skill pages in this repository. Each tool keeps its own licence; see its repository.
+MIT, for the skill pages in this repository. Each tool keeps its own license; see its repository.

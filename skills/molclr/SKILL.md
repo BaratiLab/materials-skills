@@ -10,7 +10,7 @@ Molecular contrastive learning of representations with graph neural networks: pr
 ## Source
 
 - Code: <https://github.com/yuyangw/MolCLR>
-- Licence: MIT
+- License: MIT
 - Paper: [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -47,5 +47,5 @@ A pretrained checkpoint is in `ckpt/`.
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

@@ -12,7 +12,7 @@ One or two sentences on what the tool does, taken from its README.
 ## Source
 
 - Code: <https://github.com/OWNER/REPO>
-- Licence: as GitHub reports it (omit the line if none is declared)
+- License: as GitHub reports it (omit the line if none is declared)
 - Paper: [Authors, venue, year](https://doi.org/...)
 - README read: YYYY-MM-DD. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -22,7 +22,7 @@ Use this when the user wants <task>.
 
 ## Setup
 
-Copy the install commands from the README exactly. Note Python, CUDA and licence requirements.
+Copy the install commands from the README exactly. Note Python, CUDA and license requirements.
 
 ## Usage
 
@@ -35,5 +35,5 @@ Copy the run commands from the README exactly, with a line on what each produces
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

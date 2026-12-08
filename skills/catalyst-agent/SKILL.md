@@ -10,7 +10,7 @@ LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resourc
 ## Source
 
 - Code: <https://github.com/BaratiLab/Catalyst_agent>
-- Licence: MIT
+- License: MIT
 - Paper: [Chandrasekhar, Ock, Barati Farimani, arXiv:2603.01311](https://arxiv.org/abs/2603.01311)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -42,5 +42,5 @@ Servers are `cif_file_resource_server`, `structure_retrieval_server`, `structure
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

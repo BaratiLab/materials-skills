@@ -11,7 +11,7 @@ Text-based molecular property prediction: molecules are described in text (atom 
 | Field | Value |
 |---|---|
 | Code | [Suryanarayanan-Balaji/GPT-MolBERTa](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [GPT-MolBERTa: GPT molecular features language model for molecular property prediction, arXiv (2023)](https://doi.org/10.48550/arxiv.2310.03030) |
 | Group | Crystals and molecules |
 | README read | 2026-12-08 |

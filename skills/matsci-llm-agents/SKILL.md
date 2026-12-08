@@ -10,7 +10,7 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 ## Source
 
 - Code: <https://github.com/cakshat/MatSci-LLM-Agents>
-- Licence: MIT
+- License: MIT
 - Paper: [Modular large language model agents for multi-task computational materials science, Commun. Mater. (2026)](https://doi.org/10.1038/s43246-025-00994-x)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -44,5 +44,5 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

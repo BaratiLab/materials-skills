@@ -11,7 +11,7 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Agentic additive manufacturing alloy evaluation, Additive Manufacturing Letters (2026)](https://doi.org/10.1016/j.addlet.2026.100355) |
 | Group | Alloys and additive manufacturing |
 | README read | 2026-12-08 |
@@ -37,7 +37,7 @@ uv run main.py <client>
 
 ## Limitations
 
-- Needs a Thermo-Calc licence.
+- Needs a Thermo-Calc license.
 
 ---
 

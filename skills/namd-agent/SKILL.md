@@ -10,7 +10,7 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 ## Source
 
 - Code: <https://github.com/BaratiLab/NAMD_AGENT>
-- Licence: MIT
+- License: MIT
 - Paper: [Automating MD simulations for proteins using large language models: NAMD-agent, Digital Discovery (2026)](https://doi.org/10.1039/d6dd00535g)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -40,5 +40,5 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

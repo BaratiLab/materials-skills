@@ -11,7 +11,7 @@ LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resourc
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Catalyst_agent](https://github.com/BaratiLab/Catalyst_agent) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Chandrasekhar, Ock, Barati Farimani, arXiv:2603.01311](https://arxiv.org/abs/2603.01311) |
 | Group | Catalysis |
 | README read | 2026-12-08 |

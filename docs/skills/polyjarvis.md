@@ -11,7 +11,7 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 | Field | Value |
 |---|---|
 | Code | [arz-2/PolyJarvis](https://github.com/arz-2/PolyJarvis) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Zhao, Chandrasekhar, Barati Farimani, arXiv:2604.02537](https://arxiv.org/abs/2604.02537) |
 | Group | Polymers |
 | README read | 2026-12-08 |

@@ -11,7 +11,7 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/GAMD](https://github.com/BaratiLab/GAMD) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Li, Meidani, Yadav, Barati Farimani, arXiv:2112.03383](https://arxiv.org/abs/2112.03383) |
 | Group | Simulation |
 | README read | 2026-12-08 |

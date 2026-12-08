@@ -10,7 +10,7 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 ## Source
 
 - Code: <https://github.com/ChangwenXu98/TransPolymer>
-- Licence: MIT
+- License: MIT
 - Paper: [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -37,5 +37,5 @@ Pretraining and fine-tuning commands and the config files are in the README.
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

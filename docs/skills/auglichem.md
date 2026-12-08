@@ -11,7 +11,7 @@ Augmentation library for crystalline and molecular systems. It also downloads th
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/AugLiChem](https://github.com/BaratiLab/AugLiChem) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84) |
 | Group | Crystals and molecules |
 | README read | 2026-12-08 |

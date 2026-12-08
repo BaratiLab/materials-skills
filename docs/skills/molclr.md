@@ -11,7 +11,7 @@ Molecular contrastive learning of representations with graph neural networks: pr
 | Field | Value |
 |---|---|
 | Code | [yuyangw/MolCLR](https://github.com/yuyangw/MolCLR) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x) |
 | Group | Crystals and molecules |
 | README read | 2026-12-08 |

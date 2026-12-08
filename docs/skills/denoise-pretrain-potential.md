@@ -11,7 +11,7 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 | Field | Value |
 |---|---|
 | Code | [yuyangw/Denoise-Pretrain-ML-Potential](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289) |
 | Group | Simulation |
 | README read | 2026-12-08 |

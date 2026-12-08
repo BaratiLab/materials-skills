@@ -10,7 +10,7 @@ Augmentation library for crystalline and molecular systems. It also downloads th
 ## Source
 
 - Code: <https://github.com/BaratiLab/AugLiChem>
-- Licence: MIT
+- License: MIT
 - Paper: [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -34,5 +34,5 @@ Usage and the augmentation list are in the library documentation: https://barati
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

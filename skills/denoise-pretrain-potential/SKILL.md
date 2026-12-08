@@ -10,7 +10,7 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 ## Source
 
 - Code: <https://github.com/yuyangw/Denoise-Pretrain-ML-Potential>
-- Licence: MIT
+- License: MIT
 - Paper: [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -44,5 +44,5 @@ Pre-trained `model.pth` checkpoints and configs are in the `ckpt` folder.
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

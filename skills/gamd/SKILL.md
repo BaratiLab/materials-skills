@@ -10,7 +10,7 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 ## Source
 
 - Code: <https://github.com/BaratiLab/GAMD>
-- Licence: MIT
+- License: MIT
 - Paper: [Li, Meidani, Yadav, Barati Farimani, arXiv:2112.03383](https://arxiv.org/abs/2112.03383)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -34,5 +34,5 @@ The generated data and processed DFT data can be downloaded from the links in th
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

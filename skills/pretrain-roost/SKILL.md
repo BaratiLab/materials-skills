@@ -10,7 +10,7 @@ Self-supervised pretraining for the composition-based Roost model, with Matbench
 ## Source
 
 - Code: <https://github.com/hongshuh/PretrainRoost>
-- Licence: MIT
+- License: MIT
 - Paper: [Huang, Magar, Barati Farimani, Pretraining strategies for structure agnostic material property prediction, J. Chem. Inf. Model. (2024)](https://doi.org/10.1021/acs.jcim.3c00919)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -40,5 +40,5 @@ Configs are `config.yaml` and `config_ssl.yaml`; element embeddings are in `el-e
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

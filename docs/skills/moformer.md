@@ -11,7 +11,7 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 | Field | Value |
 |---|---|
 | Code | [zcao0420/MOFormer](https://github.com/zcao0420/MOFormer) |
-| Licence | Apache-2.0 |
+| License | Apache-2.0 |
 | Paper | [Cao, Magar, Wang, Barati Farimani, JACS 145, 2958 (2023)](https://doi.org/10.1021/jacs.2c11420) |
 | Group | Porous materials |
 | README read | 2026-12-08 |

@@ -10,7 +10,7 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 ## Source
 
 - Code: <https://github.com/zcao0420/MOFormer>
-- Licence: Apache-2.0
+- License: Apache-2.0
 - Paper: [Cao, Magar, Wang, Barati Farimani, JACS 145, 2958 (2023)](https://doi.org/10.1021/jacs.2c11420)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -45,5 +45,5 @@ Benchmark datasets are in `benchmark_datasets/` and a pre-trained model is in `c
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

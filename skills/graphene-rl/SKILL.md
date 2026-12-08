@@ -10,7 +10,7 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 ## Source
 
 - Code: <https://github.com/zcao0420/Graphene-RL>
-- Licence: MIT
+- License: MIT
 - Paper: [Efficient water desalination with graphene nanopores obtained using artificial intelligence, npj 2D Mater. Appl. (2021)](https://doi.org/10.1038/s41699-021-00246-9)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -38,5 +38,5 @@ python main.py   # train the design agent
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

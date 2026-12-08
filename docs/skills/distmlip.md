@@ -11,7 +11,7 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 | Field | Value |
 |---|---|
 | Code | [AegisIK/DistMLIP](https://github.com/AegisIK/DistMLIP) |
-| Licence | Apache-2.0 |
+| License | Apache-2.0 |
 | Paper | [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023) |
 | Group | Simulation |
 | README read | 2026-12-08 |

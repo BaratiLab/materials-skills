@@ -10,7 +10,7 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 ## Source
 
 - Code: <https://github.com/AegisIK/DistMLIP>
-- Licence: Apache-2.0
+- License: Apache-2.0
 - Paper: [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -40,5 +40,5 @@ Load an existing model with `from_existing` as the README describes. The README 
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

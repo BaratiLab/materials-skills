@@ -11,7 +11,7 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 | Field | Value |
 |---|---|
 | Code | [ChangwenXu98/TransPolymer](https://github.com/ChangwenXu98/TransPolymer) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307) |
 | Group | Polymers |
 | README read | 2026-12-08 |

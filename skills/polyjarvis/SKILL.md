@@ -10,7 +10,7 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 ## Source
 
 - Code: <https://github.com/arz-2/PolyJarvis>
-- Licence: MIT
+- License: MIT
 - Paper: [Zhao, Chandrasekhar, Barati Farimani, arXiv:2604.02537](https://arxiv.org/abs/2604.02537)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
@@ -38,5 +38,5 @@ Real runs need EMC, LAMMPS and RadonPy and a GPU workstation. `orchestration/scr
 ## Instructions for the agent
 
 - Use the published tool as described in its README; the README takes precedence over this page.
-- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

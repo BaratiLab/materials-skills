@@ -11,7 +11,7 @@ Self-supervised pretraining for the composition-based Roost model, with Matbench
 | Field | Value |
 |---|---|
 | Code | [hongshuh/PretrainRoost](https://github.com/hongshuh/PretrainRoost) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [Huang, Magar, Barati Farimani, Pretraining strategies for structure agnostic material property prediction, J. Chem. Inf. Model. (2024)](https://doi.org/10.1021/acs.jcim.3c00919) |
 | Group | Crystals and molecules |
 | README read | 2026-12-08 |

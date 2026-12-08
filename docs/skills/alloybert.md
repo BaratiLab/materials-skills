@@ -11,7 +11,7 @@ Transformer encoder that predicts alloy properties, such as elastic modulus and 
 | Field | Value |
 |---|---|
 | Code | [cakshat/AlloyBERT](https://github.com/cakshat/AlloyBERT) |
-| Licence | MIT |
+| License | MIT |
 | Paper | [AlloyBERT: alloy property prediction with large language models, Comput. Mater. Sci. (2024)](https://doi.org/10.1016/j.commatsci.2024.113256) |
 | Group | Alloys and additive manufacturing |
 | README read | 2026-12-08 |
