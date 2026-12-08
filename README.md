@@ -4,6 +4,7 @@
 <a href="https://baratilab.github.io/materials-skills/">Documentation</a> &middot;
 <a href="#install">Install</a> &middot;
 <a href="#skills">Skills</a> &middot;
+<a href="docs/video.md">Video</a> &middot;
 <a href="https://baratilab.github.io/materials-skills/use-cases.html">Which skill do I need?</a> &middot;
 <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -45,6 +46,8 @@ npx skills add BaratiLab/materials-skills --list
 2. **Ask** for the task in plain language, for example: *"Set up TransPolymer and fine-tune it on my polymer CSV."*
 3. **The agent** reads the matching skill, then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, licence, checkpoints), it is instructed to say so and give you the commands.
 4. **You** check the tool's output against the paper and your own data before relying on it.
+
+A 78-second overview video is at [docs/media/ms_overview.mp4](docs/media/ms_overview.mp4); it lists the skill groups and the tool behind each skill, and shows no results.
 
 ## Skills
 
