@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning reading list, then a tour of the skills"></a></p>
 
-<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the 2-minute video</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. An illustrated scenario, then a tour of the skills and the tool behind each. It shows no results.</sub></p>
+<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the 2-minute video</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
 
 <p align="center">
 <a href="https://baratilab.github.io/materials-skills/">Documentation</a> &middot;
