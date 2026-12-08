@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 26 Agent Skills for published materials tools" width="100%"></p>
 
-<p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a reading list of six papers, then a tour of the skills"></a></p>
+<p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning reading list, then a tour of the skills"></a></p>
 
 <p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the 2-minute video</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. An illustrated scenario, then a tour of the skills and the tool behind each. It shows no results.</sub></p>
 
