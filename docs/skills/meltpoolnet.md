@@ -11,6 +11,7 @@ Datasets and code for melt pool geometry, mode and defect prediction in metal ad
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/MeltpoolNet](https://github.com/BaratiLab/MeltpoolNet) |
+| Pinned commit | `6d68e2acaad8` on `main` |
 | Paper | [Akbari et al., Additive Manufacturing 55, 102817 (2022)](https://doi.org/10.1016/j.addma.2022.102817) |
 | Group | Alloys and additive manufacturing |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ Datasets and code for melt pool geometry, mode and defect prediction in metal ad
 ## When to use
 
 Use this when the user wants melt pool predictions or the curated melt pool datasets.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/meltpoolnet`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

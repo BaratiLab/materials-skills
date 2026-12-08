@@ -11,6 +11,7 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation) |
+| Pinned commit | `4b46d6a53245` on `main` |
 | License | MIT |
 | Paper | [Agentic additive manufacturing alloy evaluation, Additive Manufacturing Letters (2026)](https://doi.org/10.1016/j.addlet.2026.100355) |
 | Group | Alloys and additive manufacturing |
@@ -19,6 +20,16 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 ## When to use
 
 Use this when the user has Thermo-Calc and wants an agent workflow for alloy evaluation.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/alloy-evaluation-agents`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

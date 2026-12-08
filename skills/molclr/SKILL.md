@@ -11,12 +11,23 @@ Molecular contrastive learning of representations with graph neural networks: pr
 
 - Code: <https://github.com/yuyangw/MolCLR>
 - License: MIT
+- Pinned commit: `3d3bc1912be27b0c97435fd9134f4d4c73d4c5ab` on `master`
 - Paper: [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants a pretrained molecular graph encoder.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -46,6 +57,6 @@ A pretrained checkpoint is in `ckpt/`.
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

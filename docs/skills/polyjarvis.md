@@ -11,6 +11,7 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 | Field | Value |
 |---|---|
 | Code | [arz-2/PolyJarvis](https://github.com/arz-2/PolyJarvis) |
+| Pinned commit | `c9fbfcccf617` on `main` |
 | License | MIT |
 | Paper | [Zhao, Chandrasekhar, Barati Farimani, arXiv:2604.02537](https://arxiv.org/abs/2604.02537) |
 | Group | Polymers |
@@ -19,6 +20,16 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 ## When to use
 
 Use this when the user wants polymer density, Tg or bulk modulus from MD.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/polyjarvis`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

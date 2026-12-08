@@ -11,12 +11,23 @@ Transformer encoder that predicts alloy properties, such as elastic modulus and 
 
 - Code: <https://github.com/cakshat/AlloyBERT>
 - License: MIT
+- Pinned commit: `7b84d77e5ea630313ce8558070d703a98c8604d6` on `main`
 - Paper: [AlloyBERT: alloy property prediction with large language models, Comput. Mater. Sci. (2024)](https://doi.org/10.1016/j.commatsci.2024.113256)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants alloy property predictions from text descriptions.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/alloybert` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -35,6 +46,6 @@ Settings are in `config.yaml`. Data: `data/MPEA/MPEA.csv` and `data/ys_clean/ys_
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

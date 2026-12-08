@@ -11,6 +11,7 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/GAMD](https://github.com/BaratiLab/GAMD) |
+| Pinned commit | `7de91526f1c8` on `main` |
 | License | MIT |
 | Paper | [Li, Meidani, Yadav, Barati Farimani, arXiv:2112.03383](https://arxiv.org/abs/2112.03383) |
 | Group | Simulation |
@@ -19,6 +20,16 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 ## When to use
 
 Use this when the user wants a learned graph-network force model for MD.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/gamd`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

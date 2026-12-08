@@ -10,12 +10,23 @@ Multimodal self-supervised pretraining that aligns a text description of the ads
 ## Source
 
 - Code: <https://github.com/hoon-ock/multi-view>
+- Pinned commit: `8a74f97266058823fc5939d6cd0d1709ee6b6085` on `main`
 - Paper: [Ock, Badrinarayanan, Magar, Antony, Barati Farimani, arXiv:2401.07408](https://arxiv.org/abs/2401.07408)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants the multimodal text and graph adsorption-energy model.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -37,6 +48,6 @@ Analysis scripts in `analysis/`: `parity_plot.py`, `get_section_attention.py`, `
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

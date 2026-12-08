@@ -11,6 +11,7 @@ Augmentation library for crystalline and molecular systems. It also downloads th
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/AugLiChem](https://github.com/BaratiLab/AugLiChem) |
+| Pinned commit | `d122d36a69f7` on `main` |
 | License | MIT |
 | Paper | [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84) |
 | Group | Crystals and molecules |
@@ -19,6 +20,16 @@ Augmentation library for crystalline and molecular systems. It also downloads th
 ## When to use
 
 Use this when the user trains a crystal or molecule property model and wants augmentations that come from the published library.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/auglichem`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

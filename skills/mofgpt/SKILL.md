@@ -10,12 +10,23 @@ Pipeline that fine-tunes a generative model on MOF data, generates candidates, t
 ## Source
 
 - Code: <https://github.com/srivathsanb14/MOFGPT>
+- Pinned commit: `1d2cf6080ca4a2b25d3bb6c862ccc4a457aa04bc` on `main`
 - Paper: [MOFGPT: generative design of metal-organic frameworks using language models, J. Chem. Inf. Model. (2025)](https://doi.org/10.1021/acs.jcim.5c01625)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants to generate MOFs with a targeted property.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also downloads the pretrained MOFGPT model (382 MB, from Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)); add `--no-weights` to skip the download.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -37,6 +48,6 @@ Dataset analysis for setting RL targets: `python data_analysis.py --config confi
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

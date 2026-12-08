@@ -11,6 +11,7 @@ Language model for interpretable materials property prediction that learns the g
 | Field | Value |
 |---|---|
 | Code | [hongshuh/MatInFormer](https://github.com/hongshuh/MatInFormer) |
+| Pinned commit | `8c4a7f588b6c` on `master` |
 | Paper | [Huang, Magar, Xu, Barati Farimani, arXiv:2308.16259](https://arxiv.org/abs/2308.16259) |
 | Group | Crystals and molecules |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ Language model for interpretable materials property prediction that learns the g
 ## When to use
 
 Use this when the user wants a pretrained language model on crystals with interpretable attention.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/matinformer`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

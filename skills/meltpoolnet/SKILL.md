@@ -10,12 +10,23 @@ Datasets and code for melt pool geometry, mode and defect prediction in metal ad
 ## Source
 
 - Code: <https://github.com/BaratiLab/MeltpoolNet>
+- Pinned commit: `6d68e2acaad8d074134a7f3d843278649774d661` on `main`
 - Paper: [Akbari et al., Additive Manufacturing 55, 102817 (2022)](https://doi.org/10.1016/j.addma.2022.102817)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants melt pool predictions or the curated melt pool datasets.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/meltpoolnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -28,6 +39,6 @@ Data: `Data/meltpoolnet_regression.csv` (melt pool geometry) and `Data/meltpooln
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

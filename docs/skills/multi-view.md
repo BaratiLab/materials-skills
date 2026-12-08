@@ -11,6 +11,7 @@ Multimodal self-supervised pretraining that aligns a text description of the ads
 | Field | Value |
 |---|---|
 | Code | [hoon-ock/multi-view](https://github.com/hoon-ock/multi-view) |
+| Pinned commit | `8a74f9726605` on `main` |
 | Paper | [Ock, Badrinarayanan, Magar, Antony, Barati Farimani, arXiv:2401.07408](https://arxiv.org/abs/2401.07408) |
 | Group | Catalysis |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ Multimodal self-supervised pretraining that aligns a text description of the ads
 ## When to use
 
 Use this when the user wants the multimodal text and graph adsorption-energy model.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/multi-view`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

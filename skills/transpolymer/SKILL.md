@@ -11,12 +11,23 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 
 - Code: <https://github.com/ChangwenXu98/TransPolymer>
 - License: MIT
+- Pinned commit: `8399d4816ce772b64deba34f4455d91d9a764b2a` on `master`
 - Paper: [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants polymer property predictions from SMILES with a published pretrained model.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -36,6 +47,6 @@ Pretraining and fine-tuning commands and the config files are in the README.
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

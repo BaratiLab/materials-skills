@@ -11,12 +11,23 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 
 - Code: <https://github.com/BaratiLab/NAMD_AGENT>
 - License: MIT
+- Pinned commit: `24c35a88fdad57f8e2f23bbde94ab7bb1c410a79` on `main`
 - Paper: [Automating MD simulations for proteins using large language models: NAMD-agent, Digital Discovery (2026)](https://doi.org/10.1039/d6dd00535g)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants an agent to set up and analyse NAMD3 biomolecular MD.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/namd-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -39,6 +50,6 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

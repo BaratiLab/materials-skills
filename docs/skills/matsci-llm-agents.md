@@ -11,6 +11,7 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 | Field | Value |
 |---|---|
 | Code | [cakshat/MatSci-LLM-Agents](https://github.com/cakshat/MatSci-LLM-Agents) |
+| Pinned commit | `cb43dcc234cd` on `main` |
 | License | MIT |
 | Paper | [Modular large language model agents for multi-task computational materials science, Commun. Mater. (2026)](https://doi.org/10.1038/s43246-025-00994-x) |
 | Group | Data and literature |
@@ -19,6 +20,16 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 ## When to use
 
 Use this when the user wants an LLM agent that coordinates materials databases and simulation tools.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. It also downloads the CrystaLLM v1 small model (285 MB, from Zenodo (record 10642388)). Add `--no-weights` to skip the download.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/matsci-llm-agents`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

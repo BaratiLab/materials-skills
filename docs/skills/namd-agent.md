@@ -11,6 +11,7 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/NAMD_AGENT](https://github.com/BaratiLab/NAMD_AGENT) |
+| Pinned commit | `24c35a88fdad` on `main` |
 | License | MIT |
 | Paper | [Automating MD simulations for proteins using large language models: NAMD-agent, Digital Discovery (2026)](https://doi.org/10.1039/d6dd00535g) |
 | Group | Simulation |
@@ -19,6 +20,16 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 ## When to use
 
 Use this when the user wants an agent to set up and analyse NAMD3 biomolecular MD.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/namd-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

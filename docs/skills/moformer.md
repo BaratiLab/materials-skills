@@ -11,6 +11,7 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 | Field | Value |
 |---|---|
 | Code | [zcao0420/MOFormer](https://github.com/zcao0420/MOFormer) |
+| Pinned commit | `6a853cd44f05` on `main` |
 | License | Apache-2.0 |
 | Paper | [Cao, Magar, Wang, Barati Farimani, JACS 145, 2958 (2023)](https://doi.org/10.1021/jacs.2c11420) |
 | Group | Porous materials |
@@ -19,6 +20,16 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 ## When to use
 
 Use this when the user wants to predict MOF properties from MOFid strings.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/moformer`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

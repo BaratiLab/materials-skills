@@ -13,5 +13,6 @@ A skill here is a pointer to a tool that is already published. Do not add script
 1. Copy the template: `cp -r _template skills/my-new-skill`, then delete the `metadata: internal` lines.
 2. Fill in the front matter (`name` matches the folder; `description` says what the tool does and when to use it).
 3. Fill in Source, Setup, Usage and Limitations from the README. Copy commands exactly and record the date you read it.
-4. Add the skill to the README and docs tables.
-5. Open a pull request with the repository link so a reviewer can check the page against the README.
+4. Edit `scripts/setup.sh`: set `NAME`, `REPO_URL` and `COMMIT` (the full SHA you read the README at), and record the same commit under Source.
+5. Add the skill to the README and docs tables.
+6. Open a pull request with the repository link so a reviewer can check the page against the README.

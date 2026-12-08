@@ -11,6 +11,7 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 | Field | Value |
 |---|---|
 | Code | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) |
+| Pinned commit | `2e134d1a8c8c` on `main` |
 | License | MIT |
 | Paper | [Efficient water desalination with graphene nanopores obtained using artificial intelligence, npj 2D Mater. Appl. (2021)](https://doi.org/10.1038/s41699-021-00246-9) |
 | Group | Nanoconfinement and membranes |
@@ -19,6 +20,16 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 ## When to use
 
 Use this when the user wants nanopore designs for desalination from the published agent.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/graphene-rl`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

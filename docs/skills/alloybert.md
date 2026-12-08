@@ -11,6 +11,7 @@ Transformer encoder that predicts alloy properties, such as elastic modulus and 
 | Field | Value |
 |---|---|
 | Code | [cakshat/AlloyBERT](https://github.com/cakshat/AlloyBERT) |
+| Pinned commit | `7b84d77e5ea6` on `main` |
 | License | MIT |
 | Paper | [AlloyBERT: alloy property prediction with large language models, Comput. Mater. Sci. (2024)](https://doi.org/10.1016/j.commatsci.2024.113256) |
 | Group | Alloys and additive manufacturing |
@@ -19,6 +20,16 @@ Transformer encoder that predicts alloy properties, such as elastic modulus and 
 ## When to use
 
 Use this when the user wants alloy property predictions from text descriptions.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/alloybert`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

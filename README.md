@@ -15,7 +15,7 @@
 
 # Materials Skills
 
-Materials Skills is a set of 26 [Agent Skills](https://skills.sh) that guide an AI agent through installing and running tools published by the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University and its collaborators. Each skill is a `SKILL.md` that names the tool's repository, paper and license, and gives the setup and run steps from that repository's README.
+Materials Skills is a set of 26 [Agent Skills](https://skills.sh) that guide an AI agent through installing and running tools published by the [Barati Farimani Lab](https://github.com/BaratiLab) at Carnegie Mellon University and its collaborators. Each skill names the tool's repository, paper and license, includes a script that downloads the tool at a pinned commit, and gives the setup and run steps from that repository's README.
 
 ## Install
 
@@ -40,7 +40,7 @@ npx skills add BaratiLab/materials-skills --list
 
 1. **Install** the skills you need (see above).
 2. **Ask** for the task in plain language, for example: *"Set up TransPolymer and fine-tune it on my polymer CSV."*
-3. **The agent** reads the matching skill, then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
+3. **The agent** reads the matching skill and runs its `scripts/setup.sh`, which downloads the authors' repository at a pinned commit. It then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
 4. **You** check the tool's output against the paper and your own data before relying on it.
 
 ## Skills
@@ -118,12 +118,14 @@ Installing a skill requires only the installer. Each tool has its own requiremen
 - Python environments pinned by the tool (conda or uv), often an older Python or PyTorch than your default.
 - A GPU for training and for several agents.
 - Accounts or licenses for particular tools: Thermo-Calc for `alloy-evaluation-agents`; OpenAI and Materials Project API keys for `matsci-llm-agents`.
+- Disk space for the downloaded repository: most are small, a few are large (`moformer` is about 740 MB).
 - Checkpoints or datasets that the README says are downloaded separately or available on request (for example `catberta`).
 
 ## Repository layout
 
 ```
 skills/<skill-name>/SKILL.md    skill: source, setup, usage, limitations
+skills/<skill-name>/scripts/setup.sh   downloads the tool at its pinned commit
 _template/SKILL.md              starter for a new skill (ignored by the installer)
 docs/                           documentation site (GitHub Pages)
 ```

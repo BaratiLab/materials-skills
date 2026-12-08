@@ -11,12 +11,23 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 
 - Code: <https://github.com/cakshat/MatSci-LLM-Agents>
 - License: MIT
+- Pinned commit: `cb43dcc234cd69f26d4aabaffc118c9ed09fdf9c` on `main`
 - Paper: [Modular large language model agents for multi-task computational materials science, Commun. Mater. (2026)](https://doi.org/10.1038/s43246-025-00994-x)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants an LLM agent that coordinates materials databases and simulation tools.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also downloads the CrystaLLM v1 small model (285 MB, from Zenodo (record 10642388)); add `--no-weights` to skip the download.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 
@@ -43,6 +54,6 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

@@ -11,6 +11,7 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 | Field | Value |
 |---|---|
 | Code | [yuyangw/Denoise-Pretrain-ML-Potential](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential) |
+| Pinned commit | `2c46c295414a` on `master` |
 | License | MIT |
 | Paper | [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289) |
 | Group | Simulation |
@@ -19,6 +20,16 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 ## When to use
 
 Use this when the user wants a pretrained neural potential or wants to pretrain one with limited labels.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/denoise-pretrain-potential`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

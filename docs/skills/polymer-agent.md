@@ -11,6 +11,7 @@ MCP server for polymer inverse design and property optimisation: single-property
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Polymer-Agent](https://github.com/BaratiLab/Polymer-Agent) |
+| Pinned commit | `84b3e6d9209e` on `main` |
 | Paper | [Polymer-Agent: large language model agent for polymer design, J. Chem. Inf. Model. (2026)](https://doi.org/10.1021/acs.jcim.6c00343) |
 | Group | Polymers |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ MCP server for polymer inverse design and property optimisation: single-property
 ## When to use
 
 Use this when the user wants an agent that optimises polymers towards property targets.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/polymer-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

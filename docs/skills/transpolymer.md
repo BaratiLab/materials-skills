@@ -11,6 +11,7 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 | Field | Value |
 |---|---|
 | Code | [ChangwenXu98/TransPolymer](https://github.com/ChangwenXu98/TransPolymer) |
+| Pinned commit | `8399d4816ce7` on `master` |
 | License | MIT |
 | Paper | [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307) |
 | Group | Polymers |
@@ -19,6 +20,16 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 ## When to use
 
 Use this when the user wants polymer property predictions from SMILES with a published pretrained model.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/transpolymer`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

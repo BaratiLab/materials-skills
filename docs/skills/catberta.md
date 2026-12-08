@@ -11,6 +11,7 @@ Predicts adsorption energy from textual descriptions of adsorbate-catalyst syste
 | Field | Value |
 |---|---|
 | Code | [hoon-ock/CatBERTa](https://github.com/hoon-ock/CatBERTa) |
+| Pinned commit | `efc3c93ca83b` on `main` |
 | Paper | [Ock, Guntuboina, Barati Farimani, ACS Catal. 13, 16032 (2023)](https://doi.org/10.1021/acscatal.3c04956) |
 | Group | Catalysis |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ Predicts adsorption energy from textual descriptions of adsorbate-catalyst syste
 ## When to use
 
 Use this when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/catberta`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

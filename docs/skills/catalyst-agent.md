@@ -11,6 +11,7 @@ LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resourc
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Catalyst_agent](https://github.com/BaratiLab/Catalyst_agent) |
+| Pinned commit | `dbaf91853913` on `main` |
 | License | MIT |
 | Paper | [Chandrasekhar, Ock, Barati Farimani, arXiv:2603.01311](https://arxiv.org/abs/2603.01311) |
 | Group | Catalysis |
@@ -19,6 +20,16 @@ LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resourc
 ## When to use
 
 Use this when the user wants an agent to retrieve bulk structures, cut facets and evaluate adsorption energies for a reaction.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/catalyst-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

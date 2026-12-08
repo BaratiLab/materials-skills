@@ -11,6 +11,7 @@ Text-based molecular property prediction: molecules are described in text (atom 
 | Field | Value |
 |---|---|
 | Code | [Suryanarayanan-Balaji/GPT-MolBERTa](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) |
+| Pinned commit | `12908fe87d87` on `main` |
 | License | MIT |
 | Paper | [GPT-MolBERTa: GPT molecular features language model for molecular property prediction, arXiv (2023)](https://doi.org/10.48550/arxiv.2310.03030) |
 | Group | Crystals and molecules |
@@ -19,6 +20,16 @@ Text-based molecular property prediction: molecules are described in text (atom 
 ## When to use
 
 Use this when the user wants language-model property prediction for molecules from text descriptions.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/gpt-molberta`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

@@ -11,6 +11,7 @@ Molecular contrastive learning of representations with graph neural networks: pr
 | Field | Value |
 |---|---|
 | Code | [yuyangw/MolCLR](https://github.com/yuyangw/MolCLR) |
+| Pinned commit | `3d3bc1912be2` on `master` |
 | License | MIT |
 | Paper | [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x) |
 | Group | Crystals and molecules |
@@ -19,6 +20,16 @@ Molecular contrastive learning of representations with graph neural networks: pr
 ## When to use
 
 Use this when the user wants a pretrained molecular graph encoder.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/molclr`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

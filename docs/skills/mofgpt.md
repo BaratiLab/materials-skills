@@ -11,6 +11,7 @@ Pipeline that fine-tunes a generative model on MOF data, generates candidates, t
 | Field | Value |
 |---|---|
 | Code | [srivathsanb14/MOFGPT](https://github.com/srivathsanb14/MOFGPT) |
+| Pinned commit | `1d2cf6080ca4` on `main` |
 | Paper | [MOFGPT: generative design of metal-organic frameworks using language models, J. Chem. Inf. Model. (2025)](https://doi.org/10.1021/acs.jcim.5c01625) |
 | Group | Porous materials |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ Pipeline that fine-tunes a generative model on MOF data, generates candidates, t
 ## When to use
 
 Use this when the user wants to generate MOFs with a targeted property.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. It also downloads the pretrained MOFGPT model (382 MB, from Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip the download.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/mofgpt`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

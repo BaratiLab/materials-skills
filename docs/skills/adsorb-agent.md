@@ -11,6 +11,7 @@ An LLM agent that proposes and ranks adsorption configurations on catalytic surf
 | Field | Value |
 |---|---|
 | Code | [hoon-ock/CatalystAIgent](https://github.com/hoon-ock/CatalystAIgent) |
+| Pinned commit | `5629756f56e7` on `main` |
 | Paper | [Adsorb-Agent: autonomous identification of stable adsorption configurations via a large language model agent (2026)](https://doi.org/10.1039/d5dd00298b) |
 | Group | Catalysis |
 | README read | 2026-12-08 |
@@ -18,6 +19,16 @@ An LLM agent that proposes and ranks adsorption configurations on catalytic surf
 ## When to use
 
 Use this when the user needs the most stable adsorption configuration of an adsorbate on a surface.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/adsorb-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

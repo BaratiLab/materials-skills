@@ -11,6 +11,7 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 | Field | Value |
 |---|---|
 | Code | [AegisIK/DistMLIP](https://github.com/AegisIK/DistMLIP) |
+| Pinned commit | `9824cd4350f4` on `main` |
 | License | Apache-2.0 |
 | Paper | [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023) |
 | Group | Simulation |
@@ -19,6 +20,16 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 ## When to use
 
 Use this when the user needs MLIP simulation on a system too large for one GPU.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/distmlip`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

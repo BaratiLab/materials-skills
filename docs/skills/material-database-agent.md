@@ -11,6 +11,7 @@ Extracts materials measurements from research articles and figures: a PDF conver
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Material-Database-Agent](https://github.com/BaratiLab/Material-Database-Agent) |
+| Pinned commit | `7bed8b28e670` on `main` |
 | License | MIT |
 | Paper | [Material Database Agent: a multimodal agentic framework for scientific literature mining, arXiv (2026)](https://doi.org/10.48550/arxiv.2605.04278) |
 | Group | Data and literature |
@@ -19,6 +20,16 @@ Extracts materials measurements from research articles and figures: a PDF conver
 ## When to use
 
 Use this when the user wants to build a materials dataset from papers.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/material-database-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

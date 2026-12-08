@@ -11,6 +11,7 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 | Field | Value |
 |---|---|
 | Code | [RishikeshMagar/Crystal-Twins](https://github.com/RishikeshMagar/Crystal-Twins) |
+| Pinned commit | `6971ab5d9166` on `main` |
 | License | MIT |
 | Paper | [Magar, Wang, Barati Farimani, Crystal Twins: self-supervised learning for crystalline material property prediction, npj Comput. Mater. (2022)](https://doi.org/10.1038/s41524-022-00921-5) |
 | Group | Crystals and molecules |
@@ -19,6 +20,16 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 ## When to use
 
 Use this when the user has few labelled crystals and wants a pretrained crystal graph encoder.
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/crystal-twins`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

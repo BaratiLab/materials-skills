@@ -11,6 +11,7 @@ Self-supervised pretraining for the composition-based Roost model, with Matbench
 | Field | Value |
 |---|---|
 | Code | [hongshuh/PretrainRoost](https://github.com/hongshuh/PretrainRoost) |
+| Pinned commit | `07b4581a2e56` on `main` |
 | License | MIT |
 | Paper | [Huang, Magar, Barati Farimani, Pretraining strategies for structure agnostic material property prediction, J. Chem. Inf. Model. (2024)](https://doi.org/10.1021/acs.jcim.3c00919) |
 | Group | Crystals and molecules |
@@ -19,6 +20,16 @@ Self-supervised pretraining for the composition-based Roost model, with Matbench
 ## When to use
 
 Use this when the user wants a pretrained composition model (no structure needed).
+
+## Get the tool
+
+The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages.
+
+```bash
+sh scripts/setup.sh
+```
+
+The tool is placed in `~/.cache/materials-skills/pretrain-roost`; set `MATERIALS_SKILLS_HOME` to use another folder.
 
 ## Setup
 

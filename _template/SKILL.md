@@ -14,11 +14,22 @@ One or two sentences on what the tool does, taken from its README.
 - Code: <https://github.com/OWNER/REPO>
 - License: as GitHub reports it (omit the line if none is declared)
 - Paper: [Authors, venue, year](https://doi.org/...)
+- Pinned commit: `FULL_SHA` on `BRANCH`
 - README read: YYYY-MM-DD. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants <task>.
+
+## Get the tool
+
+Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/my-new-skill` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs nothing.
+
+```bash
+sh scripts/setup.sh
+```
+
+Run the setup and usage commands below from that directory.
 
 ## Setup
 
@@ -34,6 +45,6 @@ Copy the run commands from the README exactly, with a line on what each produces
 
 ## Instructions for the agent
 
-- Use the published tool as described in its README; the README takes precedence over this page.
+- Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.
