@@ -1,17 +1,3 @@
-__pycache__/
-*.pyc
-out/
-*.step
-*.stl
-*_preview.png
 .DS_Store
-
-# media build scripts: they make the icons, figures and videos in docs/, and are not part of the skills
-tools/_video_compat.py
-tools/join_videos.py
-tools/make_cartoon.py
-tools/make_figures.py
-tools/make_icons.py
-tools/make_video.py
 .jekyll-cache/
 _site/

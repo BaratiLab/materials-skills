@@ -1,6 +1,0 @@
-{
- "drift_meV_atom_ps": -0.0,
- "fluctuation_meV_atom": 0.0019,
- "span_ps": 8.0,
- "note": "NVE only; a drift of order 1 meV/atom/ps or more signals non-conservative forces or too large a time step"
-}

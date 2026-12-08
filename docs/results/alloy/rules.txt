@@ -1,5 +1,0 @@
-delta_max_pct  6.6    atomic-size mismatch below ~6.6% for a solid solution (Zhang et al. 2008; Yang and Zhang 2012)
-omega_min      1.1    Omega = Tm dS / |dH| >= 1.1 for a solid solution (Yang and Zhang 2012)
-vec_fcc_min    8.0    VEC >= 8.0 favours single-phase fcc (Guo et al. 2011)
-vec_bcc_max    6.87   VEC < 6.87 favours single-phase bcc (Guo et al. 2011)
-dS_min_R       1.5    mixing entropy >= 1.5 R is the usual 'high-entropy' cut (Yeh 2004: N >= 5 equimolar); 1.0-1.5 R is 'medium entropy'

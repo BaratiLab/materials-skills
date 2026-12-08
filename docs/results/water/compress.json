@@ -1,6 +1,0 @@
-{
- "compressibility_per_bar": 4.231633285573018e-05,
- "method": "var(V) / (kB T <V>)",
- "n": 4000,
- "note": "needs long NPT sampling with a correct barostat (not Berendsen)"
-}

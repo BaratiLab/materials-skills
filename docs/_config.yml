@@ -1,52 +1,15 @@
 title: Materials Skills
-description: Agent skills for materials discovery and for checking the simulations underneath the numbers. Tested scripts, step-by-step tutorials on real inputs.
+description: Agent Skills that point to the tools published by the Barati Farimani Lab.
 url: https://baratilab.github.io
 baseurl: /materials-skills
-
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
-  - jekyll-relative-links
-
-relative_links:
-  enabled: true
-  collections: false
-
-markdown: kramdown
-kramdown:
-  input: GFM
-  syntax_highlighter_opts:
-    block:
-      line_numbers: false
-
 search_enabled: true
-search:
-  heading_level: 2
-  previews: 3
-heading_anchors: true
-back_to_top: true
-back_to_top_text: "Back to top"
 color_scheme: light
-
 aux_links:
   "GitHub": ["https://github.com/BaratiLab/materials-skills"]
-  "Contributing": ["https://github.com/BaratiLab/materials-skills/blob/main/CONTRIBUTING.md"]
-aux_links_new_tab: true
-
-gh_edit_link: true
-gh_edit_link_text: "Edit this page on GitHub"
-gh_edit_repository: "https://github.com/BaratiLab/materials-skills"
-gh_edit_branch: "main"
-gh_edit_source: docs
-gh_edit_view_mode: "edit"
-
-footer_content: 'Materials Skills from the <a href="https://github.com/BaratiLab">Barati Farimani Lab</a>, Carnegie Mellon University. MIT licence.'
-
 defaults:
   - scope: {path: ""}
     values: {layout: default}
-  - scope: {path: "results/"}
-    values: {nav_exclude: true, search_exclude: true}
-  - scope: {path: "tutorials/data/"}
-    values: {nav_exclude: true, search_exclude: true}

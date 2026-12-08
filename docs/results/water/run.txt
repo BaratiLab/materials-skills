@@ -1,4 +1,0 @@
-box_A 24.7660
-molecules 512
-npt_ps 400
-nvt_ps 200
