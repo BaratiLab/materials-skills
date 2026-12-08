@@ -87,7 +87,7 @@ def page(s):
         if title in s["sections"]:
             L += [f"## {title}", "", s["sections"][title], ""]
     L += ["---", "",
-          f"Commands are copied from the tool's README and were not executed by the maintainers of this repository. "
+          f"Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. "
           f"Follow the [README]({s['url']}#readme) if it differs. Skill source: "
           f"[`skills/{s['name']}/SKILL.md`]({GH}/blob/main/skills/{s['name']}/SKILL.md).", ""]
     return "\n".join(L)
@@ -120,6 +120,16 @@ def between_markers(text, block, path):
 def build():
     skills = sorted((parse(p) for p in (ROOT / "skills").glob("*/SKILL.md")), key=lambda s: int(s["meta"]["order"]))
     n = len(skills)
+    orders = [int(s["meta"]["order"]) for s in skills]
+    if orders != list(range(1, n + 1)):
+        raise SystemExit(f"metadata.order must be 1..{n} with no gaps or repeats (found {orders})")
+    seen = []
+    for s in skills:
+        g = s["meta"]["group"]
+        if seen and g != seen[-1] and g in seen:
+            raise SystemExit(f"skills of the group '{g}' must have consecutive order values")
+        if not seen or g != seen[-1]:
+            seen.append(g)
     for s in skills:
         if not (ROOT / "skills" / s["name"] / "scripts" / "setup.sh").is_file():
             raise SystemExit(f"skills/{s['name']}/scripts/setup.sh is missing")

@@ -3,7 +3,7 @@ name: gamd
 description: "Graph neural network accelerated molecular dynamics: data generation from classical MD (Lennard-Jones, TIP3P, TIP4P-Ew) and DFT water data, and training. Use when the user wants a learned graph-network force model for MD. Wraps the published tool at https://github.com/BaratiLab/GAMD."
 metadata:
   group: "Simulation"
-  order: 16
+  order: 21
   tagline: "Learned graph-network force model for molecular dynamics"
   venue: "arXiv:2112.03383"
 ---
@@ -18,7 +18,7 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 - License: MIT
 - Pinned commit: `7de91526f1c8c06ea005920e6a55c3cf031c26b2` on `main`
 - Paper: [Li, Meidani, Yadav, Barati Farimani, arXiv:2112.03383](https://arxiv.org/abs/2112.03383)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants a learned graph-network force model for MD.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 42 MB of files) into `~/.cache/materials-skills/gamd` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 42 MB of files) into `~/.cache/materials-skills/gamd` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh

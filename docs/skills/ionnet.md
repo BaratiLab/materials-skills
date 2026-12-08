@@ -1,7 +1,7 @@
 ---
 title: ionnet
 parent: Skills
-nav_order: 19
+nav_order: 25
 ---
 
 # ionnet
@@ -22,7 +22,7 @@ Use this when the user wants predicted ion concentration profiles under nanoconf
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 784 MB of files) into `~/.cache/materials-skills/ionnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 784 MB of files) into `~/.cache/materials-skills/ionnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -42,4 +42,4 @@ The README is short; see the repository for the model and data.
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/IonNet#readme) if it differs. Skill source: [`skills/ionnet/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/ionnet/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/IonNet#readme) if it differs. Skill source: [`skills/ionnet/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/ionnet/SKILL.md).

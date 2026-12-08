@@ -3,7 +3,7 @@ name: graphene-rl
 description: "CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. Use when the user wants nanopore designs for desalination from the published agent. Wraps the published tool at https://github.com/BaratiLab/Graphene-RL."
 metadata:
   group: "Nanoconfinement and membranes"
-  order: 20
+  order: 26
   tagline: "Reinforcement-learning design of graphene nanopores for desalination"
   venue: "npj 2D Mater. Appl. 2021"
 ---
@@ -18,7 +18,7 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 - License: MIT
 - Pinned commit: `2e134d1a8c8c8d1cd909f1011e1eae1928ae6648` on `main`
 - Paper: [Efficient water desalination with graphene nanopores obtained using artificial intelligence, npj 2D Mater. Appl. (2021)](https://doi.org/10.1038/s41699-021-00246-9)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants nanopore designs for desalination from the publishe
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

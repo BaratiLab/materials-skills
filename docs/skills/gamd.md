@@ -1,7 +1,7 @@
 ---
 title: gamd
 parent: Skills
-nav_order: 16
+nav_order: 21
 ---
 
 # gamd
@@ -23,7 +23,7 @@ Use this when the user wants a learned graph-network force model for MD.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 42 MB of files) into `~/.cache/materials-skills/gamd` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 42 MB of files) into `~/.cache/materials-skills/gamd` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
@@ -46,4 +46,4 @@ The generated data and processed DFT data can be downloaded from the links in th
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/GAMD#readme) if it differs. Skill source: [`skills/gamd/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gamd/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/GAMD#readme) if it differs. Skill source: [`skills/gamd/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gamd/SKILL.md).

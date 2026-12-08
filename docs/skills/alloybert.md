@@ -1,7 +1,7 @@
 ---
 title: alloybert
 parent: Skills
-nav_order: 12
+nav_order: 16
 ---
 
 # alloybert
@@ -23,7 +23,7 @@ Use this when the user wants alloy property predictions from text descriptions.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/alloybert` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/alloybert` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -33,10 +33,7 @@ Run the setup and usage commands below from that directory. If a command below c
 
 ## Setup
 
-```bash
-git clone https://github.com/cakshat/AlloyBERT.git
-cd AlloyBERT
-```
+The README gives no install command beyond cloning. The repository has a `requirements.txt` at its root; set the training parameters in `config.yaml`.
 
 ## Usage
 
@@ -48,4 +45,4 @@ Settings are in `config.yaml`. Data: `data/MPEA/MPEA.csv` and `data/ys_clean/ys_
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/AlloyBERT#readme) if it differs. Skill source: [`skills/alloybert/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/alloybert/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/AlloyBERT#readme) if it differs. Skill source: [`skills/alloybert/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/alloybert/SKILL.md).

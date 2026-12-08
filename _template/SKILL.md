@@ -19,7 +19,7 @@ One or two sentences on what the tool does, taken from its README.
 - License: as GitHub reports it (omit the line if none is declared)
 - Paper: [Authors, venue, year](https://doi.org/...)
 - Pinned commit: `FULL_SHA` on `BRANCH`
-- README read: YYYY-MM-DD. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: YYYY-MM-DD. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 

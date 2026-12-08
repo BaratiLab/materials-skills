@@ -3,7 +3,7 @@ name: polyjarvis
 description: "All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built cell, LAMMPS equilibration, then density, glass transition temperature and bulk modulus. Code owns every simulation file and gate; a language model makes a few bounded decisions, and the pipeline also runs with no model. Use when the user wants polymer density, Tg or bulk modulus from MD. Wraps the published tool at https://github.com/arz-2/PolyJarvis."
 metadata:
   group: "Polymers"
-  order: 11
+  order: 15
   tagline: "All-atom MD of amorphous polymers: density, glass transition and bulk modulus"
   venue: "arXiv:2604.02537"
 ---
@@ -18,7 +18,7 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 - License: MIT
 - Pinned commit: `c9fbfcccf617e59a89bda75bc4b166c6426ed4e8` on `main`
 - Paper: [Zhao, Chandrasekhar, Barati Farimani, arXiv:2604.02537](https://arxiv.org/abs/2604.02537)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants polymer density, Tg or bulk modulus from MD.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 1886 MB of files) into `~/.cache/materials-skills/polyjarvis` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1886 MB of files) into `~/.cache/materials-skills/polyjarvis` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -38,7 +38,6 @@ Run the setup and usage commands below from that directory. If a command below c
 
 Python 3.11 and uv. No GPU, LAMMPS or API key are needed for the test suite and plan replay:
 ```bash
-git clone https://github.com/arz-2/PolyJarvis && cd PolyJarvis
 uv sync --locked
 export POLYJARVIS_MOL_PYTHON="$PWD/.venv/bin/python"
 ```

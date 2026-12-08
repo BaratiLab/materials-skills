@@ -1,7 +1,7 @@
 ---
 title: transpolymer
 parent: Skills
-nav_order: 9
+nav_order: 13
 ---
 
 # transpolymer
@@ -23,7 +23,7 @@ Use this when the user wants polymer property predictions from SMILES with a pub
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
 
 ```bash
 sh scripts/setup.sh
@@ -41,7 +41,6 @@ pip install transformers==4.20.1
 pip install PyYAML==6.0
 pip install fairscale==0.4.6
 conda install -c conda-forge rdkit=2022.3.4
-git clone https://github.com/ChangwenXu98/TransPolymer.git
 ```
 The README also pins scikit-learn, tensorboard, torchmetrics, packaging, seaborn and opentsne.
 
@@ -49,4 +48,4 @@ Pretraining and fine-tuning commands and the config files are in the README.
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/ChangwenXu98/TransPolymer#readme) if it differs. Skill source: [`skills/transpolymer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/transpolymer/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/ChangwenXu98/TransPolymer#readme) if it differs. Skill source: [`skills/transpolymer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/transpolymer/SKILL.md).

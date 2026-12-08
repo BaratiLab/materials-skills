@@ -1,12 +1,12 @@
 ---
 title: polymer-agent
 parent: Skills
-nav_order: 10
+nav_order: 14
 ---
 
 # polymer-agent
 
-MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints.
+MCP server for polymer inverse design and property optimization: single-property and multi-property constrained optimization, latent-space decoding and chemistry-aware constraints.
 
 | Field | Value |
 |---|---|
@@ -18,11 +18,11 @@ MCP server for polymer inverse design and property optimisation: single-property
 
 ## When to use
 
-Use this when the user wants an agent that optimises polymers towards property targets.
+Use this when the user wants an agent that optimizes polymers toward property targets.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).
 
 ```bash
 sh scripts/setup.sh
@@ -47,4 +47,4 @@ Update the paths in the configuration to your folders and register the server wi
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Polymer-Agent#readme) if it differs. Skill source: [`skills/polymer-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/polymer-agent/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Polymer-Agent#readme) if it differs. Skill source: [`skills/polymer-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/polymer-agent/SKILL.md).

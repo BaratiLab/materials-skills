@@ -3,7 +3,7 @@ name: denoise-pretrain-potential
 description: "Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). Use when the user wants a pretrained neural potential or wants to pretrain one with limited labels. Wraps the published tool at https://github.com/yuyangw/Denoise-Pretrain-ML-Potential."
 metadata:
   group: "Simulation"
-  order: 17
+  order: 22
   tagline: "Denoise pretraining of GNN potentials for molecules"
   venue: "J. Chem. Theory Comput. 2023"
 ---
@@ -18,7 +18,7 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 - License: MIT
 - Pinned commit: `2c46c295414a49124c58218a9a44f78e232d1fff` on `master`
 - Paper: [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants a pretrained neural potential or wants to pretrain 
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 37 MB of files) into `~/.cache/materials-skills/denoise-pretrain-potential` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 37 MB of files) into `~/.cache/materials-skills/denoise-pretrain-potential` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -51,7 +51,6 @@ conda install -c dglteam/label/cu116 dgl
 conda install -c conda-forge tensorboard openmm
 pip install PyYAML rdkit ase
 pip install git+https://github.com/AMLab-Amsterdam/lie_learn
-git clone https://github.com/yuyangw/Denoise-Pretrain-ML-Potential.git
 ```
 
 ## Usage

@@ -1,7 +1,7 @@
 ---
 title: denoise-pretrain-potential
 parent: Skills
-nav_order: 17
+nav_order: 22
 ---
 
 # denoise-pretrain-potential
@@ -23,7 +23,7 @@ Use this when the user wants a pretrained neural potential or wants to pretrain 
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 37 MB of files) into `~/.cache/materials-skills/denoise-pretrain-potential` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 37 MB of files) into `~/.cache/materials-skills/denoise-pretrain-potential` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -48,7 +48,6 @@ conda install -c dglteam/label/cu116 dgl
 conda install -c conda-forge tensorboard openmm
 pip install PyYAML rdkit ase
 pip install git+https://github.com/AMLab-Amsterdam/lie_learn
-git clone https://github.com/yuyangw/Denoise-Pretrain-ML-Potential.git
 ```
 
 ## Usage
@@ -62,4 +61,4 @@ Pre-trained `model.pth` checkpoints and configs are in the `ckpt` folder.
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential#readme) if it differs. Skill source: [`skills/denoise-pretrain-potential/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/denoise-pretrain-potential/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential#readme) if it differs. Skill source: [`skills/denoise-pretrain-potential/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/denoise-pretrain-potential/SKILL.md).

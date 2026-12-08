@@ -3,7 +3,7 @@ name: transpolymer
 description: "RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer property prediction. Use when the user wants polymer property predictions from SMILES with a published pretrained model. Wraps the published tool at https://github.com/ChangwenXu98/TransPolymer."
 metadata:
   group: "Polymers"
-  order: 9
+  order: 13
   tagline: "Polymer property prediction from SMILES with a pretrained transformer"
   venue: "npj Comput. Mater. 2023"
 ---
@@ -18,7 +18,7 @@ RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer p
 - License: MIT
 - Pinned commit: `8399d4816ce772b64deba34f4455d91d9a764b2a` on `master`
 - Paper: [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants polymer property predictions from SMILES with a pub
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/transpolymer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. The repository uses Git LFS, so `git-lfs` must be installed; the script pulls the model and data (about 330 MB for the pretrained model, plus the datasets).
 
 ```bash
 sh scripts/setup.sh
@@ -44,7 +44,6 @@ pip install transformers==4.20.1
 pip install PyYAML==6.0
 pip install fairscale==0.4.6
 conda install -c conda-forge rdkit=2022.3.4
-git clone https://github.com/ChangwenXu98/TransPolymer.git
 ```
 The README also pins scikit-learn, tensorboard, torchmetrics, packaging, seaborn and opentsne.
 

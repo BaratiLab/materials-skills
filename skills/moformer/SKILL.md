@@ -3,7 +3,7 @@ name: moformer
 description: "Structure-agnostic transformer for metal-organic framework property prediction. It takes the MOFid text string as input, so no 3D structure is needed, and is pretrained with a self-supervised framework. Use when the user wants to predict MOF properties from MOFid strings. Wraps the published tool at https://github.com/zcao0420/MOFormer."
 metadata:
   group: "Porous materials"
-  order: 7
+  order: 11
   tagline: "MOF property prediction from MOFid strings, without a 3D structure"
   venue: "JACS 2023"
 ---
@@ -18,7 +18,7 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 - License: Apache-2.0
 - Pinned commit: `6a853cd44f05eb3ca117dd1d5069a83d21618339` on `main`
 - Paper: [Cao, Magar, Wang, Barati Farimani, JACS 145, 2958 (2023)](https://doi.org/10.1021/jacs.2c11420)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants to predict MOF properties from MOFid strings.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 526 MB of files) into `~/.cache/materials-skills/moformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 526 MB of files) into `~/.cache/materials-skills/moformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -42,7 +42,6 @@ conda install pytorch==1.10.1 cudatoolkit=11.3 -c pytorch -c conda-forge
 conda install --channel conda-forge pymatgen
 pip install transformers
 conda install -c conda-forge tensorboard
-git clone https://github.com/zcao0420/MOFormer
 ```
 
 ## Usage

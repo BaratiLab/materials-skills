@@ -22,7 +22,7 @@ Use this when the user wants adsorption-energy predictions or text embeddings fo
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/catberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/catberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -56,4 +56,4 @@ python catberta_prediction.py --target embed --base --ckpt_dir "Path/to/checkpoi
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/hoon-ock/CatBERTa#readme) if it differs. Skill source: [`skills/catberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/catberta/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/hoon-ock/CatBERTa#readme) if it differs. Skill source: [`skills/catberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/catberta/SKILL.md).

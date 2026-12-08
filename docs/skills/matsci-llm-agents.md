@@ -1,7 +1,7 @@
 ---
 title: matsci-llm-agents
 parent: Skills
-nav_order: 25
+nav_order: 20
 ---
 
 # matsci-llm-agents
@@ -23,7 +23,7 @@ Use this when the user wants an LLM agent that coordinates materials databases a
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh
@@ -43,8 +43,6 @@ Needs `OPENAI_API` and `MP_API` keys in the environment.
 ```bash
 conda create -n matllm python=3.10
 conda activate matllm
-git clone https://github.com/cakshat/MatSci-LLM-Agents.git
-cd MatSci-LLM-Agents
 pip install -r requirements.txt
 ```
 
@@ -58,8 +56,8 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 
 ## Limitations
 
-- The README says the framework uses GPT-3.5-turbo. Its clone URL (`Multi-Agent-LLM-Framework-MatSci`) is the repository's former name and redirects here.
+- The README says the framework uses GPT-3.5-turbo.
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/MatSci-LLM-Agents#readme) if it differs. Skill source: [`skills/matsci-llm-agents/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/matsci-llm-agents/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/MatSci-LLM-Agents#readme) if it differs. Skill source: [`skills/matsci-llm-agents/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/matsci-llm-agents/SKILL.md).

@@ -1,7 +1,7 @@
 ---
 title: material-database-agent
 parent: Skills
-nav_order: 15
+nav_order: 19
 ---
 
 # material-database-agent
@@ -23,7 +23,7 @@ Use this when the user wants to build a materials dataset from papers.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 27 MB of files) into `~/.cache/materials-skills/material-database-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 27 MB of files) into `~/.cache/materials-skills/material-database-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -45,4 +45,4 @@ For new papers, follow `docs/extraction.md` to configure the Marker MCP server a
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Material-Database-Agent#readme) if it differs. Skill source: [`skills/material-database-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/material-database-agent/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Material-Database-Agent#readme) if it differs. Skill source: [`skills/material-database-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/material-database-agent/SKILL.md).

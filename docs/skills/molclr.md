@@ -1,12 +1,12 @@
 ---
 title: molclr
 parent: Skills
-nav_order: 23
+nav_order: 9
 ---
 
 # molclr
 
-Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data.
+Molecular contrastive learning of representations with graph neural networks: pretraining on unlabeled molecules and fine-tuning on property data.
 
 | Field | Value |
 |---|---|
@@ -23,7 +23,7 @@ Use this when the user wants a pretrained molecular graph encoder.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
@@ -41,7 +41,6 @@ pip install torch-geometric==1.6.3 torch-sparse==0.6.9 torch-scatter==2.0.6 -f h
 pip install PyYAML
 conda install -c conda-forge rdkit=2020.09.1.0
 conda install -c conda-forge tensorboard
-git clone https://github.com/yuyangw/MolCLR.git
 ```
 
 ## Usage
@@ -53,10 +52,6 @@ python finetune.py     # fine-tuning; config_finetune.yaml
 
 A pretrained checkpoint is in `ckpt/`.
 
-## Limitations
-
-- Molecules rather than crystals.
-
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/MolCLR#readme) if it differs. Skill source: [`skills/molclr/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/molclr/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/MolCLR#readme) if it differs. Skill source: [`skills/molclr/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/molclr/SKILL.md).

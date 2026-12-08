@@ -3,7 +3,7 @@ name: material-database-agent
 description: "Extracts materials measurements from research articles and figures: a PDF conversion server (Marker MCP), extraction prototypes and benchmark studies on MeltpoolNet, refractory HEA/CCA and P3HT OFET data. Use when the user wants to build a materials dataset from papers. Wraps the published tool at https://github.com/BaratiLab/Material-Database-Agent."
 metadata:
   group: "Data and literature"
-  order: 15
+  order: 19
   tagline: "Extraction of materials data from research articles"
   venue: "arXiv:2605.04278"
 ---
@@ -18,7 +18,7 @@ Extracts materials measurements from research articles and figures: a PDF conver
 - License: MIT
 - Pinned commit: `7bed8b28e670517811a55fc815f2087b10a8fa6d` on `main`
 - Paper: [Material Database Agent: a multimodal agentic framework for scientific literature mining, arXiv (2026)](https://doi.org/10.48550/arxiv.2605.04278)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants to build a materials dataset from papers.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 27 MB of files) into `~/.cache/materials-skills/material-database-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 27 MB of files) into `~/.cache/materials-skills/material-database-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

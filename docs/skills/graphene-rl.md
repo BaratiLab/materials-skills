@@ -1,7 +1,7 @@
 ---
 title: graphene-rl
 parent: Skills
-nav_order: 20
+nav_order: 26
 ---
 
 # graphene-rl
@@ -23,7 +23,7 @@ Use this when the user wants nanopore designs for desalination from the publishe
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -54,4 +54,4 @@ python main.py   # train the design agent
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Graphene-RL#readme) if it differs. Skill source: [`skills/graphene-rl/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/graphene-rl/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Graphene-RL#readme) if it differs. Skill source: [`skills/graphene-rl/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/graphene-rl/SKILL.md).

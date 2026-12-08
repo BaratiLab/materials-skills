@@ -1,16 +1,16 @@
 ---
 name: molclr
-description: "Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. Wraps the published tool at https://github.com/yuyangw/MolCLR."
+description: "Molecular contrastive learning of representations with graph neural networks: pretraining on unlabeled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. Wraps the published tool at https://github.com/yuyangw/MolCLR."
 metadata:
   group: "Crystals and molecules"
-  order: 23
+  order: 9
   tagline: "Pretrained molecular graph encoder"
   venue: "Nat. Mach. Intell. 2022"
 ---
 
 # molclr
 
-Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data.
+Molecular contrastive learning of representations with graph neural networks: pretraining on unlabeled molecules and fine-tuning on property data.
 
 ## Source
 
@@ -18,7 +18,7 @@ Molecular contrastive learning of representations with graph neural networks: pr
 - License: MIT
 - Pinned commit: `3d3bc1912be27b0c97435fd9134f4d4c73d4c5ab` on `master`
 - Paper: [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants a pretrained molecular graph encoder.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
@@ -44,7 +44,6 @@ pip install torch-geometric==1.6.3 torch-sparse==0.6.9 torch-scatter==2.0.6 -f h
 pip install PyYAML
 conda install -c conda-forge rdkit=2020.09.1.0
 conda install -c conda-forge tensorboard
-git clone https://github.com/yuyangw/MolCLR.git
 ```
 
 ## Usage
@@ -55,10 +54,6 @@ python finetune.py     # fine-tuning; config_finetune.yaml
 ```
 
 A pretrained checkpoint is in `ckpt/`.
-
-## Limitations
-
-- Molecules rather than crystals.
 
 ## Instructions for the agent
 

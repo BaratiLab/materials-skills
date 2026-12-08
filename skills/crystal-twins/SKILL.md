@@ -1,9 +1,9 @@
 ---
 name: crystal-twins
-description: "Self-supervised learning framework for crystals based on the Barlow Twins loss and a SimSiamese network, with a pretrained CGCNN tested on Matbench and Materials Project data. Use when the user has few labelled crystals and wants a pretrained crystal graph encoder. Wraps the published tool at https://github.com/RishikeshMagar/Crystal-Twins."
+description: "Self-supervised learning framework for crystals based on the Barlow Twins loss and a SimSiamese network, with a pretrained CGCNN tested on Matbench and Materials Project data. Use when the user has few labeled crystals and wants a pretrained crystal graph encoder. Wraps the published tool at https://github.com/RishikeshMagar/Crystal-Twins."
 metadata:
   group: "Crystals and molecules"
-  order: 5
+  order: 6
   tagline: "Self-supervised pretrained CGCNN for crystal property prediction"
   venue: "npj Comput. Mater. 2022"
 ---
@@ -18,15 +18,15 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 - License: MIT
 - Pinned commit: `6971ab5d91669a3225bed7148fe3e118c8183ee6` on `main`
 - Paper: [Magar, Wang, Barati Farimani, Crystal Twins: self-supervised learning for crystalline material property prediction, npj Comput. Mater. (2022)](https://doi.org/10.1038/s41524-022-00921-5)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
-Use this when the user has few labelled crystals and wants a pretrained crystal graph encoder.
+Use this when the user has few labeled crystals and wants a pretrained crystal graph encoder.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 213 MB of files) into `~/.cache/materials-skills/crystal-twins` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 213 MB of files) into `~/.cache/materials-skills/crystal-twins` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

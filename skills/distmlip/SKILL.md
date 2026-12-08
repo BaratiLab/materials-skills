@@ -3,7 +3,7 @@ name: distmlip
 description: "Library for graph-parallel multi-GPU inference with machine-learned interatomic potentials: CHGNet and TensorNet (MatGL), MACE and UMA (fairchem). It wraps the original model packages, so their features carry over. Use when the user needs MLIP simulation on a system too large for one GPU. Wraps the published tool at https://github.com/AegisIK/DistMLIP."
 metadata:
   group: "Simulation"
-  order: 18
+  order: 23
   tagline: "Multi-GPU inference for machine-learned interatomic potentials"
   venue: "arXiv:2506.02023"
 ---
@@ -18,7 +18,7 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 - License: Apache-2.0
 - Pinned commit: `9824cd4350f4acc9155cf59e5e78f74e5debf4c7` on `main`
 - Paper: [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user needs MLIP simulation on a system too large for one GPU.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/distmlip` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/distmlip` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -38,8 +38,6 @@ Run the setup and usage commands below from that directory. If a command below c
 
 Install PyTorch, then DGL for MatGL models, then from source:
 ```bash
-git clone git@github.com:AegisIK/DistMLIP.git
-cd DistMLIP
 pip install -e .[matgl]    # CHGNet, TensorNet
 pip install -e .[mace]     # MACE
 pip install -e .[fairchem] # UMA

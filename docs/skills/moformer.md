@@ -1,7 +1,7 @@
 ---
 title: moformer
 parent: Skills
-nav_order: 7
+nav_order: 11
 ---
 
 # moformer
@@ -23,7 +23,7 @@ Use this when the user wants to predict MOF properties from MOFid strings.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 526 MB of files) into `~/.cache/materials-skills/moformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 526 MB of files) into `~/.cache/materials-skills/moformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -39,7 +39,6 @@ conda install pytorch==1.10.1 cudatoolkit=11.3 -c pytorch -c conda-forge
 conda install --channel conda-forge pymatgen
 pip install transformers
 conda install -c conda-forge tensorboard
-git clone https://github.com/zcao0420/MOFormer
 ```
 
 ## Usage
@@ -57,4 +56,4 @@ Benchmark datasets are in `benchmark_datasets/` and a pre-trained model is in `c
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/MOFormer#readme) if it differs. Skill source: [`skills/moformer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/moformer/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/MOFormer#readme) if it differs. Skill source: [`skills/moformer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/moformer/SKILL.md).

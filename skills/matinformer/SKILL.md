@@ -1,23 +1,23 @@
 ---
 name: matinformer
-description: "Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenising space-group information. Use when the user wants a pretrained language model on crystals with interpretable attention. Wraps the published tool at https://github.com/hongshuh/MatInFormer."
+description: "Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenizing space-group information. Use when the user wants a pretrained language model on crystals with interpretable attention. Wraps the published tool at https://github.com/hongshuh/MatInFormer."
 metadata:
   group: "Crystals and molecules"
-  order: 6
+  order: 7
   tagline: "Pretrained language model for crystals with interpretable attention"
   venue: "arXiv:2308.16259"
 ---
 
 # matinformer
 
-Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenising space-group information.
+Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenizing space-group information.
 
 ## Source
 
 - Code: <https://github.com/hongshuh/MatInFormer>
 - Pinned commit: `8c4a7f588b6c0482326f79648f22c2758ea7c838` on `master`
 - Paper: [Huang, Magar, Xu, Barati Farimani, arXiv:2308.16259](https://arxiv.org/abs/2308.16259)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Use this when the user wants a pretrained language model on crystals with interp
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/matinformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/matinformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -42,7 +42,6 @@ conda env create -f environment.yml
 ## Usage
 
 ```bash
-cd /path/to/matinformer/
 python sgt/pretrain.py
 python sgt/mb_train.py     # Matbench
 python sgt/hoip_train.py   # hybrid organic-inorganic perovskites

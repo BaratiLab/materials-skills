@@ -1,16 +1,16 @@
 ---
 name: namd-agent
-description: "MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyse NAMD3 biomolecular MD. Wraps the published tool at https://github.com/BaratiLab/NAMD_AGENT."
+description: "MCP server for building, running and analyzing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyze NAMD3 biomolecular MD. Wraps the published tool at https://github.com/BaratiLab/NAMD_AGENT."
 metadata:
   group: "Simulation"
-  order: 26
+  order: 24
   tagline: "MCP server for building, running and analysing NAMD3 MD workflows"
   venue: "Digital Discovery 2026"
 ---
 
 # namd-agent
 
-MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation.
+MCP server for building, running and analyzing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation.
 
 ## Source
 
@@ -18,15 +18,15 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 - License: MIT
 - Pinned commit: `24c35a88fdad57f8e2f23bbde94ab7bb1c410a79` on `main`
 - Paper: [Automating MD simulations for proteins using large language models: NAMD-agent, Digital Discovery (2026)](https://doi.org/10.1039/d6dd00535g)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
-Use this when the user wants an agent to set up and analyse NAMD3 biomolecular MD.
+Use this when the user wants an agent to set up and analyze NAMD3 biomolecular MD.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/namd-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/namd-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -43,8 +43,6 @@ The script does not fetch these. You provide them:
 ## Setup
 
 ```bash
-git clone https://github.com/BaratiLab/NAMD_AGENT.git
-cd NAMD_AGENT
 conda create --name namd-agent --override-channels --channel acellera --channel conda-forge --file requirements.txt
 conda activate namd-agent
 mkdir -p runtime
@@ -54,10 +52,6 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 ```
 
 `main.py` is the stdio MCP server; register it with your MCP client as the README describes. The README expects `obabel`, `pymol` and `ffmpeg` on the path.
-
-## Limitations
-
-- Biomolecular (protein) MD rather than materials.
 
 ## Instructions for the agent
 

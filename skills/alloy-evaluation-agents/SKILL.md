@@ -3,7 +3,7 @@ name: alloy-evaluation-agents
 description: "Multi-agent workflow configuration for alloy evaluation for additive manufacturing through MCP servers (`additive-manufacturing`, `thermo-calc`, `workspace-agent`). Use when the user has Thermo-Calc and wants an agent workflow for alloy evaluation. Wraps the published tool at https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation."
 metadata:
   group: "Alloys and additive manufacturing"
-  order: 14
+  order: 18
   tagline: "Agent workflow for alloy evaluation (requires Thermo-Calc)"
   venue: "Additive Manufacturing Letters 2026"
 ---
@@ -18,7 +18,7 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 - License: MIT
 - Pinned commit: `4b46d6a532456a21b05929d156502dbeb0d5a315` on `main`
 - Paper: [Agentic additive manufacturing alloy evaluation, Additive Manufacturing Letters (2026)](https://doi.org/10.1016/j.addlet.2026.100355)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user has Thermo-Calc and wants an agent workflow for alloy eva
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 107 MB of files) into `~/.cache/materials-skills/alloy-evaluation-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 107 MB of files) into `~/.cache/materials-skills/alloy-evaluation-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

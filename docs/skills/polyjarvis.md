@@ -1,7 +1,7 @@
 ---
 title: polyjarvis
 parent: Skills
-nav_order: 11
+nav_order: 15
 ---
 
 # polyjarvis
@@ -23,7 +23,7 @@ Use this when the user wants polymer density, Tg or bulk modulus from MD.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 1886 MB of files) into `~/.cache/materials-skills/polyjarvis` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1886 MB of files) into `~/.cache/materials-skills/polyjarvis` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -35,7 +35,6 @@ Run the setup and usage commands below from that directory. If a command below c
 
 Python 3.11 and uv. No GPU, LAMMPS or API key are needed for the test suite and plan replay:
 ```bash
-git clone https://github.com/arz-2/PolyJarvis && cd PolyJarvis
 uv sync --locked
 export POLYJARVIS_MOL_PYTHON="$PWD/.venv/bin/python"
 ```
@@ -50,4 +49,4 @@ Real runs need EMC, LAMMPS and RadonPy and a GPU workstation. `orchestration/scr
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/arz-2/PolyJarvis#readme) if it differs. Skill source: [`skills/polyjarvis/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/polyjarvis/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/arz-2/PolyJarvis#readme) if it differs. Skill source: [`skills/polyjarvis/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/polyjarvis/SKILL.md).

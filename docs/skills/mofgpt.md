@@ -1,12 +1,12 @@
 ---
 title: mofgpt
 parent: Skills
-nav_order: 8
+nav_order: 12
 ---
 
 # mofgpt
 
-Pipeline that fine-tunes a generative model on MOF data, generates candidates, trains a reinforcement-learning stage towards a property target, and analyses the outputs against the training data.
+Pipeline that fine-tunes a generative model on MOF data, generates candidates, trains a reinforcement-learning stage toward a property target, and analyses the outputs against the training data.
 
 | Field | Value |
 |---|---|
@@ -22,7 +22,7 @@ Use this when the user wants to generate MOFs with a targeted property.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 627 MB of files) into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained MOFGPT model (382 MB, Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip.
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 627 MB of files) into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained MOFGPT model (382 MB, Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh
@@ -43,11 +43,15 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 ## Usage
 
 ```bash
-python run_full_pipeline.py --dataset-folders <dataset folders> --finetune-config ./config/config_finetune.yaml --rl-config ./config/rl/config.yaml --targets mean mean_plus_1std mean_plus_2std --num-generations 100 --continue-on-failure
+python run_full_pipeline.py --dataset-folders ./benchmark_datasets/finetune/hMOF_CH4_0.5_small_mofid_finetune ./benchmark_datasets/finetune/hMOF_CH4_0.05_small_mofid_finetune --finetune-config ./config/config_finetune.yaml --rl-config ./config/rl/config.yaml --targets mean mean_plus_1std mean_plus_2std --num-generations 100 --continue-on-failure
 ```
 
 Dataset analysis for setting RL targets: `python data_analysis.py --config config/rl/config.yaml --property-col 1 --property-name "CH4 adsorption" --output-dir ./analysis --target-types mean mean_plus_1std mean_plus_2std --optimization-mode higher`.
 
+## Limitations
+
+- In the pinned commit `run_full_pipeline.py` and `data_analysis.py` are in `models/`, while the README shows them at the repository root; the config paths in the commands are relative to the root, so check where the scripts expect to be run from.
+
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/srivathsanb14/MOFGPT#readme) if it differs. Skill source: [`skills/mofgpt/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/mofgpt/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/srivathsanb14/MOFGPT#readme) if it differs. Skill source: [`skills/mofgpt/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/mofgpt/SKILL.md).

@@ -1,7 +1,7 @@
 ---
 title: pretrain-roost
 parent: Skills
-nav_order: 22
+nav_order: 8
 ---
 
 # pretrain-roost
@@ -23,7 +23,7 @@ Use this when the user wants a pretrained composition model (no structure needed
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 97 MB of files) into `~/.cache/materials-skills/pretrain-roost` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 97 MB of files) into `~/.cache/materials-skills/pretrain-roost` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -40,7 +40,6 @@ conda env create -f environment.yml
 ## Usage
 
 ```bash
-cd /path/to/pretrain_roost/
 python roost-pretrain_config_ssl.py
 ```
 
@@ -52,4 +51,4 @@ Configs are `config.yaml` and `config_ssl.yaml`; element embeddings are in `el-e
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/hongshuh/PretrainRoost#readme) if it differs. Skill source: [`skills/pretrain-roost/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/pretrain-roost/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/hongshuh/PretrainRoost#readme) if it differs. Skill source: [`skills/pretrain-roost/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/pretrain-roost/SKILL.md).

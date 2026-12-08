@@ -1,7 +1,7 @@
 ---
 title: crystal-twins
 parent: Skills
-nav_order: 5
+nav_order: 6
 ---
 
 # crystal-twins
@@ -19,11 +19,11 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 
 ## When to use
 
-Use this when the user has few labelled crystals and wants a pretrained crystal graph encoder.
+Use this when the user has few labeled crystals and wants a pretrained crystal graph encoder.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 213 MB of files) into `~/.cache/materials-skills/crystal-twins` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 213 MB of files) into `~/.cache/materials-skills/crystal-twins` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -47,4 +47,4 @@ For your own dataset the README requires an `id_prop.csv` in the dataset folder.
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/RishikeshMagar/Crystal-Twins#readme) if it differs. Skill source: [`skills/crystal-twins/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/crystal-twins/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/RishikeshMagar/Crystal-Twins#readme) if it differs. Skill source: [`skills/crystal-twins/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/crystal-twins/SKILL.md).

@@ -1,7 +1,7 @@
 ---
 title: distmlip
 parent: Skills
-nav_order: 18
+nav_order: 23
 ---
 
 # distmlip
@@ -23,7 +23,7 @@ Use this when the user needs MLIP simulation on a system too large for one GPU.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/distmlip` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/distmlip` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -35,8 +35,6 @@ Run the setup and usage commands below from that directory. If a command below c
 
 Install PyTorch, then DGL for MatGL models, then from source:
 ```bash
-git clone git@github.com:AegisIK/DistMLIP.git
-cd DistMLIP
 pip install -e .[matgl]    # CHGNet, TensorNet
 pip install -e .[mace]     # MACE
 pip install -e .[fairchem] # UMA
@@ -52,4 +50,4 @@ Load an existing model with `from_existing` as the README describes. The README 
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/AegisIK/DistMLIP#readme) if it differs. Skill source: [`skills/distmlip/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/distmlip/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/AegisIK/DistMLIP#readme) if it differs. Skill source: [`skills/distmlip/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/distmlip/SKILL.md).

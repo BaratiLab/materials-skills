@@ -3,7 +3,7 @@ name: ionnet
 description: "Neural network that predicts ion concentration profiles under nanoconfinement. Use when the user wants predicted ion concentration profiles under nanoconfinement. Wraps the published tool at https://github.com/zcao0420/IonNet."
 metadata:
   group: "Nanoconfinement and membranes"
-  order: 19
+  order: 25
   tagline: "Ion concentration profiles under nanoconfinement"
   venue: "arXiv:2304.04896"
 ---
@@ -17,7 +17,7 @@ Neural network that predicts ion concentration profiles under nanoconfinement.
 - Code: <https://github.com/zcao0420/IonNet>
 - Pinned commit: `d11e0d5e037a517c8d664ce89ef43cead13e1c8b` on `main`
 - Paper: [Cao, Wang, Lorsung, Barati Farimani, arXiv:2304.04896](https://arxiv.org/abs/2304.04896)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Use this when the user wants predicted ion concentration profiles under nanoconf
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 784 MB of files) into `~/.cache/materials-skills/ionnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 784 MB of files) into `~/.cache/materials-skills/ionnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh

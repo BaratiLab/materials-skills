@@ -3,7 +3,7 @@ name: matsci-llm-agents
 description: "Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. Use when the user wants an LLM agent that coordinates materials databases and simulation tools. Wraps the published tool at https://github.com/cakshat/MatSci-LLM-Agents."
 metadata:
   group: "Data and literature"
-  order: 25
+  order: 20
   tagline: "LLM agent coordinating materials databases and simulation tools"
   venue: "Commun. Mater. 2026"
 ---
@@ -18,7 +18,7 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 - License: MIT
 - Pinned commit: `cb43dcc234cd69f26d4aabaffc118c9ed09fdf9c` on `main`
 - Paper: [Modular large language model agents for multi-task computational materials science, Commun. Mater. (2026)](https://doi.org/10.1038/s43246-025-00994-x)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use this when the user wants an LLM agent that coordinates materials databases a
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh
@@ -46,8 +46,6 @@ Needs `OPENAI_API` and `MP_API` keys in the environment.
 ```bash
 conda create -n matllm python=3.10
 conda activate matllm
-git clone https://github.com/cakshat/MatSci-LLM-Agents.git
-cd MatSci-LLM-Agents
 pip install -r requirements.txt
 ```
 
@@ -61,7 +59,7 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 
 ## Limitations
 
-- The README says the framework uses GPT-3.5-turbo. Its clone URL (`Multi-Agent-LLM-Framework-MatSci`) is the repository's former name and redirects here.
+- The README says the framework uses GPT-3.5-turbo.
 
 ## Instructions for the agent
 

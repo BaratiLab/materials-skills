@@ -1,7 +1,7 @@
 ---
 title: auglichem
 parent: Skills
-nav_order: 4
+nav_order: 5
 ---
 
 # auglichem
@@ -23,7 +23,7 @@ Use this when the user trains a crystal or molecule property model and wants aug
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/auglichem` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/auglichem` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
@@ -46,4 +46,4 @@ Usage and the augmentation list are in the library documentation: https://barati
 
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/AugLiChem#readme) if it differs. Skill source: [`skills/auglichem/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/auglichem/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/AugLiChem#readme) if it differs. Skill source: [`skills/auglichem/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/auglichem/SKILL.md).

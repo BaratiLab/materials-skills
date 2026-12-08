@@ -3,7 +3,7 @@ name: multi-view
 description: "Multimodal self-supervised pretraining that aligns a text description of the adsorbate-catalyst system (CatBERTa) with a graph embedding (Equiformer), then text-only regression for adsorption energy, plus prediction and analysis scripts. Use when the user wants the multimodal text and graph adsorption-energy model. Wraps the published tool at https://github.com/hoon-ock/multi-view."
 metadata:
   group: "Catalysis"
-  order: 21
+  order: 4
   tagline: "Multimodal (text and graph) adsorption-energy prediction"
   venue: "arXiv:2401.07408"
 ---
@@ -17,7 +17,7 @@ Multimodal self-supervised pretraining that aligns a text description of the ads
 - Code: <https://github.com/hoon-ock/multi-view>
 - Pinned commit: `8a74f97266058823fc5939d6cd0d1709ee6b6085` on `main`
 - Paper: [Ock, Badrinarayanan, Magar, Antony, Barati Farimani, arXiv:2401.07408](https://arxiv.org/abs/2401.07408)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Use this when the user wants the multimodal text and graph adsorption-energy mod
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 9.4 GB): oc20_cif_train.pkl.gz (299 MB); oc20dense_full.pkl (7 MB); oc20dense_cif_train.pkl.gz (14 MB); oc20_cif_val.pkl.gz (223 MB); checkpoint.zip (3037 MB); oc20dense_test_gnoc.pkl (2 MB); and 8 more files. Source: figshare (doi 10.6084/m9.figshare.27208356.v2).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 9.4 GB): oc20_cif_train.pkl.gz (299 MB); oc20dense_full.pkl (7 MB); oc20dense_cif_train.pkl.gz (14 MB); oc20_cif_val.pkl.gz (223 MB); checkpoint.zip (3037 MB); oc20dense_test_gnoc.pkl (2 MB); and 8 more files. Source: figshare (doi 10.6084/m9.figshare.27208356.v2).
 
 ```bash
 sh scripts/setup.sh

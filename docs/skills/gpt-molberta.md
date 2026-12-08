@@ -1,7 +1,7 @@
 ---
 title: gpt-molberta
 parent: Skills
-nav_order: 24
+nav_order: 10
 ---
 
 # gpt-molberta
@@ -23,7 +23,7 @@ Use this when the user wants language-model property prediction for molecules fr
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/gpt-molberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained RoBERTa model (328 MB, Google Drive (link in the README)); the pretrained BERT model (328 MB, Google Drive (link in the README)). Add `--no-weights` to skip. With `--with-data` it also downloads the datasets (about 100 MB): the text-description datasets (unzipped in the repository root, as the README says) (100 MB). Source: Google Drive (link in the README).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/gpt-molberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained RoBERTa model (328 MB, Google Drive (link in the README)); the pretrained BERT model (328 MB, Google Drive (link in the README)). Add `--no-weights` to skip. With `--with-data` it also downloads the datasets (about 100 MB): the text-description datasets (unzipped in the repository root, as the README says) (100 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
@@ -39,10 +39,7 @@ The script does not fetch these. You provide them:
 
 ## Setup
 
-```bash
-git clone https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa.git
-cd GPT-MolBERTa
-```
+Python 3.10.1 with openai 0.27.6, backoff 2.2.1, tokenizers 0.11.4, transformers 4.28.0 and rdkit 2023.3.2, as the README lists them. An OpenAI account and a GPT API key, saved as a text file in the repository folder, are needed to generate descriptions.
 
 ## Usage
 
@@ -53,10 +50,6 @@ python pretraining.py
 
 Configs: `config_pretrain.yaml`, `config_finetune.yaml`. The text-based MoleculeNet datasets are in `datasets/`; the fine-tuning script is `finetune.py`.
 
-## Limitations
-
-- Molecules rather than crystals.
-
 ---
 
-Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa#readme) if it differs. Skill source: [`skills/gpt-molberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gpt-molberta/SKILL.md).
+Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa#readme) if it differs. Skill source: [`skills/gpt-molberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gpt-molberta/SKILL.md).

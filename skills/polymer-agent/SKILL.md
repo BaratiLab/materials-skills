@@ -1,31 +1,31 @@
 ---
 name: polymer-agent
-description: "MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimises polymers towards property targets. Wraps the published tool at https://github.com/BaratiLab/Polymer-Agent."
+description: "MCP server for polymer inverse design and property optimization: single-property and multi-property constrained optimization, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimizes polymers toward property targets. Wraps the published tool at https://github.com/BaratiLab/Polymer-Agent."
 metadata:
   group: "Polymers"
-  order: 10
+  order: 14
   tagline: "MCP server for polymer inverse design and property optimization"
   venue: "J. Chem. Inf. Model. 2026"
 ---
 
 # polymer-agent
 
-MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints.
+MCP server for polymer inverse design and property optimization: single-property and multi-property constrained optimization, latent-space decoding and chemistry-aware constraints.
 
 ## Source
 
 - Code: <https://github.com/BaratiLab/Polymer-Agent>
 - Pinned commit: `1aa2d636862838b92cc4fed63ae4fb027e9b0920` on `main`
 - Paper: [Polymer-Agent: large language model agent for polymer design, J. Chem. Inf. Model. (2026)](https://doi.org/10.1021/acs.jcim.6c00343)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
-Use this when the user wants an agent that optimises polymers towards property targets.
+Use this when the user wants an agent that optimizes polymers toward property targets.
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).
 
 ```bash
 sh scripts/setup.sh

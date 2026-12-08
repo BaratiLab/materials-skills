@@ -3,7 +3,7 @@ name: meltpoolnet
 description: "Datasets and code for melt pool geometry, mode and defect prediction in metal additive manufacturing with machine learning. Use when the user wants melt pool predictions or the curated melt pool datasets. Wraps the published tool at https://github.com/BaratiLab/MeltpoolNet."
 metadata:
   group: "Alloys and additive manufacturing"
-  order: 13
+  order: 17
   tagline: "Melt pool prediction models and datasets for metal additive manufacturing"
   venue: "Additive Manufacturing 2022"
 ---
@@ -17,7 +17,7 @@ Datasets and code for melt pool geometry, mode and defect prediction in metal ad
 - Code: <https://github.com/BaratiLab/MeltpoolNet>
 - Pinned commit: `6d68e2acaad8d074134a7f3d843278649774d661` on `main`
 - Paper: [Akbari et al., Additive Manufacturing 55, 102817 (2022)](https://doi.org/10.1016/j.addma.2022.102817)
-- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
+- README read: 2026-12-08. Commands below are copied from it, without the clone step that the setup script performs, and were not executed by the maintainers of this repository.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Use this when the user wants melt pool predictions or the curated melt pool data
 
 ## Get the tool
 
-Run the script in this skill's folder. It clones the authors' repository (about 52 MB of files) into `~/.cache/materials-skills/meltpoolnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
+Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 52 MB of files) into `~/.cache/materials-skills/meltpoolnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
