@@ -1,6 +1,11 @@
 ---
 name: pretrain-roost
-description: Self-supervised pretraining for the composition-based Roost model, with Matbench 5-fold data and example runs. Use when the user wants a pretrained composition model (no structure needed). Wraps the published tool at https://github.com/hongshuh/PretrainRoost.
+description: "Self-supervised pretraining for the composition-based Roost model, with Matbench 5-fold data and example runs. Use when the user wants a pretrained composition model (no structure needed). Wraps the published tool at https://github.com/hongshuh/PretrainRoost."
+metadata:
+  group: "Crystals and molecules"
+  order: 22
+  tagline: "Self-supervised pretraining for the composition-based Roost model"
+  venue: "J. Chem. Inf. Model. 2024 (matched)"
 ---
 
 # pretrain-roost

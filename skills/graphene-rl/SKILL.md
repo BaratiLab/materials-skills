@@ -1,6 +1,11 @@
 ---
 name: graphene-rl
-description: CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. Use when the user wants nanopore designs for desalination from the published agent. Wraps the published tool at https://github.com/BaratiLab/Graphene-RL.
+description: "CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. Use when the user wants nanopore designs for desalination from the published agent. Wraps the published tool at https://github.com/BaratiLab/Graphene-RL."
+metadata:
+  group: "Nanoconfinement and membranes"
+  order: 20
+  tagline: "Reinforcement-learning design of graphene nanopores for desalination"
+  venue: "npj 2D Mater. Appl. 2021"
 ---
 
 # graphene-rl

@@ -1,6 +1,11 @@
 ---
 name: mofgpt
-description: Pipeline that fine-tunes a generative model on MOF data, generates candidates, trains a reinforcement-learning stage towards a property target, and analyses the outputs against the training data. Use when the user wants to generate MOFs with a targeted property. Wraps the published tool at https://github.com/srivathsanb14/MOFGPT.
+description: "Pipeline that fine-tunes a generative model on MOF data, generates candidates, trains a reinforcement-learning stage towards a property target, and analyses the outputs against the training data. Use when the user wants to generate MOFs with a targeted property. Wraps the published tool at https://github.com/srivathsanb14/MOFGPT."
+metadata:
+  group: "Porous materials"
+  order: 8
+  tagline: "Generative design of MOFs with targeted properties"
+  venue: "J. Chem. Inf. Model. 2025"
 ---
 
 # mofgpt

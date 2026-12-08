@@ -1,6 +1,11 @@
 ---
 name: polymer-agent
-description: MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimises polymers towards property targets. Wraps the published tool at https://github.com/BaratiLab/Polymer-Agent.
+description: "MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimises polymers towards property targets. Wraps the published tool at https://github.com/BaratiLab/Polymer-Agent."
+metadata:
+  group: "Polymers"
+  order: 10
+  tagline: "MCP server for polymer inverse design and property optimization"
+  venue: "J. Chem. Inf. Model. 2026"
 ---
 
 # polymer-agent

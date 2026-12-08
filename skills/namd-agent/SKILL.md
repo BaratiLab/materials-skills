@@ -1,6 +1,11 @@
 ---
 name: namd-agent
-description: MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyse NAMD3 biomolecular MD. Wraps the published tool at https://github.com/BaratiLab/NAMD_AGENT.
+description: "MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyse NAMD3 biomolecular MD. Wraps the published tool at https://github.com/BaratiLab/NAMD_AGENT."
+metadata:
+  group: "Simulation"
+  order: 26
+  tagline: "MCP server for building, running and analysing NAMD3 MD workflows"
+  venue: "Digital Discovery 2026"
 ---
 
 # namd-agent

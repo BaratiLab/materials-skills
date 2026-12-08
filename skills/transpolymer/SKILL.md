@@ -1,6 +1,11 @@
 ---
 name: transpolymer
-description: RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer property prediction. Use when the user wants polymer property predictions from SMILES with a published pretrained model. Wraps the published tool at https://github.com/ChangwenXu98/TransPolymer.
+description: "RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer property prediction. Use when the user wants polymer property predictions from SMILES with a published pretrained model. Wraps the published tool at https://github.com/ChangwenXu98/TransPolymer."
+metadata:
+  group: "Polymers"
+  order: 9
+  tagline: "Polymer property prediction from SMILES with a pretrained transformer"
+  venue: "npj Comput. Mater. 2023"
 ---
 
 # transpolymer

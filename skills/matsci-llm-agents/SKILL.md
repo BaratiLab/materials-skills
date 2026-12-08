@@ -1,6 +1,11 @@
 ---
 name: matsci-llm-agents
-description: Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. Use when the user wants an LLM agent that coordinates materials databases and simulation tools. Wraps the published tool at https://github.com/cakshat/MatSci-LLM-Agents.
+description: "Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. Use when the user wants an LLM agent that coordinates materials databases and simulation tools. Wraps the published tool at https://github.com/cakshat/MatSci-LLM-Agents."
+metadata:
+  group: "Data and literature"
+  order: 25
+  tagline: "LLM agent coordinating materials databases and simulation tools"
+  venue: "Commun. Mater. 2026"
 ---
 
 # matsci-llm-agents

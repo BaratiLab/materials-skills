@@ -1,6 +1,11 @@
 ---
 name: distmlip
-description: Library for graph-parallel multi-GPU inference with machine-learned interatomic potentials: CHGNet and TensorNet (MatGL), MACE and UMA (fairchem). It wraps the original model packages, so their features carry over. Use when the user needs MLIP simulation on a system too large for one GPU. Wraps the published tool at https://github.com/AegisIK/DistMLIP.
+description: "Library for graph-parallel multi-GPU inference with machine-learned interatomic potentials: CHGNet and TensorNet (MatGL), MACE and UMA (fairchem). It wraps the original model packages, so their features carry over. Use when the user needs MLIP simulation on a system too large for one GPU. Wraps the published tool at https://github.com/AegisIK/DistMLIP."
+metadata:
+  group: "Simulation"
+  order: 18
+  tagline: "Multi-GPU inference for machine-learned interatomic potentials"
+  venue: "arXiv:2506.02023"
 ---
 
 # distmlip

@@ -1,6 +1,11 @@
 ---
 name: gamd
-description: Graph neural network accelerated molecular dynamics: data generation from classical MD (Lennard-Jones, TIP3P, TIP4P-Ew) and DFT water data, and training. Use when the user wants a learned graph-network force model for MD. Wraps the published tool at https://github.com/BaratiLab/GAMD.
+description: "Graph neural network accelerated molecular dynamics: data generation from classical MD (Lennard-Jones, TIP3P, TIP4P-Ew) and DFT water data, and training. Use when the user wants a learned graph-network force model for MD. Wraps the published tool at https://github.com/BaratiLab/GAMD."
+metadata:
+  group: "Simulation"
+  order: 16
+  tagline: "Learned graph-network force model for molecular dynamics"
+  venue: "arXiv:2112.03383"
 ---
 
 # gamd

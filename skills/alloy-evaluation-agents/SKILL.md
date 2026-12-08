@@ -1,6 +1,11 @@
 ---
 name: alloy-evaluation-agents
-description: Multi-agent workflow configuration for alloy evaluation for additive manufacturing through MCP servers (`additive-manufacturing`, `thermo-calc`, `workspace-agent`). Use when the user has Thermo-Calc and wants an agent workflow for alloy evaluation. Wraps the published tool at https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation.
+description: "Multi-agent workflow configuration for alloy evaluation for additive manufacturing through MCP servers (`additive-manufacturing`, `thermo-calc`, `workspace-agent`). Use when the user has Thermo-Calc and wants an agent workflow for alloy evaluation. Wraps the published tool at https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation."
+metadata:
+  group: "Alloys and additive manufacturing"
+  order: 14
+  tagline: "Agent workflow for alloy evaluation (requires Thermo-Calc)"
+  venue: "Additive Manufacturing Letters 2026"
 ---
 
 # alloy-evaluation-agents

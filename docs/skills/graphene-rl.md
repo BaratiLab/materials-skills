@@ -23,13 +23,13 @@ Use this when the user wants nanopore designs for desalination from the publishe
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
+Run the script in this skill's folder. It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
 ```
 
-The tool is placed in `~/.cache/materials-skills/graphene-rl`; set `MATERIALS_SKILLS_HOME` to use another folder.
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Also needed
 

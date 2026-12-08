@@ -1,8 +1,12 @@
 ---
 name: my-new-skill
-description: One sentence on what the published tool does. Use when the user asks to <task>. Wraps the published tool at <repository URL>.
+description: "One sentence on what the published tool does. Use when the user asks to <task>. Wraps the published tool at <repository URL>."
 metadata:
-  internal: true   # hides the template from `npx skills add`; delete this line in your copy
+  internal: true   # hides the template from `npx skills add`; replace this line with the four below in your copy
+  group: "Name of an existing group, or a new one"
+  order: 27
+  tagline: "A short description for the tables"
+  venue: "Journal Year"
 ---
 
 # my-new-skill

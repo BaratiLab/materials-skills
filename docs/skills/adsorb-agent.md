@@ -22,13 +22,13 @@ Use this when the user needs the most stable adsorption configuration of an adso
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. 
+Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/adsorb-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
 
 ```bash
 sh scripts/setup.sh
 ```
 
-The tool is placed in `~/.cache/materials-skills/adsorb-agent`; set `MATERIALS_SKILLS_HOME` to use another folder.
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Setup
 

@@ -1,6 +1,11 @@
 ---
 name: moformer
-description: Structure-agnostic transformer for metal-organic framework property prediction. It takes the MOFid text string as input, so no 3D structure is needed, and is pretrained with a self-supervised framework. Use when the user wants to predict MOF properties from MOFid strings. Wraps the published tool at https://github.com/zcao0420/MOFormer.
+description: "Structure-agnostic transformer for metal-organic framework property prediction. It takes the MOFid text string as input, so no 3D structure is needed, and is pretrained with a self-supervised framework. Use when the user wants to predict MOF properties from MOFid strings. Wraps the published tool at https://github.com/zcao0420/MOFormer."
+metadata:
+  group: "Porous materials"
+  order: 7
+  tagline: "MOF property prediction from MOFid strings, without a 3D structure"
+  venue: "JACS 2023"
 ---
 
 # moformer

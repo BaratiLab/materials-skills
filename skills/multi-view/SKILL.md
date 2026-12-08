@@ -1,6 +1,11 @@
 ---
 name: multi-view
-description: Multimodal self-supervised pretraining that aligns a text description of the adsorbate-catalyst system (CatBERTa) with a graph embedding (Equiformer), then text-only regression for adsorption energy, plus prediction and analysis scripts. Use when the user wants the multimodal text and graph adsorption-energy model. Wraps the published tool at https://github.com/hoon-ock/multi-view.
+description: "Multimodal self-supervised pretraining that aligns a text description of the adsorbate-catalyst system (CatBERTa) with a graph embedding (Equiformer), then text-only regression for adsorption energy, plus prediction and analysis scripts. Use when the user wants the multimodal text and graph adsorption-energy model. Wraps the published tool at https://github.com/hoon-ock/multi-view."
+metadata:
+  group: "Catalysis"
+  order: 21
+  tagline: "Multimodal (text and graph) adsorption-energy prediction"
+  venue: "arXiv:2401.07408"
 ---
 
 # multi-view

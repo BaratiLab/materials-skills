@@ -1,6 +1,11 @@
 ---
 name: gpt-molberta
-description: Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks. Use when the user wants language-model property prediction for molecules from text descriptions. Wraps the published tool at https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa.
+description: "Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks. Use when the user wants language-model property prediction for molecules from text descriptions. Wraps the published tool at https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa."
+metadata:
+  group: "Crystals and molecules"
+  order: 24
+  tagline: "Molecular property prediction from text descriptions"
+  venue: "arXiv:2310.03030"
 ---
 
 # gpt-molberta

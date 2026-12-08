@@ -23,13 +23,13 @@ Use this when the user wants language-model property prediction for molecules fr
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. By default it also downloads the pretrained RoBERTa model (328 MB, Google Drive (link in the README)); the pretrained BERT model (328 MB, Google Drive (link in the README)). Add `--no-weights` to skip. With `--with-data` it also downloads the datasets (about 100 MB): the text-description datasets (unzipped in the repository root, as the README says) (100 MB). Source: Google Drive (link in the README).
+Run the script in this skill's folder. It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/gpt-molberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained RoBERTa model (328 MB, Google Drive (link in the README)); the pretrained BERT model (328 MB, Google Drive (link in the README)). Add `--no-weights` to skip. With `--with-data` it also downloads the datasets (about 100 MB): the text-description datasets (unzipped in the repository root, as the README says) (100 MB). Source: Google Drive (link in the README).
 
 ```bash
 sh scripts/setup.sh
 ```
 
-The tool is placed in `~/.cache/materials-skills/gpt-molberta`; set `MATERIALS_SKILLS_HOME` to use another folder.
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Also needed
 

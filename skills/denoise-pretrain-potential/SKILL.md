@@ -1,6 +1,11 @@
 ---
 name: denoise-pretrain-potential
-description: Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). Use when the user wants a pretrained neural potential or wants to pretrain one with limited labels. Wraps the published tool at https://github.com/yuyangw/Denoise-Pretrain-ML-Potential.
+description: "Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). Use when the user wants a pretrained neural potential or wants to pretrain one with limited labels. Wraps the published tool at https://github.com/yuyangw/Denoise-Pretrain-ML-Potential."
+metadata:
+  group: "Simulation"
+  order: 17
+  tagline: "Denoise pretraining of GNN potentials for molecules"
+  venue: "J. Chem. Theory Comput. 2023"
 ---
 
 # denoise-pretrain-potential

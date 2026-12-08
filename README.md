@@ -44,6 +44,8 @@ npx skills add BaratiLab/materials-skills --list
 
 ## Skills
 
+<!-- skills-table:start -->
+
 ### Catalysis
 
 | Skill | Description | Tool | Paper |
@@ -110,6 +112,7 @@ npx skills add BaratiLab/materials-skills --list
 | [`ionnet`](skills/ionnet/SKILL.md) | Ion concentration profiles under nanoconfinement | [zcao0420/IonNet](https://github.com/zcao0420/IonNet) | [arXiv:2304.04896](https://arxiv.org/abs/2304.04896) |
 | [`graphene-rl`](skills/graphene-rl/SKILL.md) | Reinforcement-learning design of graphene nanopores for desalination | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) | [npj 2D Mater. Appl. 2021](https://doi.org/10.1038/s41699-021-00246-9) |
 
+<!-- skills-table:end -->
 ## Requirements
 
 **To run a skill's setup script:** `git` and `curl`; `unzip` for the skills that download zip files; `git-lfs` for `transpolymer`. The script installs nothing else.
@@ -129,7 +132,8 @@ npx skills add BaratiLab/materials-skills --list
 skills/<skill-name>/SKILL.md            skill: source, setup, usage, limitations
 skills/<skill-name>/scripts/setup.sh    downloads the tool at its pinned commit
 _template/                              starter files for a new skill (ignored by the installer)
-docs/                                   documentation site (GitHub Pages)
+tools/sync_docs.py                      regenerates the docs pages and tables from the skills
+docs/                                   documentation site (GitHub Pages), generated from the skills
 ```
 
 ## About this collection

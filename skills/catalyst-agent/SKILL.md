@@ -1,6 +1,11 @@
 ---
 name: catalyst-agent
-description: LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resources, structure retrieval, structure modification, energy evaluation and Perplexity deep research. Reaction files for CO2RR, NRR and ORR are included. Use when the user wants an agent to retrieve bulk structures, cut facets and evaluate adsorption energies for a reaction. Wraps the published tool at https://github.com/BaratiLab/Catalyst_agent.
+description: "LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resources, structure retrieval, structure modification, energy evaluation and Perplexity deep research. Reaction files for CO2RR, NRR and ORR are included. Use when the user wants an agent to retrieve bulk structures, cut facets and evaluate adsorption energies for a reaction. Wraps the published tool at https://github.com/BaratiLab/Catalyst_agent."
+metadata:
+  group: "Catalysis"
+  order: 3
+  tagline: "MCP servers for catalyst screening: structure retrieval, modification and energy evaluation"
+  venue: "arXiv:2603.01311"
 ---
 
 # catalyst-agent

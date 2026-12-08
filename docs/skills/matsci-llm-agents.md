@@ -23,13 +23,13 @@ Use this when the user wants an LLM agent that coordinates materials databases a
 
 ## Get the tool
 
-The skill includes a script that clones the authors' repository and checks out the pinned commit. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
+Run the script in this skill's folder. It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.
 
 ```bash
 sh scripts/setup.sh
 ```
 
-The tool is placed in `~/.cache/materials-skills/matsci-llm-agents`; set `MATERIALS_SKILLS_HOME` to use another folder.
+Run the setup and usage commands below from that directory. If a command below clones the repository or downloads a model that the script already fetched, skip that line.
 
 ## Also needed
 

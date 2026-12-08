@@ -1,6 +1,11 @@
 ---
 name: matinformer
-description: Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenising space-group information. Use when the user wants a pretrained language model on crystals with interpretable attention. Wraps the published tool at https://github.com/hongshuh/MatInFormer.
+description: "Language model for interpretable materials property prediction that learns the grammar of crystallography by tokenising space-group information. Use when the user wants a pretrained language model on crystals with interpretable attention. Wraps the published tool at https://github.com/hongshuh/MatInFormer."
+metadata:
+  group: "Crystals and molecules"
+  order: 6
+  tagline: "Pretrained language model for crystals with interpretable attention"
+  venue: "arXiv:2308.16259"
 ---
 
 # matinformer

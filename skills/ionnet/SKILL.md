@@ -1,6 +1,11 @@
 ---
 name: ionnet
-description: Neural network that predicts ion concentration profiles under nanoconfinement. Use when the user wants predicted ion concentration profiles under nanoconfinement. Wraps the published tool at https://github.com/zcao0420/IonNet.
+description: "Neural network that predicts ion concentration profiles under nanoconfinement. Use when the user wants predicted ion concentration profiles under nanoconfinement. Wraps the published tool at https://github.com/zcao0420/IonNet."
+metadata:
+  group: "Nanoconfinement and membranes"
+  order: 19
+  tagline: "Ion concentration profiles under nanoconfinement"
+  venue: "arXiv:2304.04896"
 ---
 
 # ionnet

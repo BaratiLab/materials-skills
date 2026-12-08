@@ -1,6 +1,11 @@
 ---
 name: auglichem
-description: Augmentation library for crystalline and molecular systems. It also downloads the authors' benchmark datasets and provides model implementations. Use when the user trains a crystal or molecule property model and wants augmentations that come from the published library. Wraps the published tool at https://github.com/BaratiLab/AugLiChem.
+description: "Augmentation library for crystalline and molecular systems. It also downloads the authors' benchmark datasets and provides model implementations. Use when the user trains a crystal or molecule property model and wants augmentations that come from the published library. Wraps the published tool at https://github.com/BaratiLab/AugLiChem."
+metadata:
+  group: "Crystals and molecules"
+  order: 4
+  tagline: "Augmentation library for crystals and molecules, with benchmark datasets"
+  venue: "Mach. Learn.: Sci. Technol. 2022"
 ---
 
 # auglichem

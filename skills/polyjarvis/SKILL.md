@@ -1,6 +1,11 @@
 ---
 name: polyjarvis
-description: All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built cell, LAMMPS equilibration, then density, glass transition temperature and bulk modulus. Code owns every simulation file and gate; a language model makes a few bounded decisions, and the pipeline also runs with no model. Use when the user wants polymer density, Tg or bulk modulus from MD. Wraps the published tool at https://github.com/arz-2/PolyJarvis.
+description: "All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built cell, LAMMPS equilibration, then density, glass transition temperature and bulk modulus. Code owns every simulation file and gate; a language model makes a few bounded decisions, and the pipeline also runs with no model. Use when the user wants polymer density, Tg or bulk modulus from MD. Wraps the published tool at https://github.com/arz-2/PolyJarvis."
+metadata:
+  group: "Polymers"
+  order: 11
+  tagline: "All-atom MD of amorphous polymers: density, glass transition and bulk modulus"
+  venue: "arXiv:2604.02537"
 ---
 
 # polyjarvis

@@ -1,6 +1,11 @@
 ---
 name: crystal-twins
-description: Self-supervised learning framework for crystals based on the Barlow Twins loss and a SimSiamese network, with a pretrained CGCNN tested on Matbench and Materials Project data. Use when the user has few labelled crystals and wants a pretrained crystal graph encoder. Wraps the published tool at https://github.com/RishikeshMagar/Crystal-Twins.
+description: "Self-supervised learning framework for crystals based on the Barlow Twins loss and a SimSiamese network, with a pretrained CGCNN tested on Matbench and Materials Project data. Use when the user has few labelled crystals and wants a pretrained crystal graph encoder. Wraps the published tool at https://github.com/RishikeshMagar/Crystal-Twins."
+metadata:
+  group: "Crystals and molecules"
+  order: 5
+  tagline: "Self-supervised pretrained CGCNN for crystal property prediction"
+  venue: "npj Comput. Mater. 2022"
 ---
 
 # crystal-twins

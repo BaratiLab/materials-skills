@@ -1,6 +1,11 @@
 ---
 name: material-database-agent
-description: Extracts materials measurements from research articles and figures: a PDF conversion server (Marker MCP), extraction prototypes and benchmark studies on MeltpoolNet, refractory HEA/CCA and P3HT OFET data. Use when the user wants to build a materials dataset from papers. Wraps the published tool at https://github.com/BaratiLab/Material-Database-Agent.
+description: "Extracts materials measurements from research articles and figures: a PDF conversion server (Marker MCP), extraction prototypes and benchmark studies on MeltpoolNet, refractory HEA/CCA and P3HT OFET data. Use when the user wants to build a materials dataset from papers. Wraps the published tool at https://github.com/BaratiLab/Material-Database-Agent."
+metadata:
+  group: "Data and literature"
+  order: 15
+  tagline: "Extraction of materials data from research articles"
+  venue: "arXiv:2605.04278"
 ---
 
 # material-database-agent

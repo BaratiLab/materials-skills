@@ -1,6 +1,11 @@
 ---
 name: molclr
-description: Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. Wraps the published tool at https://github.com/yuyangw/MolCLR.
+description: "Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. Wraps the published tool at https://github.com/yuyangw/MolCLR."
+metadata:
+  group: "Crystals and molecules"
+  order: 23
+  tagline: "Pretrained molecular graph encoder"
+  venue: "Nat. Mach. Intell. 2022"
 ---
 
 # molclr

@@ -9,6 +9,8 @@ permalink: /skills/
 
 Skills grouped by task. Each row links to the skill's page.
 
+<!-- skills-table:start -->
+
 ### Catalysis
 
 | Skill | Description | Tool | Paper |
@@ -75,3 +77,4 @@ Skills grouped by task. Each row links to the skill's page.
 | [`ionnet`](ionnet.html) | Ion concentration profiles under nanoconfinement | [zcao0420/IonNet](https://github.com/zcao0420/IonNet) | [arXiv:2304.04896](https://arxiv.org/abs/2304.04896) |
 | [`graphene-rl`](graphene-rl.html) | Reinforcement-learning design of graphene nanopores for desalination | [BaratiLab/Graphene-RL](https://github.com/BaratiLab/Graphene-RL) | [npj 2D Mater. Appl. 2021](https://doi.org/10.1038/s41699-021-00246-9) |
 
+<!-- skills-table:end -->

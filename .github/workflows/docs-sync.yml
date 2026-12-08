@@ -1,0 +1,19 @@
+name: Docs in sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check that the docs match the skills
+        run: python tools/sync_docs.py --check
+      - name: Check the setup scripts parse
+        run: for f in skills/*/scripts/setup.sh _template/scripts/setup.sh; do sh -n "$f"; done

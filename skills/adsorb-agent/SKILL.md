@@ -1,6 +1,11 @@
 ---
 name: adsorb-agent
-description: An LLM agent that proposes and ranks adsorption configurations on catalytic surfaces; the repository also includes the algorithmic baseline `ocp-demo`. Use when the user needs the most stable adsorption configuration of an adsorbate on a surface. Wraps the published tool at https://github.com/hoon-ock/CatalystAIgent.
+description: "An LLM agent that proposes and ranks adsorption configurations on catalytic surfaces; the repository also includes the algorithmic baseline `ocp-demo`. Use when the user needs the most stable adsorption configuration of an adsorbate on a surface. Wraps the published tool at https://github.com/hoon-ock/CatalystAIgent."
+metadata:
+  group: "Catalysis"
+  order: 2
+  tagline: "LLM agent that finds the most stable adsorption configuration on a surface"
+  venue: "Digital Discovery 2026"
 ---
 
 # adsorb-agent

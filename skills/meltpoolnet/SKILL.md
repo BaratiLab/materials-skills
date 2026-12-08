@@ -1,6 +1,11 @@
 ---
 name: meltpoolnet
-description: Datasets and code for melt pool geometry, mode and defect prediction in metal additive manufacturing with machine learning. Use when the user wants melt pool predictions or the curated melt pool datasets. Wraps the published tool at https://github.com/BaratiLab/MeltpoolNet.
+description: "Datasets and code for melt pool geometry, mode and defect prediction in metal additive manufacturing with machine learning. Use when the user wants melt pool predictions or the curated melt pool datasets. Wraps the published tool at https://github.com/BaratiLab/MeltpoolNet."
+metadata:
+  group: "Alloys and additive manufacturing"
+  order: 13
+  tagline: "Melt pool prediction models and datasets for metal additive manufacturing"
+  venue: "Additive Manufacturing 2022"
 ---
 
 # meltpoolnet

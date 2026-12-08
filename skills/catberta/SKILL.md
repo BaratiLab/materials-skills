@@ -1,6 +1,11 @@
 ---
 name: catberta
-description: Predicts adsorption energy from textual descriptions of adsorbate-catalyst systems with a pre-trained RoBERTa encoder. Text is generated from the Open Catalyst Project dataset. Use when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries. Wraps the published tool at https://github.com/hoon-ock/CatBERTa.
+description: "Predicts adsorption energy from textual descriptions of adsorbate-catalyst systems with a pre-trained RoBERTa encoder. Text is generated from the Open Catalyst Project dataset. Use when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries. Wraps the published tool at https://github.com/hoon-ock/CatBERTa."
+metadata:
+  group: "Catalysis"
+  order: 1
+  tagline: "Adsorption-energy prediction from text descriptions of adsorbate-catalyst systems"
+  venue: "ACS Catal. 2023"
 ---
 
 # catberta
