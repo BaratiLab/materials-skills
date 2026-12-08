@@ -1,74 +1,75 @@
 ---
-title: Use cases
+title: Which skill do I need
 nav_order: 3
 ---
 
-# Use cases: which skill do I need?
+# Which skill do I need?
 
-All 26 skills point to a tool from the lab or a collaborator. Pick by what you want to do.
+Skills grouped by task. Each row links to the skill's page.
 
 ### Catalysis
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`catberta`](https://github.com/BaratiLab/materials-skills/tree/main/skills/catberta) | [Ock, Guntuboina, Barati Farimani, ACS Catal. 13, 16032 (2023)](https://doi.org/10.1021/acscatal.3c04956) | Predict adsorption energy from a text description of the adsorbate-catalyst system with a RoBERTa encoder, without a relaxation. |
-| [`adsorb-agent`](https://github.com/BaratiLab/materials-skills/tree/main/skills/adsorb-agent) | [Adsorb-Agent: autonomous identification of stable adsorption configurations via an LLM agent](https://github.com/hoon-ock/CatalystAIgent) | An LLM agent that proposes and ranks adsorption configurations on catalytic surfaces; the repository also includes the algorithmic baseline `ocp-demo`. |
-| [`catalyst-agent`](https://github.com/BaratiLab/materials-skills/tree/main/skills/catalyst-agent) | [Chandrasekhar, Ock, Barati Farimani, arXiv:2603.01311](https://arxiv.org/abs/2603.01311) | LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resources, structure retrieval, structure modification, energy evaluation and Perplexity deep research. Reaction files for CO2RR, NRR and ORR are included. |
-| [`multi-view`](https://github.com/BaratiLab/materials-skills/tree/main/skills/multi-view) | [Ock, Badrinarayanan, Magar, Antony, Barati Farimani, arXiv:2401.07408](https://arxiv.org/abs/2401.07408) | Multimodal self-supervised pretraining that aligns a text description of the adsorbate-catalyst system (CatBERTa) with a graph embedding (Equiformer), then text-only regression for adsorption energy, plus prediction and analysis scripts. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`catberta`](skills/catberta.html) | Adsorption-energy predictions from text descriptions of adsorbate-catalyst systems. | [hoon-ock/CatBERTa](https://github.com/hoon-ock/CatBERTa) | [link](https://doi.org/10.1021/acscatal.3c04956) |
+| [`adsorb-agent`](skills/adsorb-agent.html) | The most stable adsorption configuration of an adsorbate on a surface. | [hoon-ock/CatalystAIgent](https://github.com/hoon-ock/CatalystAIgent) | [link](https://github.com/hoon-ock/CatalystAIgent) |
+| [`catalyst-agent`](skills/catalyst-agent.html) | An agent to retrieve bulk structures, cut facets and evaluate adsorption energies for a reaction. | [BaratiLab/Catalyst_agent](https://github.com/BaratiLab/Catalyst_agent) | [link](https://arxiv.org/abs/2603.01311) |
+| [`multi-view`](skills/multi-view.html) | The multimodal text and graph adsorption-energy model. | [hoon-ock/multi-view](https://github.com/hoon-ock/multi-view) | [link](https://arxiv.org/abs/2401.07408) |
 
 ### Crystals and molecules
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`auglichem`](https://github.com/BaratiLab/materials-skills/tree/main/skills/auglichem) | [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84) | Data augmentation library for crystals and molecules, for graph-based property models. |
-| [`crystal-twins`](https://github.com/BaratiLab/materials-skills/tree/main/skills/crystal-twins) | [Magar, Wang, Barati Farimani, Crystal Twins: self-supervised learning for crystalline material property prediction](https://github.com/RishikeshMagar/Crystal-Twins) | Self-supervised learning framework for crystals based on the Barlow Twins loss and a SimSiamese network, with a pretrained CGCNN tested on Matbench and Materials Project data. |
-| [`matinformer`](https://github.com/BaratiLab/materials-skills/tree/main/skills/matinformer) | [Huang, Magar, Xu, Barati Farimani, arXiv:2308.16259](https://arxiv.org/abs/2308.16259) | Transformer language model for interpretable materials property prediction that tokenises crystal structure information including space-group symmetry. |
-| [`pretrain-roost`](https://github.com/BaratiLab/materials-skills/tree/main/skills/pretrain-roost) | [Huang, Magar, Barati Farimani, Pretraining strategies for structure agnostic material property prediction, J. Chem. Inf. Model. (2024)](https://doi.org/10.1021/acs.jcim.3c00919) | Self-supervised pretraining for the composition-based Roost model, with Matbench 5-fold data and example runs. |
-| [`molclr`](https://github.com/BaratiLab/materials-skills/tree/main/skills/molclr) | [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x) | Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. |
-| [`gpt-molberta`](https://github.com/BaratiLab/materials-skills/tree/main/skills/gpt-molberta) | [GPT-MolBERTa: GPT molecular features language model for molecular property prediction](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) | Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`auglichem`](skills/auglichem.html) | Augmentations for crystalline and molecular systems. | [BaratiLab/AugLiChem](https://github.com/BaratiLab/AugLiChem) | [link](https://doi.org/10.1088/2632-2153/ac9c84) |
+| [`crystal-twins`](skills/crystal-twins.html) | A self-supervised pretrained CGCNN for crystal property prediction. | [RishikeshMagar/Crystal-Twins](https://github.com/RishikeshMagar/Crystal-Twins) | [link](https://github.com/RishikeshMagar/Crystal-Twins) |
+| [`matinformer`](skills/matinformer.html) | A pretrained language model on crystals with interpretable attention. | [hongshuh/MatInFormer](https://github.com/hongshuh/MatInFormer) | [link](https://arxiv.org/abs/2308.16259) |
+| [`pretrain-roost`](skills/pretrain-roost.html) | A pretrained composition model (no structure needed). | [hongshuh/PretrainRoost](https://github.com/hongshuh/PretrainRoost) | [link](https://doi.org/10.1021/acs.jcim.3c00919) |
+| [`molclr`](skills/molclr.html) | A pretrained molecular graph encoder. | [yuyangw/MolCLR](https://github.com/yuyangw/MolCLR) | [link](https://doi.org/10.1038/s42256-022-00447-x) |
+| [`gpt-molberta`](skills/gpt-molberta.html) | Language-model property prediction for molecules from text descriptions. | [Suryanarayanan-Balaji/GPT-MolBERTa](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) | [link](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) |
 
 ### Porous materials
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`moformer`](https://github.com/BaratiLab/materials-skills/tree/main/skills/moformer) | [Cao, Magar, Wang, Barati Farimani, JACS 145, 2958 (2023)](https://doi.org/10.1021/jacs.2c11420) | Self-supervised transformer for metal-organic framework property prediction from MOFid strings. |
-| [`mofgpt`](https://github.com/BaratiLab/materials-skills/tree/main/skills/mofgpt) | [MOFGPT: metal-organic framework generation with reinforcement learning](https://github.com/srivathsanb14/MOFGPT) | Pipeline that fine-tunes a generative model on MOF data, generates candidates, trains a reinforcement-learning stage towards a property target, and analyses the outputs against the training data. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`moformer`](skills/moformer.html) | MOF property predictions from MOFid strings, without a 3D structure. | [zcao0420/MOFormer](https://github.com/zcao0420/MOFormer) | [link](https://doi.org/10.1021/jacs.2c11420) |
+| [`mofgpt`](skills/mofgpt.html) | Generate MOFs with a targeted property. | [srivathsanb14/MOFGPT](https://github.com/srivathsanb14/MOFGPT) | [link](https://github.com/srivathsanb14/MOFGPT) |
 
 ### Polymers
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`transpolymer`](https://github.com/BaratiLab/materials-skills/tree/main/skills/transpolymer) | [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307) | RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer property prediction. |
-| [`polymer-agent`](https://github.com/BaratiLab/materials-skills/tree/main/skills/polymer-agent) | [Polymer-Agent: LLM agent for polymer discovery](https://github.com/BaratiLab/Polymer-Agent) | MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. |
-| [`polyjarvis`](https://github.com/BaratiLab/materials-skills/tree/main/skills/polyjarvis) | [Zhao, Chandrasekhar, Barati Farimani, arXiv:2604.02537](https://arxiv.org/abs/2604.02537) | All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built cell, LAMMPS equilibration, then density, glass transition temperature and bulk modulus. Code owns every simulation file and gate; a language model makes a few bounded decisions, and the pipeline also runs with no model. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`transpolymer`](skills/transpolymer.html) | Polymer property predictions from SMILES with a published pretrained model. | [ChangwenXu98/TransPolymer](https://github.com/ChangwenXu98/TransPolymer) | [link](https://arxiv.org/abs/2209.01307) |
+| [`polymer-agent`](skills/polymer-agent.html) | An agent that optimises polymers towards property targets. | [BaratiLab/Polymer-Agent](https://github.com/BaratiLab/Polymer-Agent) | [link](https://github.com/BaratiLab/Polymer-Agent) |
+| [`polyjarvis`](skills/polyjarvis.html) | Polymer density, Tg or bulk modulus from MD. | [arz-2/PolyJarvis](https://github.com/arz-2/PolyJarvis) | [link](https://arxiv.org/abs/2604.02537) |
 
 ### Alloys and additive manufacturing
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`alloybert`](https://github.com/BaratiLab/materials-skills/tree/main/skills/alloybert) | [AlloyBERT: alloy property prediction with large language models](https://github.com/cakshat/AlloyBERT) | Transformer encoder that predicts alloy properties, such as elastic modulus and yield strength, from textual inputs. The repository includes the MPEA (Young's modulus) and RAYS (refractory yield strength) datasets. |
-| [`meltpoolnet`](https://github.com/BaratiLab/materials-skills/tree/main/skills/meltpoolnet) | [Akbari et al., Additive Manufacturing 55, 102817 (2022)](https://doi.org/10.1016/j.addma.2022.102817) | Datasets and code for melt pool geometry, mode and defect prediction in metal additive manufacturing with machine learning. |
-| [`alloy-evaluation-agents`](https://github.com/BaratiLab/materials-skills/tree/main/skills/alloy-evaluation-agents) | [Multi-agent MCP workflow for additive manufacturing alloy evaluation](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation) | Multi-agent workflow configuration for alloy evaluation for additive manufacturing through MCP servers (`additive-manufacturing`, `thermo-calc`, `workspace-agent`). |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`alloybert`](skills/alloybert.html) | Alloy property predictions from text descriptions. | [cakshat/AlloyBERT](https://github.com/cakshat/AlloyBERT) | [link](https://github.com/cakshat/AlloyBERT) |
+| [`meltpoolnet`](skills/meltpoolnet.html) | Melt pool predictions or the curated melt pool datasets. | [BaratiLab/MeltpoolNet](https://github.com/BaratiLab/MeltpoolNet) | [link](https://doi.org/10.1016/j.addma.2022.102817) |
+| [`alloy-evaluation-agents`](skills/alloy-evaluation-agents.html) | An agent workflow for alloy evaluation (requires Thermo-Calc). | [BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation) | [link](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation) |
 
 ### Data and literature
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`material-database-agent`](https://github.com/BaratiLab/materials-skills/tree/main/skills/material-database-agent) | [Material Database Agent](https://github.com/BaratiLab/Material-Database-Agent) | Extracts materials measurements from research articles and figures: a PDF conversion server (Marker MCP), extraction prototypes and benchmark studies on MeltpoolNet, refractory HEA/CCA and P3HT OFET data. |
-| [`matsci-llm-agents`](https://github.com/BaratiLab/materials-skills/tree/main/skills/matsci-llm-agents) | [Modular large language model agents for multi-task computational materials science](https://github.com/cakshat/MatSci-LLM-Agents) | Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`material-database-agent`](skills/material-database-agent.html) | Build a materials dataset from papers. | [BaratiLab/Material-Database-Agent](https://github.com/BaratiLab/Material-Database-Agent) | [link](https://github.com/BaratiLab/Material-Database-Agent) |
+| [`matsci-llm-agents`](skills/matsci-llm-agents.html) | An LLM agent that coordinates materials databases and simulation tools. | [cakshat/MatSci-LLM-Agents](https://github.com/cakshat/MatSci-LLM-Agents) | [link](https://github.com/cakshat/MatSci-LLM-Agents) |
 
 ### Simulation
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`gamd`](https://github.com/BaratiLab/materials-skills/tree/main/skills/gamd) | [Li, Meidani, Yadav, Barati Farimani, arXiv:2112.03383](https://arxiv.org/abs/2112.03383) | Graph neural network accelerated molecular dynamics: data generation from classical MD (Lennard-Jones, TIP3P, TIP4P-Ew) and DFT water data, and training. |
-| [`denoise-pretrain-potential`](https://github.com/BaratiLab/materials-skills/tree/main/skills/denoise-pretrain-potential) | [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289) | Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). |
-| [`distmlip`](https://github.com/BaratiLab/materials-skills/tree/main/skills/distmlip) | [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023) | Library for graph-parallel multi-GPU inference with machine-learned interatomic potentials: CHGNet and TensorNet (MatGL), MACE and UMA (fairchem). It wraps the original model packages, so their features carry over. |
-| [`namd-agent`](https://github.com/BaratiLab/materials-skills/tree/main/skills/namd-agent) | [Automating MD simulations for proteins using large language models: NAMD-agent](https://github.com/BaratiLab/NAMD_AGENT) | MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`gamd`](skills/gamd.html) | A learned graph-network force model for MD. | [BaratiLab/GAMD](https://github.com/BaratiLab/GAMD) | [link](https://arxiv.org/abs/2112.03383) |
+| [`denoise-pretrain-potential`](skills/denoise-pretrain-potential.html) | A pretrained neural potential or wants to pretrain one with limited labels. | [yuyangw/Denoise-Pretrain-ML-Potential](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential) | [link](https://doi.org/10.1021/acs.jctc.3c00289) |
+| [`distmlip`](skills/distmlip.html) | MLIP simulation on a system too large for one GPU. | [AegisIK/DistMLIP](https://github.com/AegisIK/DistMLIP) | [link](https://arxiv.org/abs/2506.02023) |
+| [`namd-agent`](skills/namd-agent.html) | An agent to set up and analyse NAMD3 biomolecular MD. | [BaratiLab/NAMD_AGENT](https://github.com/BaratiLab/NAMD_AGENT) | [link](https://github.com/BaratiLab/NAMD_AGENT) |
 
 ### Nanoconfinement and membranes
 
-| Skill | Paper | Best for |
-|---|---|---|
-| [`ionnet`](https://github.com/BaratiLab/materials-skills/tree/main/skills/ionnet) | [Cao, Wang, Lorsung, Barati Farimani, arXiv:2304.04896](https://arxiv.org/abs/2304.04896) | Neural network that predicts ion concentration profiles in nanochannels from channel width, molarity and ion type. |
-| [`graphene-rl`](https://github.com/BaratiLab/materials-skills/tree/main/skills/graphene-rl) | [Efficient water desalination with graphene nanopores obtained using artificial intelligence](https://github.com/zcao0420/Graphene-RL) | CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. |
+| Skill | Use it for | Tool | Paper |
+|---|---|---|---|
+| [`ionnet`](skills/ionnet.html) | Predicted ion concentration profiles under nanoconfinement. | [zcao0420/IonNet](https://github.com/zcao0420/IonNet) | [link](https://arxiv.org/abs/2304.04896) |
+| [`graphene-rl`](skills/graphene-rl.html) | Nanopore designs for desalination from the published agent. | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) | [link](https://github.com/zcao0420/Graphene-RL) |
+

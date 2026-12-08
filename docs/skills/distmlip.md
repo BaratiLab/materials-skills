@@ -1,0 +1,44 @@
+---
+title: distmlip
+parent: Skills
+nav_order: 18
+---
+
+# distmlip
+
+Library for graph-parallel multi-GPU inference with machine-learned interatomic potentials: CHGNet and TensorNet (MatGL), MACE and UMA (fairchem). It wraps the original model packages, so their features carry over.
+
+| Field | Value |
+|---|---|
+| Code | [AegisIK/DistMLIP](https://github.com/AegisIK/DistMLIP) |
+| Licence | Apache-2.0 |
+| Paper | [Han, Deng, Barati Farimani, Ceder, arXiv:2506.02023](https://arxiv.org/abs/2506.02023) |
+| Group | Simulation |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user needs MLIP simulation on a system too large for one GPU.
+
+## Setup
+
+Install PyTorch, then DGL for MatGL models, then from source:
+```bash
+git clone git@github.com:AegisIK/DistMLIP.git
+cd DistMLIP
+pip install -e .[matgl]    # CHGNet, TensorNet
+pip install -e .[mace]     # MACE
+pip install -e .[fairchem] # UMA
+python setup.py build_ext --inplace
+```
+Install only one extra.
+
+Load an existing model with `from_existing` as the README describes. The README recommends fine-tuning in the original library first.
+
+## Limitations
+
+- Single-node multi-GPU only; the README lists multi-machine inference as future work. The pip release was still `TODO` in the README.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/AegisIK/DistMLIP#readme) if it differs. Skill source: [`skills/distmlip/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/distmlip/SKILL.md).

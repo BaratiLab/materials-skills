@@ -1,0 +1,37 @@
+---
+title: material-database-agent
+parent: Skills
+nav_order: 15
+---
+
+# material-database-agent
+
+Extracts materials measurements from research articles and figures: a PDF conversion server (Marker MCP), extraction prototypes and benchmark studies on MeltpoolNet, refractory HEA/CCA and P3HT OFET data.
+
+| Field | Value |
+|---|---|
+| Code | [BaratiLab/Material-Database-Agent](https://github.com/BaratiLab/Material-Database-Agent) |
+| Licence | MIT |
+| Paper | [Material Database Agent](https://github.com/BaratiLab/Material-Database-Agent) |
+| Group | Data and literature |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user wants to build a materials dataset from papers.
+
+## Setup
+
+Python 3.10+. The offline table analyses use the standard library.
+
+## Usage
+
+```bash
+python3 analysis/reproduce.py --output build/
+```
+
+For new papers, follow `docs/extraction.md` to configure the Marker MCP server and assign documents to extraction agents.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Material-Database-Agent#readme) if it differs. Skill source: [`skills/material-database-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/material-database-agent/SKILL.md).

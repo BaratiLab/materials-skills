@@ -1,6 +1,6 @@
 ---
 name: gpt-molberta
-description: Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks. Use when the user wants language-model property prediction for molecules from text descriptions. This skill points to the published tool at https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa; it does not reimplement it.
+description: Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks. Use when the user wants language-model property prediction for molecules from text descriptions. Wraps the published tool at https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa.
 ---
 
 # gpt-molberta
@@ -12,19 +12,20 @@ Text-based molecular property prediction: molecules are described in text (atom 
 - Code: <https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa>
 - Licence: MIT
 - Paper: [GPT-MolBERTa: GPT molecular features language model for molecular property prediction](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants language-model property prediction for molecules from text descriptions.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 git clone https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa.git
 cd GPT-MolBERTa
 ```
 
-## Run
+## Usage
 
 ```bash
 python tokenization.py
@@ -33,12 +34,12 @@ python pretraining.py
 
 Configs: `config_pretrain.yaml`, `config_finetune.yaml`. The text-based MoleculeNet datasets are in `datasets/`; the fine-tuning script is `finetune.py`.
 
-## Caveats
+## Limitations
 
 - Molecules rather than crystals.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

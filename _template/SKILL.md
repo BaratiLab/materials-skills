@@ -1,6 +1,6 @@
 ---
 name: my-new-skill
-description: One sentence on what the published tool does. Use when the user asks to <verb> <thing>, mentions <keywords>, or provides <file type>. This skill points to the published tool at <repo URL>; it does not reimplement it.
+description: One sentence on what the published tool does. Use when the user asks to <task>. Wraps the published tool at <repository URL>.
 metadata:
   internal: true   # hides the template from `npx skills add`; delete this line in your copy
 ---
@@ -12,27 +12,28 @@ One or two sentences on what the tool does, taken from its README.
 ## Source
 
 - Code: <https://github.com/OWNER/REPO>
-- Licence: as GitHub reports it (omit if none is declared)
+- Licence: as GitHub reports it (omit the line if none is declared)
 - Paper: [Authors, venue, year](https://doi.org/...)
+- README read: YYYY-MM-DD. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants <task>.
 
-## Setup (from the repository README)
+## Setup
 
 Copy the install commands from the README exactly. Note Python, CUDA and licence requirements.
 
-## Run
+## Usage
 
-Copy the run commands from the README exactly, with a line on what each produces.
+Copy the run commands from the README exactly, with a line on what each produces if the README says.
 
-## Caveats
+## Limitations
 
-- Anything the README states: GPU needed, checkpoints on request, early development, valid input range.
+- Only what the README or paper states: GPU needed, checkpoints on request, early development, valid input range.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

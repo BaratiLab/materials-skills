@@ -1,0 +1,42 @@
+---
+title: graphene-rl
+parent: Skills
+nav_order: 20
+---
+
+# graphene-rl
+
+CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination.
+
+| Field | Value |
+|---|---|
+| Code | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) |
+| Licence | MIT |
+| Paper | [Efficient water desalination with graphene nanopores obtained using artificial intelligence](https://github.com/zcao0420/Graphene-RL) |
+| Group | Nanoconfinement and membranes |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user wants nanopore designs for desalination from the published agent.
+
+## Setup
+
+```bash
+git clone https://github.com/yuyangw/Graphene-RL-DQN.git
+cd Graphene-RL-DQN
+conda env create --name graphene-rl --file env.yml
+conda activate graphene-rl
+```
+The clone URL is as printed in the README; the repository is also at BaratiLab/Graphene-RL.
+
+## Usage
+
+```bash
+python cnn.py    # train the CNN
+python main.py   # train the design agent
+```
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/Graphene-RL#readme) if it differs. Skill source: [`skills/graphene-rl/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/graphene-rl/SKILL.md).

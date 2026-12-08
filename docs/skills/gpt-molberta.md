@@ -1,0 +1,45 @@
+---
+title: gpt-molberta
+parent: Skills
+nav_order: 24
+---
+
+# gpt-molberta
+
+Text-based molecular property prediction: molecules are described in text (atom types, elemental properties) instead of SMILES, and BERT and RoBERTa models are compared on MoleculeNet regression tasks.
+
+| Field | Value |
+|---|---|
+| Code | [Suryanarayanan-Balaji/GPT-MolBERTa](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) |
+| Licence | MIT |
+| Paper | [GPT-MolBERTa: GPT molecular features language model for molecular property prediction](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa) |
+| Group | Crystals and molecules |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user wants language-model property prediction for molecules from text descriptions.
+
+## Setup
+
+```bash
+git clone https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa.git
+cd GPT-MolBERTa
+```
+
+## Usage
+
+```bash
+python tokenization.py
+python pretraining.py
+```
+
+Configs: `config_pretrain.yaml`, `config_finetune.yaml`. The text-based MoleculeNet datasets are in `datasets/`; the fine-tuning script is `finetune.py`.
+
+## Limitations
+
+- Molecules rather than crystals.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa#readme) if it differs. Skill source: [`skills/gpt-molberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gpt-molberta/SKILL.md).

@@ -1,26 +1,27 @@
 ---
 name: catberta
-description: Predict adsorption energy from a text description of the adsorbate-catalyst system with a RoBERTa encoder, without a relaxation. Use when the user has OC20-style adsorbate/slab entries and wants a fast adsorption-energy estimate or the text embedding. This skill points to the published tool at https://github.com/hoon-ock/CatBERTa; it does not reimplement it.
+description: Predicts adsorption energy from textual descriptions of adsorbate-catalyst systems with a pre-trained RoBERTa encoder. Text is generated from the Open Catalyst Project dataset. Use when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries. Wraps the published tool at https://github.com/hoon-ock/CatBERTa.
 ---
 
 # catberta
 
-Predict adsorption energy from a text description of the adsorbate-catalyst system with a RoBERTa encoder, without a relaxation.
+Predicts adsorption energy from textual descriptions of adsorbate-catalyst systems with a pre-trained RoBERTa encoder. Text is generated from the Open Catalyst Project dataset.
 
 ## Source
 
 - Code: <https://github.com/hoon-ock/CatBERTa>
 - Paper: [Ock, Guntuboina, Barati Farimani, ACS Catal. 13, 16032 (2023)](https://doi.org/10.1021/acscatal.3c04956)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
-Use this when the user has OC20-style adsorbate/slab entries and wants a fast adsorption-energy estimate or the text embedding.
+Use this when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries.
 
-## Setup (from the repository README)
+## Setup
 
 Python 3.8, PyTorch 1.11, transformers 4.29 (see the README for the full list).
 
-## Run
+## Usage
 
 ```bash
 python catberta_prediction.py --target energy --base --ckpt_dir "Path/to/checkpoint" --data_path "Path/to/data"
@@ -29,12 +30,12 @@ python catberta_prediction.py --target embed --base --ckpt_dir "Path/to/checkpoi
 
 `--target energy` predicts adsorption energy; `--target embed` returns the embedding. Fine-tuning: `python finetune_regression.py`, configured in `config/ft_config.yaml`.
 
-## Caveats
+## Limitations
 
 - The README says checkpoints are available on request; they are not in the repository.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

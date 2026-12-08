@@ -1,6 +1,6 @@
 ---
 name: matsci-llm-agents
-description: Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. Use when the user wants an LLM agent that coordinates materials databases and simulation tools. This skill points to the published tool at https://github.com/cakshat/MatSci-LLM-Agents; it does not reimplement it.
+description: Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics. Use when the user wants an LLM agent that coordinates materials databases and simulation tools. Wraps the published tool at https://github.com/cakshat/MatSci-LLM-Agents.
 ---
 
 # matsci-llm-agents
@@ -12,12 +12,13 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 - Code: <https://github.com/cakshat/MatSci-LLM-Agents>
 - Licence: MIT
 - Paper: [Modular large language model agents for multi-task computational materials science](https://github.com/cakshat/MatSci-LLM-Agents)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants an LLM agent that coordinates materials databases and simulation tools.
 
-## Setup (from the repository README)
+## Setup
 
 Needs `OPENAI_API` and `MP_API` keys in the environment.
 ```bash
@@ -28,20 +29,20 @@ cd MatSci-LLM-Agents
 pip install -r requirements.txt
 ```
 
-## Run
+## Usage
 
-```bash
+```python
 from agents import MatSciAgent
 mat_sci_agent = MatSciAgent()
 mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2. List your results.")
 ```
 
-## Caveats
+## Limitations
 
 - The README says the framework uses GPT-3.5-turbo. Its clone URL (`Multi-Agent-LLM-Framework-MatSci`) is the repository's former name and redirects here.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

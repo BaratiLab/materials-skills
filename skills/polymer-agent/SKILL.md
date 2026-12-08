@@ -1,6 +1,6 @@
 ---
 name: polymer-agent
-description: MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimises polymers towards property targets. This skill points to the published tool at https://github.com/BaratiLab/Polymer-Agent; it does not reimplement it.
+description: MCP server for polymer inverse design and property optimisation: single-property and multi-property constrained optimisation, latent-space decoding and chemistry-aware constraints. Use when the user wants an agent that optimises polymers towards property targets. Wraps the published tool at https://github.com/BaratiLab/Polymer-Agent.
 ---
 
 # polymer-agent
@@ -11,12 +11,13 @@ MCP server for polymer inverse design and property optimisation: single-property
 
 - Code: <https://github.com/BaratiLab/Polymer-Agent>
 - Paper: [Polymer-Agent: LLM agent for polymer discovery](https://github.com/BaratiLab/Polymer-Agent)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants an agent that optimises polymers towards property targets.
 
-## Setup (from the repository README)
+## Setup
 
 It depends on two local polymer libraries installed in editable mode, then uv:
 ```bash
@@ -30,12 +31,12 @@ uv sync
 
 Update the paths in the configuration to your folders and register the server with your MCP client, as the README describes.
 
-## Caveats
+## Limitations
 
 - The install steps above are copied from the README as published; check them against the current repository before relying on the clone URLs.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

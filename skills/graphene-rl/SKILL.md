@@ -1,6 +1,6 @@
 ---
 name: graphene-rl
-description: CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. Use when the user wants nanopore designs for desalination from the published agent. This skill points to the published tool at https://github.com/zcao0420/Graphene-RL; it does not reimplement it.
+description: CNN surrogate and deep reinforcement learning agent that design graphene nanopores for water desalination. Use when the user wants nanopore designs for desalination from the published agent. Wraps the published tool at https://github.com/zcao0420/Graphene-RL.
 ---
 
 # graphene-rl
@@ -12,12 +12,13 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 - Code: <https://github.com/zcao0420/Graphene-RL>
 - Licence: MIT
 - Paper: [Efficient water desalination with graphene nanopores obtained using artificial intelligence](https://github.com/zcao0420/Graphene-RL)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants nanopore designs for desalination from the published agent.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 git clone https://github.com/yuyangw/Graphene-RL-DQN.git
@@ -27,15 +28,15 @@ conda activate graphene-rl
 ```
 The clone URL is as printed in the README; the repository is also at BaratiLab/Graphene-RL.
 
-## Run
+## Usage
 
 ```bash
 python cnn.py    # train the CNN
 python main.py   # train the design agent
 ```
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

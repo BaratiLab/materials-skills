@@ -1,6 +1,6 @@
 ---
 name: molclr
-description: Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. This skill points to the published tool at https://github.com/yuyangw/MolCLR; it does not reimplement it.
+description: Molecular contrastive learning of representations with graph neural networks: pretraining on unlabelled molecules and fine-tuning on property data. Use when the user wants a pretrained molecular graph encoder. Wraps the published tool at https://github.com/yuyangw/MolCLR.
 ---
 
 # molclr
@@ -12,12 +12,13 @@ Molecular contrastive learning of representations with graph neural networks: pr
 - Code: <https://github.com/yuyangw/MolCLR>
 - Licence: MIT
 - Paper: [Wang, Wang, Cao, Barati Farimani, Nat. Mach. Intell. (2022)](https://doi.org/10.1038/s42256-022-00447-x)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants a pretrained molecular graph encoder.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 conda create --name molclr python=3.7
@@ -30,7 +31,7 @@ conda install -c conda-forge tensorboard
 git clone https://github.com/yuyangw/MolCLR.git
 ```
 
-## Run
+## Usage
 
 ```bash
 python molclr.py      # pretraining; config.yaml
@@ -39,12 +40,12 @@ python finetune.py     # fine-tuning; config_finetune.yaml
 
 A pretrained checkpoint is in `ckpt/`.
 
-## Caveats
+## Limitations
 
 - Molecules rather than crystals.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

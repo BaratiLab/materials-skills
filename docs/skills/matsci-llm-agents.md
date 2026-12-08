@@ -1,0 +1,48 @@
+---
+title: matsci-llm-agents
+parent: Skills
+nav_order: 25
+---
+
+# matsci-llm-agents
+
+Multi-agent LLM framework that retrieves data from the Materials Project and MatWeb, runs continuum simulations (cellular automata, Monte Carlo Potts), generates crystal structures with CrystaLLM and runs ASE molecular dynamics.
+
+| Field | Value |
+|---|---|
+| Code | [cakshat/MatSci-LLM-Agents](https://github.com/cakshat/MatSci-LLM-Agents) |
+| Licence | MIT |
+| Paper | [Modular large language model agents for multi-task computational materials science](https://github.com/cakshat/MatSci-LLM-Agents) |
+| Group | Data and literature |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user wants an LLM agent that coordinates materials databases and simulation tools.
+
+## Setup
+
+Needs `OPENAI_API` and `MP_API` keys in the environment.
+```bash
+conda create -n matllm python=3.10
+conda activate matllm
+git clone https://github.com/cakshat/MatSci-LLM-Agents.git
+cd MatSci-LLM-Agents
+pip install -r requirements.txt
+```
+
+## Usage
+
+```python
+from agents import MatSciAgent
+mat_sci_agent = MatSciAgent()
+mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2. List your results.")
+```
+
+## Limitations
+
+- The README says the framework uses GPT-3.5-turbo. Its clone URL (`Multi-Agent-LLM-Framework-MatSci`) is the repository's former name and redirects here.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/MatSci-LLM-Agents#readme) if it differs. Skill source: [`skills/matsci-llm-agents/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/matsci-llm-agents/SKILL.md).

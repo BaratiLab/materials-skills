@@ -1,0 +1,38 @@
+---
+title: auglichem
+parent: Skills
+nav_order: 4
+---
+
+# auglichem
+
+Augmentation library for crystalline and molecular systems. It also downloads the authors' benchmark datasets and provides model implementations.
+
+| Field | Value |
+|---|---|
+| Code | [BaratiLab/AugLiChem](https://github.com/BaratiLab/AugLiChem) |
+| Licence | MIT |
+| Paper | [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84) |
+| Group | Crystals and molecules |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user trains a crystal or molecule property model and wants augmentations that come from the published library.
+
+## Setup
+
+```bash
+pip install auglichem
+```
+Needs PyTorch and torch_geometric installed first.
+
+Usage and the augmentation list are in the library documentation: https://baratilab.github.io/AugLiChem
+
+## Limitations
+
+- The README notes that macOS ARM64 is not officially supported.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/AugLiChem#readme) if it differs. Skill source: [`skills/auglichem/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/auglichem/SKILL.md).

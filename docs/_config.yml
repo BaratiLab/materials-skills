@@ -1,5 +1,5 @@
 title: Materials Skills
-description: Agent Skills that point to the tools published by the Barati Farimani Lab.
+description: Agent Skills for tools published by the Barati Farimani Lab and collaborators.
 url: https://baratilab.github.io
 baseurl: /materials-skills
 remote_theme: just-the-docs/just-the-docs@v0.12.0
@@ -8,8 +8,14 @@ plugins:
   - jekyll-seo-tag
 search_enabled: true
 color_scheme: light
+heading_anchors: true
 aux_links:
   "GitHub": ["https://github.com/BaratiLab/materials-skills"]
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/BaratiLab/materials-skills"
+gh_edit_branch: "main"
+gh_edit_source: docs
 defaults:
   - scope: {path: ""}
     values: {layout: default}

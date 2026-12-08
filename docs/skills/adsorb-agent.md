@@ -1,0 +1,44 @@
+---
+title: adsorb-agent
+parent: Skills
+nav_order: 2
+---
+
+# adsorb-agent
+
+An LLM agent that proposes and ranks adsorption configurations on catalytic surfaces; the repository also includes the algorithmic baseline `ocp-demo`.
+
+| Field | Value |
+|---|---|
+| Code | [hoon-ock/CatalystAIgent](https://github.com/hoon-ock/CatalystAIgent) |
+| Paper | [Adsorb-Agent: autonomous identification of stable adsorption configurations via an LLM agent](https://github.com/hoon-ock/CatalystAIgent) |
+| Group | Catalysis |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user needs the most stable adsorption configuration of an adsorbate on a surface.
+
+## Setup
+
+Python 3.8+.
+```bash
+pip install -r requirements.txt
+git clone https://github.com/hoon-ock/fairchem-forked.git   # adsorbate placement strategy used in the study
+```
+
+## Usage
+
+```bash
+python adsorb_agent.py --path adsorb_agent_config_file
+```
+
+Replace `adsorb_agent_config_file` with your configuration file. The README gives the `ocp-demo` baseline command separately.
+
+## Limitations
+
+- The README states the project is under construction and some features may change.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/hoon-ock/CatalystAIgent#readme) if it differs. Skill source: [`skills/adsorb-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/adsorb-agent/SKILL.md).

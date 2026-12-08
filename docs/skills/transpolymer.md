@@ -1,0 +1,41 @@
+---
+title: transpolymer
+parent: Skills
+nav_order: 9
+---
+
+# transpolymer
+
+RoBERTa-style transformer pretrained on polymer SMILES, fine-tuned for polymer property prediction.
+
+| Field | Value |
+|---|---|
+| Code | [ChangwenXu98/TransPolymer](https://github.com/ChangwenXu98/TransPolymer) |
+| Licence | MIT |
+| Paper | [Xu, Wang, Barati Farimani, npj Comput. Mater. 9, 64 (2023)](https://arxiv.org/abs/2209.01307) |
+| Group | Polymers |
+| README read | 2026-12-08 |
+
+## When to use
+
+Use this when the user wants polymer property predictions from SMILES with a published pretrained model.
+
+## Setup
+
+```bash
+conda create --name TransPolymer python=3.9
+conda activate TransPolymer
+conda install pytorch==1.12.0 torchvision torchaudio cudatoolkit=11.3 -c pytorch
+pip install transformers==4.20.1
+pip install PyYAML==6.0
+pip install fairscale==0.4.6
+conda install -c conda-forge rdkit=2022.3.4
+git clone https://github.com/ChangwenXu98/TransPolymer.git
+```
+The README also pins scikit-learn, tensorboard, torchmetrics, packaging, seaborn and opentsne.
+
+Pretraining and fine-tuning commands and the config files are in the README.
+
+---
+
+Commands are copied from the tool's README and were not executed by the maintainers of this repository. Follow the [README](https://github.com/ChangwenXu98/TransPolymer#readme) if it differs. Skill source: [`skills/transpolymer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/transpolymer/SKILL.md).

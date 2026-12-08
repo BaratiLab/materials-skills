@@ -1,6 +1,6 @@
 ---
 name: denoise-pretrain-potential
-description: Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). Use when the user wants a pretrained neural potential or wants to pretrain one with limited labels. This skill points to the published tool at https://github.com/yuyangw/Denoise-Pretrain-ML-Potential; it does not reimplement it.
+description: Denoise pretraining of invariant and equivariant GNN potentials on non-equilibrium molecules, then fine-tuning for potential prediction (ANI-1, ANI-1x, ISO17, MD22, SPICE). Use when the user wants a pretrained neural potential or wants to pretrain one with limited labels. Wraps the published tool at https://github.com/yuyangw/Denoise-Pretrain-ML-Potential.
 ---
 
 # denoise-pretrain-potential
@@ -12,12 +12,13 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 - Code: <https://github.com/yuyangw/Denoise-Pretrain-ML-Potential>
 - Licence: MIT
 - Paper: [Wang, Xu, Li, Barati Farimani, J. Chem. Theory Comput. (2023)](https://doi.org/10.1021/acs.jctc.3c00289)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants a pretrained neural potential or wants to pretrain one with limited labels.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 conda create --name ml_potential python=3.8
@@ -31,7 +32,7 @@ pip install git+https://github.com/AMLab-Amsterdam/lie_learn
 git clone https://github.com/yuyangw/Denoise-Pretrain-ML-Potential.git
 ```
 
-## Run
+## Usage
 
 ```bash
 python pretrain.py   # config_pretrain.yaml
@@ -40,8 +41,8 @@ python train.py      # fine-tuning
 
 Pre-trained `model.pth` checkpoints and configs are in the `ckpt` folder.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

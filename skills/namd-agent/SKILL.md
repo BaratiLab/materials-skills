@@ -1,6 +1,6 @@
 ---
 name: namd-agent
-description: MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyse NAMD3 biomolecular MD. This skill points to the published tool at https://github.com/BaratiLab/NAMD_AGENT; it does not reimplement it.
+description: MCP server for building, running and analysing molecular-dynamics workflows with HTMD/MoleculeKit and NAMD3: protein in water, protein-ligand, protein-protein, protein-nucleic-acid and protein-membrane systems, plus trajectory analysis, QA and PyMOL/ffmpeg visualisation. Use when the user wants an agent to set up and analyse NAMD3 biomolecular MD. Wraps the published tool at https://github.com/BaratiLab/NAMD_AGENT.
 ---
 
 # namd-agent
@@ -12,12 +12,13 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 - Code: <https://github.com/BaratiLab/NAMD_AGENT>
 - Licence: MIT
 - Paper: [Automating MD simulations for proteins using large language models: NAMD-agent](https://github.com/BaratiLab/NAMD_AGENT)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user wants an agent to set up and analyse NAMD3 biomolecular MD.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 git clone https://github.com/BaratiLab/NAMD_AGENT.git
@@ -32,12 +33,12 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 
 `main.py` is the stdio MCP server; register it with your MCP client as the README describes. The README expects `obabel`, `pymol` and `ffmpeg` on the path.
 
-## Caveats
+## Limitations
 
 - Biomolecular (protein) MD rather than materials.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.

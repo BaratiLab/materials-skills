@@ -1,23 +1,24 @@
 ---
 name: auglichem
-description: Data augmentation library for crystals and molecules, for graph-based property models. Use when the user trains a crystal or molecule property model and wants augmentations that come from the published library. This skill points to the published tool at https://github.com/BaratiLab/AugLiChem; it does not reimplement it.
+description: Augmentation library for crystalline and molecular systems. It also downloads the authors' benchmark datasets and provides model implementations. Use when the user trains a crystal or molecule property model and wants augmentations that come from the published library. Wraps the published tool at https://github.com/BaratiLab/AugLiChem.
 ---
 
 # auglichem
 
-Data augmentation library for crystals and molecules, for graph-based property models.
+Augmentation library for crystalline and molecular systems. It also downloads the authors' benchmark datasets and provides model implementations.
 
 ## Source
 
 - Code: <https://github.com/BaratiLab/AugLiChem>
 - Licence: MIT
 - Paper: [Magar et al., Mach. Learn.: Sci. Technol. 3, 045015 (2022)](https://doi.org/10.1088/2632-2153/ac9c84)
+- README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
 
 Use this when the user trains a crystal or molecule property model and wants augmentations that come from the published library.
 
-## Setup (from the repository README)
+## Setup
 
 ```bash
 pip install auglichem
@@ -26,12 +27,12 @@ Needs PyTorch and torch_geometric installed first.
 
 Usage and the augmentation list are in the library documentation: https://baratilab.github.io/AugLiChem
 
-## Caveats
+## Limitations
 
 - The README notes that macOS ARM64 is not officially supported.
 
-## Agent guidance
+## Instructions for the agent
 
-- Clone and run the published tool as described above; follow the repository README over this page if they differ.
-- Do not write substitute scripts for the tool. If it cannot run here (GPU, licence, checkpoints), say so and give the user the commands.
-- Report results as the tool outputs them, and cite the paper.
+- Use the published tool as described in its README; the README takes precedence over this page.
+- Do not write substitute scripts. If the tool cannot run in the current environment (GPU, licence, checkpoints), say so and give the user the commands.
+- Report the tool's output as produced, and cite the paper above.
