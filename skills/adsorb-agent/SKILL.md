@@ -10,7 +10,7 @@ An LLM agent that proposes and ranks adsorption configurations on catalytic surf
 ## Source
 
 - Code: <https://github.com/hoon-ock/CatalystAIgent>
-- Paper: [Adsorb-Agent: autonomous identification of stable adsorption configurations via an LLM agent](https://github.com/hoon-ock/CatalystAIgent)
+- Paper: [Adsorb-Agent: autonomous identification of stable adsorption configurations via a large language model agent (2026)](https://doi.org/10.1039/d5dd00298b)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use

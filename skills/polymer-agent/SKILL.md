@@ -10,7 +10,7 @@ MCP server for polymer inverse design and property optimisation: single-property
 ## Source
 
 - Code: <https://github.com/BaratiLab/Polymer-Agent>
-- Paper: [Polymer-Agent: LLM agent for polymer discovery](https://github.com/BaratiLab/Polymer-Agent)
+- Paper: [Polymer-Agent: large language model agent for polymer design, J. Chem. Inf. Model. (2026)](https://doi.org/10.1021/acs.jcim.6c00343)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use

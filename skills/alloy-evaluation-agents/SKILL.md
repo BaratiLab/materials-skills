@@ -11,7 +11,7 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 
 - Code: <https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation>
 - Licence: MIT
-- Paper: [Multi-agent MCP workflow for additive manufacturing alloy evaluation](https://github.com/BaratiLab/Agentic-Additive-Manufacturing-Alloy-Evaluation)
+- Paper: [Agentic additive manufacturing alloy evaluation, Additive Manufacturing Letters (2026)](https://doi.org/10.1016/j.addlet.2026.100355)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use

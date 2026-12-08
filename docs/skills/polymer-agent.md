@@ -11,7 +11,7 @@ MCP server for polymer inverse design and property optimisation: single-property
 | Field | Value |
 |---|---|
 | Code | [BaratiLab/Polymer-Agent](https://github.com/BaratiLab/Polymer-Agent) |
-| Paper | [Polymer-Agent: LLM agent for polymer discovery](https://github.com/BaratiLab/Polymer-Agent) |
+| Paper | [Polymer-Agent: large language model agent for polymer design, J. Chem. Inf. Model. (2026)](https://doi.org/10.1021/acs.jcim.6c00343) |
 | Group | Polymers |
 | README read | 2026-12-08 |
 

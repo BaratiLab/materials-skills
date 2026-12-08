@@ -11,7 +11,7 @@ Pipeline that fine-tunes a generative model on MOF data, generates candidates, t
 | Field | Value |
 |---|---|
 | Code | [srivathsanb14/MOFGPT](https://github.com/srivathsanb14/MOFGPT) |
-| Paper | [MOFGPT: metal-organic framework generation with reinforcement learning](https://github.com/srivathsanb14/MOFGPT) |
+| Paper | [MOFGPT: generative design of metal-organic frameworks using language models, J. Chem. Inf. Model. (2025)](https://doi.org/10.1021/acs.jcim.5c01625) |
 | Group | Porous materials |
 | README read | 2026-12-08 |
 

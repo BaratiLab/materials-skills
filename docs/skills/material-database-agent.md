@@ -12,7 +12,7 @@ Extracts materials measurements from research articles and figures: a PDF conver
 |---|---|
 | Code | [BaratiLab/Material-Database-Agent](https://github.com/BaratiLab/Material-Database-Agent) |
 | Licence | MIT |
-| Paper | [Material Database Agent](https://github.com/BaratiLab/Material-Database-Agent) |
+| Paper | [Material Database Agent: a multimodal agentic framework for scientific literature mining, arXiv (2026)](https://doi.org/10.48550/arxiv.2605.04278) |
 | Group | Data and literature |
 | README read | 2026-12-08 |
 

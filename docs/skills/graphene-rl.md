@@ -12,7 +12,7 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 |---|---|
 | Code | [zcao0420/Graphene-RL](https://github.com/zcao0420/Graphene-RL) |
 | Licence | MIT |
-| Paper | [Efficient water desalination with graphene nanopores obtained using artificial intelligence](https://github.com/zcao0420/Graphene-RL) |
+| Paper | [Efficient water desalination with graphene nanopores obtained using artificial intelligence, npj 2D Mater. Appl. (2021)](https://doi.org/10.1038/s41699-021-00246-9) |
 | Group | Nanoconfinement and membranes |
 | README read | 2026-12-08 |
 

@@ -11,7 +11,7 @@ Text-based molecular property prediction: molecules are described in text (atom 
 
 - Code: <https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa>
 - Licence: MIT
-- Paper: [GPT-MolBERTa: GPT molecular features language model for molecular property prediction](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa)
+- Paper: [GPT-MolBERTa: GPT molecular features language model for molecular property prediction, arXiv (2023)](https://doi.org/10.48550/arxiv.2310.03030)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use

@@ -11,7 +11,7 @@ MCP server for building, running and analysing molecular-dynamics workflows with
 
 - Code: <https://github.com/BaratiLab/NAMD_AGENT>
 - Licence: MIT
-- Paper: [Automating MD simulations for proteins using large language models: NAMD-agent](https://github.com/BaratiLab/NAMD_AGENT)
+- Paper: [Automating MD simulations for proteins using large language models: NAMD-agent, Digital Discovery (2026)](https://doi.org/10.1039/d6dd00535g)
 - README read: 2026-12-08. Commands below are copied from it and were not executed by the maintainers of this repository.
 
 ## When to use
