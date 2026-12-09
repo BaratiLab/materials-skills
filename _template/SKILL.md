@@ -43,6 +43,10 @@ Copy the install commands from the README exactly. Note Python, CUDA and license
 
 Copy the run commands from the README exactly, with a line on what each produces if the README says.
 
+## Smallest run
+
+The lightest check or example the README documents (a test suite, a demo notebook, a dry run). If it documents none, write: The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - Only what the README or paper states: GPU needed, checkpoints on request, early development, valid input range.

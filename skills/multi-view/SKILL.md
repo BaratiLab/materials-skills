@@ -47,6 +47,10 @@ python regress_predict.py --data_path <PATH_TO_DATA> --pt_ckpt_dir_path <PATH_TO
 
 Analysis scripts in `analysis/`: `parity_plot.py`, `get_section_attention.py`, `get_text_embedding.py`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - The README marks its Prerequisites section as under construction; the package pins above are the ones it lists.
@@ -54,5 +58,6 @@ Analysis scripts in `analysis/`: `parity_plot.py`, `get_section_attention.py`, `
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
+- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

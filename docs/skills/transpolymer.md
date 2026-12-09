@@ -46,6 +46,10 @@ The README also pins scikit-learn, tensorboard, torchmetrics, packaging, seaborn
 
 Pretraining and fine-tuning commands and the config files are in the README.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/ChangwenXu98/TransPolymer#readme) if it differs. Skill source: [`skills/transpolymer/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/transpolymer/SKILL.md).

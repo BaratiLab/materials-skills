@@ -44,6 +44,15 @@ python generate_lj_data.py
 
 The generated data and processed DFT data can be downloaded from the links in the README. Training commands follow in the README.
 
+## Smallest run
+
+The README's data-generation example runs classical MD for Lennard-Jones particles:
+
+```bash
+cd dataset
+python generate_lj_data.py
+```
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/GAMD#readme) if it differs. Skill source: [`skills/gamd/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gamd/SKILL.md).

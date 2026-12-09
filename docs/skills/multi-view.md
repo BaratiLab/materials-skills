@@ -44,6 +44,10 @@ python regress_predict.py --data_path <PATH_TO_DATA> --pt_ckpt_dir_path <PATH_TO
 
 Analysis scripts in `analysis/`: `parity_plot.py`, `get_section_attention.py`, `get_text_embedding.py`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - The README marks its Prerequisites section as under construction; the package pins above are the ones it lists.

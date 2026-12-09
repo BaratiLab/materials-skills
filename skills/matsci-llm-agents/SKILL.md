@@ -57,6 +57,17 @@ mat_sci_agent = MatSciAgent()
 mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2. List your results.")
 ```
 
+## Smallest run
+
+The README's example is a single prompt to the agent, which needs the `OPENAI_API` and `MP_API` values in `.env`:
+
+```python
+from agents import MatSciAgent
+mat_sci_agent = MatSciAgent()
+prompt = "Retrieve bond length and coordination information for TiO2. List your results."
+mat_sci_agent.invoke(prompt)
+```
+
 ## Limitations
 
 - The README says the framework uses GPT-3.5-turbo.
@@ -64,5 +75,6 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
+- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

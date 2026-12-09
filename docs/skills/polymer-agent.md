@@ -41,6 +41,10 @@ uv sync
 
 Update the paths in the configuration to your folders and register the server with your MCP client, as the README describes.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - The README clones the two companions without a target folder, but its `pip install -e` lines expect `transpolymer-polyagent` and `open_macromolecule-polyagent`; the script clones them under those names.

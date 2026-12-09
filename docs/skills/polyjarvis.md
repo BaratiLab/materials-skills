@@ -47,6 +47,21 @@ uv run pytest
 
 Real runs need EMC, LAMMPS and RadonPy and a GPU workstation. `orchestration/scripts/scientific_control.py` replays a captured plan without submitting anything. See `docs/architecture.md` for what a model may decide.
 
+## Smallest run
+
+The README's quickstart needs no GPU, no LAMMPS and no API key. After `uv sync --locked`, from the repository folder:
+
+```bash
+export POLYJARVIS_MOL_PYTHON="$PWD/.venv/bin/python"
+uv run pytest
+uv run python orchestration/scripts/scientific_control.py \
+  --run-name PS_replay --goal 'density, Tg and bulk modulus at 300 K' \
+  --smiles '*CC(*)c1ccccc1' --properties density,tg,bulk_modulus \
+  --plan examples/pstr_run_plan.json --dry-run
+```
+
+The first command runs the test suite (tests that need EMC, LAMMPS or RadonPy are skipped by default). The second validates a captured plan and resolves each stage without submitting anything.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/arz-2/PolyJarvis#readme) if it differs. Skill source: [`skills/polyjarvis/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/polyjarvis/SKILL.md).

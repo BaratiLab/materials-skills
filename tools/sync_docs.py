@@ -83,7 +83,7 @@ def page(s):
         L.append(f"| License | {s['license']} |")
     L += [f"| Paper | [{s['paper'][0]}]({s['paper'][1]}) |", f"| Group | {s['meta']['group']} |",
           f"| README read | {s['read']} |", ""]
-    for title in ("When to use", "Get the tool", "Also needed", "Setup", "Usage", "Limitations"):
+    for title in ("When to use", "Get the tool", "Also needed", "Setup", "Usage", "Smallest run", "Limitations"):
         if title in s["sections"]:
             L += [f"## {title}", "", s["sections"][title], ""]
     L += ["---", "",

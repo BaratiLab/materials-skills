@@ -52,6 +52,10 @@ uv run main.py <client>
 
 `<client>` is the LLM client to install the MCP tools into (Claude Desktop, Claude Code, VS Code and others, per the README).
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - Needs a Thermo-Calc license.

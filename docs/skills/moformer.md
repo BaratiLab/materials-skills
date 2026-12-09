@@ -50,6 +50,10 @@ python finetune_transformer.py   # fine-tuning; config_ft_transformer.yaml
 
 Benchmark datasets are in `benchmark_datasets/` and a pre-trained model is in `ckpt/`.
 
+## Smallest run
+
+The README provides a notebook, `demo.ipynb`, for fine-tuning and supervised training. The repository includes the benchmark datasets in `benchmark_datasets` and pretrained checkpoints in `ckpt`.
+
 ## Limitations
 
 - The README creates the environment as `myenv` but activates `moformer`; use one name for both.

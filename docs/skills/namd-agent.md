@@ -50,6 +50,25 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 
 `main.py` is the stdio MCP server; register it with your MCP client as the README describes. The README expects `obabel`, `pymol` and `ffmpeg` on the path.
 
+## Smallest run
+
+The README gives an offline check and a network smoke test. With the environment variables from its setup section:
+
+```bash
+"$HTMD_ENV_DIR/bin/python" -m py_compile "$HTMD_MCP_DIR/main.py" "$HTMD_MCP_DIR/functions.py"
+PYTHONPATH="$HTMD_MCP_DIR" "$HTMD_ENV_DIR/bin/python" -c "import main; print('MCP server import OK')"
+```
+
+With network access, the README's dispatcher test fetches ubiquitin from the RCSB PDB service:
+
+```bash
+mkdir -p runtime/smoke_test
+cd runtime/htmd-mcp-server
+"$HTMD_ENV_DIR/bin/python" functions.py fetch_pdb '{"pdb_id":"1UBQ","out_dir":"../smoke_test"}'
+```
+
+The README says not to start `main.py` directly as a smoke test, because it opens a stdio MCP loop.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/NAMD_AGENT#readme) if it differs. Skill source: [`skills/namd-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/namd-agent/SKILL.md).

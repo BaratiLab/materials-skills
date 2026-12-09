@@ -40,6 +40,10 @@ Then install PyTorch for your platform.
 
 The README is short; see the repository for the model and data.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/zcao0420/IonNet#readme) if it differs. Skill source: [`skills/ionnet/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/ionnet/SKILL.md).

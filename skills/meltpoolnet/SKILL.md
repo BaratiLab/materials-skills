@@ -42,8 +42,13 @@ Requires numpy, pandas, sklearn, XGBoost, matplotlib, scipy and hyperopt.
 
 Data: `Data/meltpoolnet_regression.csv` (melt pool geometry) and `Data/meltpoolnet_classification.csv` (modes and defects). Code is provided as notebooks.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
+- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

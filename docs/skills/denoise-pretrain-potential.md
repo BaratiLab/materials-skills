@@ -59,6 +59,10 @@ python train.py      # fine-tuning
 
 Pre-trained `model.pth` checkpoints and configs are in the `ckpt` folder.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/Denoise-Pretrain-ML-Potential#readme) if it differs. Skill source: [`skills/denoise-pretrain-potential/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/denoise-pretrain-potential/SKILL.md).

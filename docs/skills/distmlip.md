@@ -44,6 +44,10 @@ Install only one extra.
 
 Load an existing model with `from_existing` as the README describes. The README recommends fine-tuning in the original library first.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - Single-node multi-GPU only; the README lists multi-machine inference as future work. The pip release was still `TODO` in the README.

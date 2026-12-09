@@ -50,6 +50,10 @@ python pretraining.py
 
 Configs: `config_pretrain.yaml`, `config_finetune.yaml`. The text-based MoleculeNet datasets are in `datasets/`; the fine-tuning script is `finetune.py`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/Suryanarayanan-Balaji/GPT-MolBERTa#readme) if it differs. Skill source: [`skills/gpt-molberta/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/gpt-molberta/SKILL.md).

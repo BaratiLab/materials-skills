@@ -52,6 +52,10 @@ python finetune.py     # fine-tuning; config_finetune.yaml
 
 A pretrained checkpoint is in `ckpt/`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/yuyangw/MolCLR#readme) if it differs. Skill source: [`skills/molclr/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/molclr/SKILL.md).

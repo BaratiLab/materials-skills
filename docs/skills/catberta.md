@@ -50,6 +50,10 @@ python catberta_prediction.py --target embed --base --ckpt_dir "Path/to/checkpoi
 
 `--target energy` predicts adsorption energy; `--target embed` returns the embedding. Fine-tuning: `python finetune_regression.py`, configured in `config/ft_config.yaml`.
 
+## Smallest run
+
+The repository's `data` folder holds a small subset of the training and validation data, which the README describes as an illustration of the format the model uses. The full dataset is linked in the README.
+
 ## Limitations
 
 - The README says checkpoints are available on request; they are not in the repository.

@@ -48,6 +48,20 @@ python run_full_pipeline.py --dataset-folders ./benchmark_datasets/finetune/hMOF
 
 Dataset analysis for setting RL targets: `python data_analysis.py --config config/rl/config.yaml --property-col 1 --property-name "CH4 adsorption" --output-dir ./analysis --target-types mean mean_plus_1std mean_plus_2std --optimization-mode higher`.
 
+## Smallest run
+
+The README's analysis step computes dataset statistics and the reinforcement-learning targets without training a model:
+
+```bash
+python data_analysis.py \
+    --config config/rl/config.yaml \
+    --property-col 1 \
+    --property-name "CH4 adsorption" \
+    --output-dir ./analysis \
+    --target-types mean mean_plus_1std mean_plus_2std \
+    --optimization-mode higher
+```
+
 ## Limitations
 
 - In the pinned commit `run_full_pipeline.py` and `data_analysis.py` are in `models/`, while the README shows them at the repository root; the config paths in the commands are relative to the root, so check where the scripts expect to be run from.

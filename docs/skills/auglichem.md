@@ -40,6 +40,10 @@ Needs PyTorch and torch_geometric installed first.
 
 Usage and the augmentation list are in the library documentation: https://baratilab.github.io/AugLiChem
 
+## Smallest run
+
+The README points to example notebooks in the `examples/` directory for both the molecular and the crystal side of the package. They are downloaded separately and need `jupyter`.
+
 ## Limitations
 
 - The README notes that macOS ARM64 is not officially supported.

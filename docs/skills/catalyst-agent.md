@@ -54,6 +54,10 @@ uv run python main.py
 
 Servers are `cif_file_resource_server`, `structure_retrieval_server`, `structure_modification_server`, `energy_evaluation_server` and `perplexity_deep_research`. Register them with your MCP client; see `README_MCP_SERVERS.md` for each server's tools.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - `energy_evaluation_server` ships with a `fairchem` directory; check its README for model weights and access.

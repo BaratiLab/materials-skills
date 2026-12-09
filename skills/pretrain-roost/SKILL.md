@@ -48,6 +48,10 @@ python roost-pretrain_config_ssl.py
 
 Configs are `config.yaml` and `config_ssl.yaml`; element embeddings are in `el-embeddings`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - The README does not cite a paper. The link above is matched by repository owner, authors and topic (composition-only, structure-agnostic pretraining), not stated by the authors; confirm with them before citing it as the source of this code.
@@ -55,5 +59,6 @@ Configs are `config.yaml` and `config_ssl.yaml`; element embeddings are in `el-e
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
+- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

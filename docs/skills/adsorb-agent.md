@@ -46,6 +46,15 @@ python adsorb_agent.py --path adsorb_agent_config_file
 
 Replace `adsorb_agent_config_file` with your configuration file. The README gives the `ocp-demo` baseline command separately.
 
+## Smallest run
+
+The README includes a baseline algorithmic approach for comparison:
+
+```bash
+python ocp_demo.py
+python postprocess_ocpdemo.py --path result_save_path
+```
+
 ## Limitations
 
 - The README states the project is under construction and some features may change.

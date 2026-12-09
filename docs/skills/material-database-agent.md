@@ -43,6 +43,14 @@ python3 analysis/reproduce.py --output build/
 
 For new papers, follow `docs/extraction.md` to configure the Marker MCP server and assign documents to extraction agents.
 
+## Smallest run
+
+The README's reproduction step runs offline with Python 3.10 or later and the standard library, on the data in the repository:
+
+```bash
+python3 analysis/reproduce.py --output build/
+```
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/BaratiLab/Material-Database-Agent#readme) if it differs. Skill source: [`skills/material-database-agent/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/material-database-agent/SKILL.md).

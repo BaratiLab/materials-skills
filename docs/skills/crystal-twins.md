@@ -45,6 +45,10 @@ python finetune_matbench.py  # fine-tuning on Matbench
 
 For your own dataset the README requires an `id_prop.csv` in the dataset folder.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/RishikeshMagar/Crystal-Twins#readme) if it differs. Skill source: [`skills/crystal-twins/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/crystal-twins/SKILL.md).

@@ -43,6 +43,10 @@ python main.py
 
 Settings are in `config.yaml`. Data: `data/MPEA/MPEA.csv` and `data/ys_clean/ys_clean.csv`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ---
 
 Commands are copied from the tool's README, without the clone step that the setup script performs, and were not executed by the maintainers of this repository. Follow the [README](https://github.com/cakshat/AlloyBERT#readme) if it differs. Skill source: [`skills/alloybert/SKILL.md`](https://github.com/BaratiLab/materials-skills/blob/main/skills/alloybert/SKILL.md).

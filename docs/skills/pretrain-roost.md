@@ -45,6 +45,10 @@ python roost-pretrain_config_ssl.py
 
 Configs are `config.yaml` and `config_ssl.yaml`; element embeddings are in `el-embeddings`.
 
+## Smallest run
+
+The README documents no run smaller than the usage commands above.
+
 ## Limitations
 
 - The README does not cite a paper. The link above is matched by repository owner, authors and topic (composition-only, structure-agnostic pretraining), not stated by the authors; confirm with them before citing it as the source of this code.
