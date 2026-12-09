@@ -55,6 +55,8 @@ python catberta_prediction.py --target embed --base --ckpt_dir "Path/to/checkpoi
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A data sample that shows the input format. It is not a model run.
+
 The repository's `data` folder holds a small subset of the training and validation data, which the README describes as an illustration of the format the model uses. The full dataset is linked in the README.
 
 ## Limitations
@@ -64,6 +66,6 @@ The repository's `data` folder holds a small subset of the training and validati
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
-- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
+- To check an install before a long run, use the Smallest run section, and report it as a check of the installation, not as results from the tool; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

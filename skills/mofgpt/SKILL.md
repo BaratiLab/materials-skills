@@ -53,6 +53,8 @@ Dataset analysis for setting RL targets: `python data_analysis.py --config confi
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A data analysis only. It does not fine-tune, generate MOFs or train the reinforcement-learning model, so it does not exercise the generative model.
+
 The README's analysis step computes dataset statistics and the reinforcement-learning targets without training a model:
 
 ```bash
@@ -72,6 +74,6 @@ python data_analysis.py \
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
-- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
+- To check an install before a long run, use the Smallest run section, and report it as a check of the installation, not as results from the tool; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

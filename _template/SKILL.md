@@ -45,7 +45,7 @@ Copy the run commands from the README exactly, with a line on what each produces
 
 ## Smallest run
 
-The lightest check or example the README documents (a test suite, a demo notebook, a dry run). If it documents none, write: The README documents no run smaller than the usage commands above.
+The lightest check or example the README documents (a test suite, a demo notebook, a dry run). Start with a bold line saying what the run is and what it does not exercise. If the README documents none, write: The README documents no run smaller than the usage commands above.
 
 ## Limitations
 

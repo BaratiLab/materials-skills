@@ -52,6 +52,8 @@ export HTMD_ENV_DIR="$CONDA_PREFIX"
 
 ## Smallest run
 
+**Light check, not the tool's main run.** Installation and connection checks. They do not build or run a simulation.
+
 The README gives an offline check and a network smoke test. With the environment variables from its setup section:
 
 ```bash

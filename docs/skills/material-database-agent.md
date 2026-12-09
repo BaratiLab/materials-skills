@@ -45,6 +45,8 @@ For new papers, follow `docs/extraction.md` to configure the Marker MCP server a
 
 ## Smallest run
 
+**Light check, not the tool's main run.** An offline reproduction of the published tables from the stored predictions. It does not extract data from new papers.
+
 The README's reproduction step runs offline with Python 3.10 or later and the standard library, on the data in the repository:
 
 ```bash

@@ -46,6 +46,8 @@ The generated data and processed DFT data can be downloaded from the links in th
 
 ## Smallest run
 
+**Light check, not the tool's main run.** Data generation with classical MD. It does not train or run the graph-network model.
+
 The README's data-generation example runs classical MD for Lennard-Jones particles:
 
 ```bash

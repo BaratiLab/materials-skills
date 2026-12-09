@@ -48,6 +48,8 @@ Replace `adsorb_agent_config_file` with your configuration file. The README give
 
 ## Smallest run
 
+**Light check, not the tool's main run.** The baseline algorithmic approach that the README provides for comparison. It is not the LLM agent itself.
+
 The README includes a baseline algorithmic approach for comparison:
 
 ```bash

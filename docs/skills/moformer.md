@@ -52,6 +52,8 @@ Benchmark datasets are in `benchmark_datasets/` and a pre-trained model is in `c
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A demonstration notebook. It illustrates fine-tuning and is not the pretraining or benchmark runs that the usage commands above perform.
+
 The README provides a notebook, `demo.ipynb`, for fine-tuning and supervised training. The repository includes the benchmark datasets in `benchmark_datasets` and pretrained checkpoints in `ckpt`.
 
 ## Limitations

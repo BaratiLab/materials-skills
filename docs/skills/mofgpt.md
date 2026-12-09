@@ -50,6 +50,8 @@ Dataset analysis for setting RL targets: `python data_analysis.py --config confi
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A data analysis only. It does not fine-tune, generate MOFs or train the reinforcement-learning model, so it does not exercise the generative model.
+
 The README's analysis step computes dataset statistics and the reinforcement-learning targets without training a model:
 
 ```bash

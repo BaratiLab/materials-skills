@@ -59,6 +59,8 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 
 ## Smallest run
 
+**Light check, not the tool's main run.** One retrieval prompt. The agent's structure-generation and simulation tasks are separate runs.
+
 The README's example is a single prompt to the agent, which needs the `OPENAI_API` and `MP_API` values in `.env`:
 
 ```python
@@ -75,6 +77,6 @@ mat_sci_agent.invoke(prompt)
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
-- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
+- To check an install before a long run, use the Smallest run section, and report it as a check of the installation, not as results from the tool; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

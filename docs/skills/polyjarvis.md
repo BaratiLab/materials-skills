@@ -49,6 +49,8 @@ Real runs need EMC, LAMMPS and RadonPy and a GPU workstation. `orchestration/scr
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A test suite and a plan replay. They check the installation and the planning logic; they do not run molecular dynamics, so no density, Tg or bulk modulus is produced.
+
 The README's quickstart needs no GPU, no LAMMPS and no API key. After `uv sync --locked`, from the repository folder:
 
 ```bash

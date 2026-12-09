@@ -42,6 +42,8 @@ Usage and the augmentation list are in the library documentation: https://barati
 
 ## Smallest run
 
+**Light check, not the tool's main run.** Tutorial notebooks for the library. They illustrate its use and are not a full training run.
+
 The README points to example notebooks in the `examples/` directory for both the molecular and the crystal side of the package. They are downloaded separately and need `jupyter`.
 
 ## Limitations

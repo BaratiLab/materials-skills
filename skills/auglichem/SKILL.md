@@ -45,6 +45,8 @@ Usage and the augmentation list are in the library documentation: https://barati
 
 ## Smallest run
 
+**Light check, not the tool's main run.** Tutorial notebooks for the library. They illustrate its use and are not a full training run.
+
 The README points to example notebooks in the `examples/` directory for both the molecular and the crystal side of the package. They are downloaded separately and need `jupyter`.
 
 ## Limitations
@@ -54,6 +56,6 @@ The README points to example notebooks in the `examples/` directory for both the
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
-- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
+- To check an install before a long run, use the Smallest run section, and report it as a check of the installation, not as results from the tool; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

@@ -52,6 +52,8 @@ python catberta_prediction.py --target embed --base --ckpt_dir "Path/to/checkpoi
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A data sample that shows the input format. It is not a model run.
+
 The repository's `data` folder holds a small subset of the training and validation data, which the README describes as an illustration of the format the model uses. The full dataset is linked in the README.
 
 ## Limitations

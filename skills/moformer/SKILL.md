@@ -55,6 +55,8 @@ Benchmark datasets are in `benchmark_datasets/` and a pre-trained model is in `c
 
 ## Smallest run
 
+**Light check, not the tool's main run.** A demonstration notebook. It illustrates fine-tuning and is not the pretraining or benchmark runs that the usage commands above perform.
+
 The README provides a notebook, `demo.ipynb`, for fine-tuning and supervised training. The repository includes the benchmark datasets in `benchmark_datasets` and pretrained checkpoints in `ckpt`.
 
 ## Limitations
@@ -64,6 +66,6 @@ The README provides a notebook, `demo.ipynb`, for fine-tuning and supervised tra
 ## Instructions for the agent
 
 - Run `scripts/setup.sh` first to get the published tool, then use it as described in its README; the README takes precedence over this page.
-- To check an install before a long run, use the Smallest run section; if the README documents none, say so instead of inventing one.
+- To check an install before a long run, use the Smallest run section, and report it as a check of the installation, not as results from the tool; if the README documents none, say so instead of inventing one.
 - Do not write substitute scripts. If the tool cannot run in the current environment (GPU, license, checkpoints), say so and give the user the commands.
 - Report the tool's output as produced, and cite the paper above.

@@ -56,6 +56,8 @@ mat_sci_agent.invoke("Retrieve bond length and coordination information for TiO2
 
 ## Smallest run
 
+**Light check, not the tool's main run.** One retrieval prompt. The agent's structure-generation and simulation tasks are separate runs.
+
 The README's example is a single prompt to the agent, which needs the `OPENAI_API` and `MP_API` values in `.env`:
 
 ```python
