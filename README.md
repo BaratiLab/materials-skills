@@ -1,11 +1,12 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Materials Skills: 26 Agent Skills for published materials tools" width="100%"></p>
 
-<p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning reading list, then a tour of the skills"></a></p>
+<p align="center"><a href="https://baratilab.github.io/materials-skills/video.html"><img src="docs/media/preview_full.gif" width="100%" alt="Overview video: a Monday-morning scenario, then a tour of the skills"></a></p>
 
-<p align="center"><sub>Preview at 5x speed. <a href="https://baratilab.github.io/materials-skills/video.html">Watch the video (2:26)</a> or <a href="docs/media/ms_full.mp4">download the MP4</a>. A Monday-morning scenario, then a tour of the skills and the tool behind each.</sub></p>
+<p align="center"><b><a href="https://baratilab.github.io/materials-skills/video.html">&#9654; Watch the 2-minute video</a></b>: a scientist's Monday morning with the skills, then a tour of the library<br>
+<sub>Preview runs at 5x speed. <a href="docs/media/ms_full.mp4">Download the full MP4</a> (2:26).</sub></p>
 
 <p align="center">
-<a href="https://baratilab.github.io/materials-skills/">Documentation</a> &middot;
+<a href="https://baratilab.github.io/materials-skills/"><b>Documentation</b></a> &middot;
 <a href="#install">Install</a> &middot;
 <a href="#skills">Skills</a> &middot;
 <a href="#workflows">Workflows</a> &middot;

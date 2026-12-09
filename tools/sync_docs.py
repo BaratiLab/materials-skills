@@ -162,7 +162,7 @@ def build():
     idx = ROOT / "docs" / "index.md"
     out[idx] = re.sub(r"is a set of \d+ \[Agent Skills\]", f"is a set of {n} [Agent Skills]", idx.read_text())
     banner = ROOT / "docs" / "img" / "banner.svg"
-    out[banner] = re.sub(r">\d+ Agent Skills", f">{n} Agent Skills", banner.read_text())
+    out[banner] = re.sub(r"\b\d+ Agent Skills", f"{n} Agent Skills", banner.read_text())
     return out, {p.name for p in out if p.parent == ROOT / "docs" / "skills"}
 
 
