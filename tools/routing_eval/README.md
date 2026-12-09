@@ -2,14 +2,14 @@
 
 Checks whether an agent picks the right skill from a plain-language request. It measures the match between the request and the skill descriptions; it does not run any tool.
 
-`prompts.csv` has 67 prompts in four kinds:
+`prompts.csv` has 95 prompts in four kinds. Ids starting with `p` use the vocabulary of the skill descriptions; ids starting with `h` are held-out requests in plain scientist wording, which is the harder test:
 
 | Kind | Count | Passes when the agent |
 |---|---|---|
-| `single` | 53 | loads exactly the expected skill |
+| `single` | 79 | loads exactly the expected skill |
 | `ambiguous` | 6 | loads only skills from the expected set, or asks which one the user means |
 | `multi` | 4 | loads all the skills of the expected workflow and no others |
-| `negative` | 4 | loads no skill (requests unrelated to materials tools) |
+| `negative` | 6 | loads no skill (requests unrelated to materials tools) |
 
 `over` in the results means the expected skill or skills were loaded together with extra ones.
 

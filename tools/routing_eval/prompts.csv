@@ -66,3 +66,31 @@ p064,negative,Write a Python function that merges two sorted lists.,none
 p065,negative,"Explain what a space group is, in two paragraphs.",none
 p066,negative,Fit a linear regression to this CSV with scikit-learn.,none
 p067,negative,What is the melting point of copper?,none
+h001,single,"I have a spreadsheet of 400 perovskite formulas and measured band gaps, no crystal files. What can I train?",pretrain-roost
+h002,single,We want to know how salty water behaves squeezed into 1 nm slits. Which ions pile up near the walls?,ionnet
+h003,single,Our lab screens porous crystals for storing natural gas. Propose new candidates beyond the database.,mofgpt
+h004,single,"Given polymer repeat units as strings, estimate which ones are stiffest without running simulations.",transpolymer
+h005,single,Can you simulate how polypropylene turns glassy as it cools and tell me where it becomes rigid?,polyjarvis
+h006,single,My GNN potential works on 5k atoms but runs out of memory at 500k. What are my options?,distmlip
+h007,single,I want to hand an LLM a protein structure and have it set up a ligand-bound simulation.,namd-agent
+h008,single,There is a folder of 300 PDFs on high-entropy alloys; I want a clean table of strengths and temperatures.,material-database-agent
+h009,single,Which laser settings avoid keyholing in my powder-bed prints? There is published data.,meltpoolnet
+h010,single,Teach a model to guess steel hardness from a sentence describing its recipe.,alloybert
+h011,single,Where on this stepped copper surface does hydrogen prefer to sit?,adsorb-agent
+h012,single,"Pull the silver crystal from the database, slice it along (111), and get binding energies for oxygen.",catalyst-agent
+h013,single,Describe each catalytic system in words and have a language model estimate how strongly the molecule sticks.,catberta
+h014,single,I have a few DFT labels for organic molecules and want a neural force field without starting from scratch.,denoise-pretrain-potential
+h015,single,Make my water simulations run faster using a learned model of the forces.,gamd
+h016,single,Find a pore pattern in a carbon sheet that lets water through but keeps salt out.,graphene-rl
+h017,single,My small-molecule dataset has few labels. How do I get a better starting point for a graph network?,molclr
+h018,single,Turn molecules into short written descriptions and let a language model predict solubility.,gpt-molberta
+h019,single,"I want to ask an AI to look up TiO2 data online, then build a cell and run a quick MD.",matsci-llm-agents
+h020,single,"Flip, rotate or perturb crystal graphs to expand a small training set.",auglichem
+h021,single,Which space group explains why this model predicts a higher formation energy? I want attention maps.,matinformer
+h022,single,I need a self-supervised representation for materials with only a few hundred labeled structures.,crystal-twins
+h023,single,Can I train a model on text strings of framework building blocks to predict surface area?,moformer
+h024,single,I own a Thermo-Calc license and want automated checks on candidate printable alloys.,alloy-evaluation-agents
+h025,single,Combine text and structure representations to rank adsorption energies without relaxing anything.,multi-view
+h026,single,Make a better polymer for a flexible battery electrolyte. You pick the target properties and iterate.,polymer-agent
+h027,negative,Convert this CSV of materials to JSON.,none
+h028,negative,Plot band structures from this VASP output.,none
