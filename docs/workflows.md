@@ -5,7 +5,7 @@ nav_order: 3
 
 # Workflows
 
-Some tasks need more than one tool. Each workflow below chains skills from this collection. The steps use each tool as its README describes. The tools do not pipe into each other: the agent carries results from one to the next, and each workflow says what is carried and what it checks first.
+Some tasks need more than one tool. These are sample workflows that can be run with the skills in this collection. You describe the task in plain language; you do not need to name a tool or a model, and the agent picks the skills. The steps use each tool as its README describes. The tools do not pipe into each other: the agent carries results from one to the next, and each workflow says what is carried and what it checks first.
 
 ## Design a MOF for a target property
 
@@ -16,9 +16,9 @@ Generate metal-organic framework candidates toward a property target and compare
 
 **Hand-off.** Both tools work from MOFid strings. The agent checks the column layout of mofgpt's generation CSVs against the dataset layout MOFormer's config expects before pointing one at the other.
 
-Try asking:
+Sample request:
 
-> Generate MOFs with high CH4 adsorption using MOFGPT, then use MOFormer to rank them.
+> Generate new MOF candidates with high methane adsorption, then rank them with a property predictor.
 
 ## From polymer property prediction to simulation
 
@@ -30,9 +30,9 @@ Predict and optimize polymer properties, then check the best candidate with mole
 
 **Hand-off.** The carried item is a repeat-unit SMILES with `*` at the chain ends, the form PolyJarvis takes (for example `*CC(*)c1ccccc1`). The agent converts the candidate to that form if needed.
 
-Try asking:
+Sample request:
 
-> Find a polymer with a higher glass transition temperature, then run PolyJarvis on the best candidate.
+> Find a polymer with a higher glass transition temperature, then simulate the best candidate to confirm its density and Tg.
 
 ## Find and score adsorption configurations on a catalyst
 
@@ -45,9 +45,9 @@ Go from a reaction to adsorption energies, with a fast text-based model as a cro
 
 **Hand-off.** The carried items are the surface (a CIF file) and the adsorbate. catberta and multi-view take OC20-style entries, so the agent describes the system in that form before using them.
 
-Try asking:
+Sample request:
 
-> Evaluate CO adsorption on copper facets with the catalyst agent, then find the most stable site with Adsorb-Agent.
+> Evaluate CO adsorption on copper facets, then find the most stable adsorption site.
 
 ## From papers to alloy evaluation
 
@@ -60,9 +60,9 @@ Build a dataset from the literature, train property models, and evaluate alloys 
 
 **Hand-off.** Tables travel between the tools as CSV files. The agent maps the extracted columns to the inputs each model's config expects.
 
-Try asking:
+Sample request:
 
-> Extract yield-strength data from these papers, train AlloyBERT on it, then evaluate the top alloys with the Thermo-Calc agents.
+> Extract yield-strength data from these papers, train a model on it, then evaluate the top alloys with Thermo-Calc.
 
 ## Train on few labels with self-supervised pretraining
 
@@ -74,7 +74,7 @@ Start from a pretrained encoder and fine-tune it on a small labeled set, with au
 
 **Hand-off.** Choose by data type: crystal-twins for crystals, molclr for molecules. AugLiChem is a library, so the agent imports its augmentations into the fine-tuning code rather than running a pipeline.
 
-Try asking:
+Sample request:
 
-> I have 200 labeled crystals. Fine-tune the Crystal Twins pretrained encoder on them.
+> I have 200 labeled crystals. Fine-tune a pretrained self-supervised encoder on them.
 
