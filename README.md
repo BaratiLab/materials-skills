@@ -36,6 +36,8 @@ npx skills add BaratiLab/materials-skills --all -g -a claude-code
 npx skills add BaratiLab/materials-skills --list
 ```
 
+`--all` also installs `materials-skills-guide`, a routing skill that helps the agent choose between the tool skills and chain them. It runs nothing itself, so `--list` shows one more entry than the skill count.
+
 ## Using a skill
 
 1. **Install** the skills you need (see above).
@@ -145,6 +147,7 @@ Tasks that chain several skills. The [Workflows page](https://baratilab.github.i
 ```
 skills/<skill-name>/SKILL.md            skill: source, setup, usage, limitations
 skills/<skill-name>/scripts/setup.sh    downloads the tool at its pinned commit
+skills/materials-skills-guide/SKILL.md  routing skill: which skill fits which task, and how to chain them
 _template/                              starter files for a new skill (ignored by the installer)
 tools/sync_docs.py                      regenerates the docs pages and tables from the skills
 docs/                                   documentation site (GitHub Pages), generated from the skills

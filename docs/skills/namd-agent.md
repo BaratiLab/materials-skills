@@ -48,7 +48,30 @@ export HTMD_MCP_DIR="$PWD/runtime/htmd-mcp-server"
 export HTMD_ENV_DIR="$CONDA_PREFIX"
 ```
 
-`main.py` is the stdio MCP server; register it with your MCP client as the README describes. The README expects `obabel`, `pymol` and `ffmpeg` on the path.
+`main.py` is the stdio MCP server. The README gives this entry for the JSON configuration of an MCP client; replace every placeholder with an absolute path, because many clients do not expand `~` or shell variables:
+
+```json
+{
+  "mcpServers": {
+    "namd-agent": {
+      "type": "stdio",
+      "command": "/absolute/path/to/environment/bin/python",
+      "args": ["/absolute/path/to/NAMD_AGENT/runtime/htmd-mcp-server/main.py"],
+      "env": {
+        "HTMD_PYTHON": "/absolute/path/to/environment/bin/python",
+        "NAMD3_BIN": "/absolute/path/to/namd3",
+        "OBABEL_BIN": "/absolute/path/to/environment/bin/obabel",
+        "PYMOL_BIN": "/absolute/path/to/environment/bin/pymol",
+        "FFMPEG_BIN": "/absolute/path/to/environment/bin/ffmpeg",
+        "HTMD_MCP_SWISSPARAM_CACHE": "/absolute/path/to/NAMD_AGENT/runtime/swissparam_cache",
+        "HTMD_MCP_LOG": "INFO"
+      }
+    }
+  }
+}
+```
+
+Restart the client after editing its configuration. `HTMD_PYTHON` and `NAMD3_BIN` are the essential variables. For registering with a specific client (Claude Code, Codex, a JSON config), see the `materials-skills-guide` skill.
 
 ## Smallest run
 

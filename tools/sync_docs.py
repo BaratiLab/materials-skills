@@ -117,9 +117,19 @@ def between_markers(text, block, path):
     return f"{head}{START}\n\n{block}\n\n{END}{tail}"
 
 
+GUIDE = "materials-skills-guide"   # routing skill: not counted, not listed in the tables
+
+
 def build():
-    skills = sorted((parse(p) for p in (ROOT / "skills").glob("*/SKILL.md")), key=lambda s: int(s["meta"]["order"]))
+    skills = sorted((parse(p) for p in (ROOT / "skills").glob("*/SKILL.md") if p.parent.name != GUIDE),
+                    key=lambda s: int(s["meta"]["order"]))
     n = len(skills)
+    guide = ROOT / "skills" / GUIDE / "SKILL.md"
+    if not guide.is_file():
+        raise SystemExit(f"skills/{GUIDE}/SKILL.md is missing")
+    for s in skills:
+        if f"`{s['name']}`" not in guide.read_text():
+            raise SystemExit(f"skills/{GUIDE}/SKILL.md does not mention the skill {s['name']}")
     orders = [int(s["meta"]["order"]) for s in skills]
     if orders != list(range(1, n + 1)):
         raise SystemExit(f"metadata.order must be 1..{n} with no gaps or repeats (found {orders})")
@@ -137,7 +147,7 @@ def build():
     for path in (ROOT / "docs" / "workflows.md", ROOT / "README.md"):
         if path.is_file():
             for ref in re.findall(r"(?<![\w-])skills/([a-z0-9-]+)(?:\.html|/SKILL\.md)", path.read_text()):
-                if ref not in names:
+                if ref not in names and ref != GUIDE:
                     raise SystemExit(f"{path.relative_to(ROOT)} links to a skill that does not exist: {ref}")
     out = {}
     for s in skills:

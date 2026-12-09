@@ -39,7 +39,7 @@ pip install -e ./open_macromolecule-polyagent
 uv sync
 ```
 
-Update the paths in the configuration to your folders and register the server with your MCP client, as the README describes.
+Update the paths in the configuration to your folders and register the server with your MCP client, as the README describes. For registering with a specific client (Claude Code, Codex, a JSON config), see the `materials-skills-guide` skill.
 
 ## Smallest run
 

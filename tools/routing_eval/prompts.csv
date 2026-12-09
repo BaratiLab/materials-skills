@@ -1,0 +1,68 @@
+id,kind,prompt,expected
+p001,single,Predict the adsorption energy of *OH on a Cu(111) entry from the Open Catalyst text descriptions.,catberta
+p002,single,I have OC20-style adsorbate-catalyst entries described in text. Get me adsorption-energy predictions and embeddings.,catberta
+p003,single,Use the model that aligns text descriptions of adsorbate-catalyst systems with graph embeddings to regress adsorption energy.,multi-view
+p004,single,I want text-only adsorption energy regression from a model pretrained on both text and graphs.,multi-view
+p005,single,Which site is the most stable for CO on this Pt surface? Have an LLM agent search adsorption configurations.,adsorb-agent
+p006,single,Find the lowest-energy adsorption configuration of an adsorbate on my slab and filter out the anomalous relaxations.,adsorb-agent
+p007,single,"For CO2 reduction, pull bulk structures, cut the facets and evaluate adsorption energies with MCP servers.",catalyst-agent
+p008,single,"Set up the MCP servers that retrieve crystal structures, modify surfaces and compute adsorption energies.",catalyst-agent
+p009,single,Add augmentations to my crystal property model's training data using a published augmentation library.,auglichem
+p010,single,I train a molecule property model and want graph augmentations from a library built for chemistry.,auglichem
+p011,single,I have only a few hundred labeled crystals. Give me a pretrained crystal graph encoder to fine-tune.,crystal-twins
+p012,single,Fine-tune a self-supervised CGCNN trained with Barlow Twins on my Matbench-style task.,crystal-twins
+p013,single,Train a language model on crystals that tokenizes space-group information and shows interpretable attention.,matinformer
+p014,single,I want a transformer for materials property prediction that learns crystallographic grammar from the space group.,matinformer
+p015,single,"Pretrain a composition-only model with self-supervision; I have no structures, just formulas.",pretrain-roost
+p016,single,"Use a pretrained composition model, structure-agnostic, to predict a property from chemical formulas.",pretrain-roost
+p017,single,Predict gas uptake for my MOFs from their MOFid strings.,moformer
+p018,single,I need a structure-agnostic transformer for metal-organic framework property prediction.,moformer
+p019,single,Generate new MOFs that target high methane adsorption using reinforcement learning on a pretrained generative model.,mofgpt
+p020,single,Fine-tune a generative model on hMOF data and sample candidate frameworks toward a property target.,mofgpt
+p021,single,Predict polymer properties from SMILES with a pretrained transformer.,transpolymer
+p022,single,Fine-tune a polymer language model on my CSV of repeat-unit SMILES and band gaps.,transpolymer
+p023,single,"Optimize a polymer toward a target property with constraints on chemistry, using an agent.",polymer-agent
+p024,single,I want inverse design of polymers: decode from latent space under multi-property constraints.,polymer-agent
+p025,single,"Run all-atom MD on amorphous polystyrene and report density, Tg and bulk modulus.",polyjarvis
+p026,single,"From a repeat-unit SMILES, build the cell, equilibrate in LAMMPS, and give me the glass transition temperature.",polyjarvis
+p027,single,Predict the Young's modulus of a multi-principal-element alloy from a text description of its composition.,alloybert
+p028,single,Train a transformer on text inputs to predict yield strength of refractory alloys.,alloybert
+p029,single,"I need melt pool geometry predictions for laser powder bed fusion, or the curated melt pool datasets.",meltpoolnet
+p030,single,Classify melt pool modes and defects from process parameters using the published dataset.,meltpoolnet
+p031,single,I have Thermo-Calc. Set up the agent workflow that evaluates alloys for additive manufacturing.,alloy-evaluation-agents
+p032,single,Install the multi-agent MCP workflow for alloy evaluation with Thermo-Calc and the additive-manufacturing server.,alloy-evaluation-agents
+p033,single,Extract measurements from a stack of research papers into a materials dataset.,material-database-agent
+p034,single,Build a table of device records from the figures and text of these PDFs.,material-database-agent
+p035,single,"Set up an LLM agent that coordinates the Materials Project, CrystaLLM and ASE molecular dynamics.",matsci-llm-agents
+p036,single,Ask an agent to retrieve bond lengths for TiO2 and generate a crystal structure with CrystaLLM.,matsci-llm-agents
+p037,single,Train a graph-network force model that accelerates molecular dynamics for Lennard-Jones particles.,gamd
+p038,single,I want a learned graph network that predicts forces for water MD with a larger timestep.,gamd
+p039,single,Pretrain a neural interatomic potential with denoising when I have few DFT labels.,denoise-pretrain-potential
+p040,single,Give me a pretrained neural potential and fine-tune it on a small dataset.,denoise-pretrain-potential
+p041,single,My MLIP simulation is too big for one GPU. Distribute inference across several GPUs.,distmlip
+p042,single,Run a MatGL or MACE model on a million atoms with multi-GPU inference.,distmlip
+p043,single,"Set up and run NAMD3 for a protein in water with an agent, then analyze the trajectory.",namd-agent
+p044,single,Build a protein-ligand system with HTMD and run it in NAMD3 through an MCP server.,namd-agent
+p045,single,Predict ion concentration profiles under nanoconfinement.,ionnet
+p046,single,I need the ion distribution inside a nanochannel from a trained model.,ionnet
+p047,single,Design graphene nanopores for desalination with reinforcement learning.,graphene-rl
+p048,single,Find a nanopore geometry that maximizes water flux and salt rejection using an RL agent.,graphene-rl
+p049,single,"Pretrain a graph encoder on unlabeled molecules with contrastive learning, then fine-tune on a property.",molclr
+p050,single,I want a pretrained molecular graph encoder from SMILES.,molclr
+p051,single,Predict molecular properties from text descriptions of the molecules instead of SMILES.,gpt-molberta
+p052,single,Compare BERT and RoBERTa on MoleculeNet using GPT-generated molecule descriptions.,gpt-molberta
+p053,ambiguous,Predict adsorption energy for my catalyst.,catberta;multi-view;adsorb-agent;catalyst-agent
+p054,ambiguous,Help me with machine learning for MOFs.,moformer;mofgpt
+p055,ambiguous,I want to work on polymer properties.,transpolymer;polymer-agent;polyjarvis
+p056,ambiguous,I need a pretrained model for crystals.,crystal-twins;pretrain-roost;matinformer;auglichem
+p057,ambiguous,Speed up my molecular dynamics with machine learning.,gamd;denoise-pretrain-potential;distmlip
+p058,ambiguous,Help me predict alloy behavior.,alloybert;meltpoolnet;alloy-evaluation-agents
+p059,multi,"Generate MOFs with high CH4 adsorption, then rank the candidates with a property predictor.",mofgpt;moformer
+p060,multi,"Find a polymer with a higher glass transition temperature, then run MD on the best candidate.",transpolymer;polymer-agent;polyjarvis
+p061,multi,"Evaluate CO adsorption on copper facets, then find the most stable site.",catalyst-agent;adsorb-agent
+p062,multi,"Extract yield-strength data from these papers, train a model on it, then evaluate the top alloys with Thermo-Calc.",material-database-agent;alloybert;alloy-evaluation-agents
+p063,single,I have 200 labeled crystals. Fine-tune a pretrained self-supervised encoder on them.,crystal-twins
+p064,negative,Write a Python function that merges two sorted lists.,none
+p065,negative,"Explain what a space group is, in two paragraphs.",none
+p066,negative,Fit a linear regression to this CSV with scikit-learn.,none
+p067,negative,What is the melting point of copper?,none

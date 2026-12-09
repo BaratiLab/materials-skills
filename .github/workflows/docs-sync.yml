@@ -17,3 +17,5 @@ jobs:
         run: python tools/sync_docs.py --check
       - name: Check the setup scripts parse
         run: for f in skills/*/scripts/setup.sh _template/scripts/setup.sh; do sh -n "$f"; done
+      - name: Check the routing prompts
+        run: python tools/routing_eval/score.py --validate

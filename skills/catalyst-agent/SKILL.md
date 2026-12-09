@@ -55,7 +55,7 @@ cd <server_dir>
 uv run python main.py
 ```
 
-Servers are `cif_file_resource_server`, `structure_retrieval_server`, `structure_modification_server`, `energy_evaluation_server` and `perplexity_deep_research`. Register them with your MCP client; see `README_MCP_SERVERS.md` for each server's tools.
+Servers are `cif_file_resource_server`, `structure_retrieval_server`, `structure_modification_server`, `energy_evaluation_server` and `perplexity_deep_research`. Register them with your MCP client; see `README_MCP_SERVERS.md` for each server's tools. For registering with a specific client (Claude Code, Codex, a JSON config), see the `materials-skills-guide` skill.
 
 ## Smallest run
 

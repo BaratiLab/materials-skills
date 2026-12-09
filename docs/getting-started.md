@@ -24,6 +24,8 @@ npx skills add BaratiLab/materials-skills --all -g -a claude-code
 npx skills add BaratiLab/materials-skills --list
 ```
 
+`--all` also installs `materials-skills-guide`, a routing skill that helps the agent choose between the tool skills and chain them. It runs nothing itself, so `--list` shows one more entry than the skill count.
+
 ## Using a skill
 
 1. **Install** the skills you need (see above).
