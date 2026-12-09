@@ -23,6 +23,13 @@ Datasets and code for melt pool geometry, mode and defect prediction in metal ad
 
 Use this when the user wants melt pool predictions or the curated melt pool datasets.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Which laser settings avoid keyholing in my powder-bed prints? There is published data."
+- "I need melt pool geometry predictions for laser powder bed fusion, or the curated melt pool datasets."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 52 MB of files) into `~/.cache/materials-skills/meltpoolnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

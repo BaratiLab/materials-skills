@@ -21,6 +21,13 @@ Extracts materials measurements from research articles and figures: a PDF conver
 
 Use this when the user wants to build a materials dataset from papers.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "There is a folder of 300 PDFs on high-entropy alloys; I want a clean table of strengths and temperatures."
+- "Extract measurements from a stack of research papers into a materials dataset."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 27 MB of files) into `~/.cache/materials-skills/material-database-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

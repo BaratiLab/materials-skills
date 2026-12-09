@@ -23,6 +23,13 @@ Neural network that predicts ion concentration profiles under nanoconfinement.
 
 Use this when the user wants predicted ion concentration profiles under nanoconfinement.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "We want to know how salty water behaves squeezed into 1 nm slits. Which ions pile up near the walls?"
+- "Predict ion concentration profiles under nanoconfinement."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 784 MB of files) into `~/.cache/materials-skills/ionnet` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

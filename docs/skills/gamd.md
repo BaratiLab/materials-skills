@@ -21,6 +21,13 @@ Graph neural network accelerated molecular dynamics: data generation from classi
 
 Use this when the user wants a learned graph-network force model for MD.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Make my water simulations run faster using a learned model of the forces."
+- "Train a graph-network force model that accelerates molecular dynamics for Lennard-Jones particles."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 42 MB of files) into `~/.cache/materials-skills/gamd` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 1.1 GB): the Lennard-Jones data (132 MB); the TIP3P water data (401 MB); the TIP4P-Ew water data (484 MB); the processed DFT data (35 MB). Source: Google Drive (link in the README).

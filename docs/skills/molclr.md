@@ -21,6 +21,13 @@ Molecular contrastive learning of representations with graph neural networks: pr
 
 Use this when the user wants a pretrained molecular graph encoder.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "My small-molecule dataset has few labels. How do I get a better starting point for a graph network?"
+- "Pretrain a graph encoder on unlabeled molecules with contrastive learning, then fine-tune on a property."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/molclr` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 134 MB): the pre-training data and benchmarks (unzipped under `data/`, as the README says) (134 MB). Source: Google Drive (link in the README).

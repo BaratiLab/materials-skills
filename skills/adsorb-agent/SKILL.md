@@ -23,6 +23,13 @@ An LLM agent that proposes and ranks adsorption configurations on catalytic surf
 
 Use this when the user needs the most stable adsorption configuration of an adsorbate on a surface.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Where on this stepped copper surface does hydrogen prefer to sit?"
+- "Which site is the most stable for CO on this Pt surface? Have an LLM agent search adsorption configurations."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/adsorb-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

@@ -21,6 +21,13 @@ Library for graph-parallel multi-GPU inference with machine-learned interatomic 
 
 Use this when the user needs MLIP simulation on a system too large for one GPU.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "My GNN potential works on 5k atoms but runs out of memory at 500k. What are my options?"
+- "My MLIP simulation is too big for one GPU. Distribute inference across several GPUs."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/distmlip` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

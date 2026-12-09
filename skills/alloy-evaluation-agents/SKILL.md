@@ -24,6 +24,13 @@ Multi-agent workflow configuration for alloy evaluation for additive manufacturi
 
 Use this when the user has Thermo-Calc and wants an agent workflow for alloy evaluation.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I own a Thermo-Calc license and want automated checks on candidate printable alloys."
+- "I have Thermo-Calc. Set up the agent workflow that evaluates alloys for additive manufacturing."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 107 MB of files) into `~/.cache/materials-skills/alloy-evaluation-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

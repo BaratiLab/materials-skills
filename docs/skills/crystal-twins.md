@@ -21,6 +21,13 @@ Self-supervised learning framework for crystals based on the Barlow Twins loss a
 
 Use this when the user has few labeled crystals and wants a pretrained crystal graph encoder.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I need a self-supervised representation for materials with only a few hundred labeled structures."
+- "I have only a few hundred labeled crystals. Give me a pretrained crystal graph encoder to fine-tune."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 213 MB of files) into `~/.cache/materials-skills/crystal-twins` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

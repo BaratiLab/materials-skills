@@ -13,7 +13,7 @@ Materials Skills is a set of 26 [Agent Skills](https://skills.sh) that guide an 
 npx skills add BaratiLab/materials-skills --all
 ```
 
-Browse the [skills by task](skills/) or see how several chain in the [workflows](workflows.html). New to skills? Read [Getting started](getting-started.md).
+Then ask for what you need in plain language, for example *"Where on this stepped copper surface does hydrogen prefer to sit?"*. The agent picks the matching skill, downloads the tool and follows its README. See [Getting started](getting-started.md) for the steps, the [workflows](workflows.html) for tasks that chain several tools, or browse the [skills by task](skills/).
 
 ## About this collection
 

@@ -24,6 +24,13 @@ CNN surrogate and deep reinforcement learning agent that design graphene nanopor
 
 Use this when the user wants nanopore designs for desalination from the published agent.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Find a pore pattern in a carbon sheet that lets water through but keeps salt out."
+- "Design graphene nanopores for desalination with reinforcement learning."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 41 MB of files) into `~/.cache/materials-skills/graphene-rl` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

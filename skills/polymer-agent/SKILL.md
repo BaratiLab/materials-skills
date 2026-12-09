@@ -23,6 +23,13 @@ MCP server for polymer inverse design and property optimization: single-property
 
 Use this when the user wants an agent that optimizes polymers toward property targets.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Make a better polymer for a flexible battery electrolyte. You pick the target properties and iterate."
+- "Optimize a polymer toward a target property with constraints on chemistry, using an agent."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 120 MB of files) into `~/.cache/materials-skills/polymer-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. It also clones the companion repositories the README installs (`Vani-Nigam07/Polymer-Agent2`, `Vani-Nigam07/Polymer-Agent1`).

@@ -24,6 +24,13 @@ Multi-agent LLM framework that retrieves data from the Materials Project and Mat
 
 Use this when the user wants an LLM agent that coordinates materials databases and simulation tools.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I want to ask an AI to look up TiO2 data online, then build a cell and run a quick MD."
+- "Set up an LLM agent that coordinates the Materials Project, CrystaLLM and ASE molecular dynamics."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 5 MB of files) into `~/.cache/materials-skills/matsci-llm-agents` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the CrystaLLM v1 small model (285 MB, Zenodo (record 10642388)). Add `--no-weights` to skip.

@@ -20,6 +20,13 @@ Multimodal self-supervised pretraining that aligns a text description of the ads
 
 Use this when the user wants the multimodal text and graph adsorption-energy model.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Combine text and structure representations to rank adsorption energies without relaxing anything."
+- "Use the model that aligns text descriptions of adsorbate-catalyst systems with graph embeddings to regress adsorption energy."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/multi-view` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. With `--with-data` it also downloads the datasets (about 9.4 GB): oc20_cif_train.pkl.gz (299 MB); oc20dense_full.pkl (7 MB); oc20dense_cif_train.pkl.gz (14 MB); oc20_cif_val.pkl.gz (223 MB); checkpoint.zip (3037 MB); oc20dense_test_gnoc.pkl (2 MB); and 8 more files. Source: figshare (doi 10.6084/m9.figshare.27208356.v2).

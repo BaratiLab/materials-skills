@@ -23,6 +23,13 @@ Predicts adsorption energy from textual descriptions of adsorbate-catalyst syste
 
 Use this when the user wants adsorption-energy predictions or text embeddings for OC20-style adsorbate-catalyst entries.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Describe each catalytic system in words and have a language model estimate how strongly the molecule sticks."
+- "Predict the adsorption energy of *OH on a Cu(111) entry from the Open Catalyst text descriptions."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 15 MB of files) into `~/.cache/materials-skills/catberta` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

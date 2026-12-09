@@ -21,6 +21,13 @@ Structure-agnostic transformer for metal-organic framework property prediction. 
 
 Use this when the user wants to predict MOF properties from MOFid strings.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Can I train a model on text strings of framework building blocks to predict surface area?"
+- "Predict gas uptake for my MOFs from their MOFid strings."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 526 MB of files) into `~/.cache/materials-skills/moformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

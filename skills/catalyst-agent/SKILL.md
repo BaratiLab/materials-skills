@@ -24,6 +24,13 @@ LLM agent for catalyst screening, exposed as five MCP stdio servers: CIF resourc
 
 Use this when the user wants an agent to retrieve bulk structures, cut facets and evaluate adsorption energies for a reaction.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Pull the silver crystal from the database, slice it along (111), and get binding energies for oxygen."
+- "For CO2 reduction, pull bulk structures, cut the facets and evaluate adsorption energies with MCP servers."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 21 MB of files) into `~/.cache/materials-skills/catalyst-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

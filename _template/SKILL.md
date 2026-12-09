@@ -25,6 +25,13 @@ One or two sentences on what the tool does, taken from its README.
 
 Use this when the user wants <task>.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "A request a scientist might type, without the skill's name."
+- "A second request, in different words."
+
 ## Get the tool
 
 Run the script in this skill's folder. It clones the authors' repository into `~/.cache/materials-skills/my-new-skill` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs nothing.

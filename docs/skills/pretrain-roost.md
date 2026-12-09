@@ -21,6 +21,13 @@ Self-supervised pretraining for the composition-based Roost model, with Matbench
 
 Use this when the user wants a pretrained composition model (no structure needed).
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I have a spreadsheet of 400 perovskite formulas and measured band gaps, no crystal files. What can I train?"
+- "Pretrain a composition-only model with self-supervision; I have no structures, just formulas."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 97 MB of files) into `~/.cache/materials-skills/pretrain-roost` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

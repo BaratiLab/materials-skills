@@ -23,6 +23,13 @@ Language model for interpretable materials property prediction that learns the g
 
 Use this when the user wants a pretrained language model on crystals with interpretable attention.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Which space group explains why this model predicts a higher formation energy? I want attention maps."
+- "Train a language model on crystals that tokenizes space-group information and shows interpretable attention."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 2 MB of files) into `~/.cache/materials-skills/matinformer` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

@@ -38,12 +38,28 @@ npx skills add BaratiLab/materials-skills --list
 
 `--all` also installs `materials-skills-guide`, a routing skill that helps the agent choose between the tool skills and chain them. It runs nothing itself, so `--list` shows one more entry than the skill count.
 
-## Using a skill
+## Ask for what you need
 
-1. **Install** the skills you need (see above).
-2. **Ask** for the task in plain language, for example: *"Set up TransPolymer and fine-tune it on my polymer CSV."*
-3. **The agent** reads the matching skill and runs its `scripts/setup.sh`, which downloads the authors' repository at a pinned commit, along with the public model files its README points to. It then follows the tool's own setup and run steps from its README. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
-4. **You** check the tool's output against the paper and your own data before relying on it.
+Install once (above), then describe the task in your own words. You do not need to name a skill or a tool.
+
+1. **You ask**, for example: *"Where on this stepped copper surface does hydrogen prefer to sit?"*
+2. **The agent matches your request to a skill** from its description. If several skills fit, or the request is vague, it asks which tool you mean; the routing guide helps it choose and chain skills.
+3. **It runs the skill's `scripts/setup.sh`**, which downloads the authors' repository at a pinned commit, along with the public model files its README points to.
+4. **It follows the tool's README**: setup, then a light check where the README documents one, then the run. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
+5. **You check** the output against the paper and your own data before relying on it.
+
+Requests and the skill each is meant to reach:
+
+| You ask | Skill |
+|---|---|
+| Where on this stepped copper surface does hydrogen prefer to sit? | `adsorb-agent` |
+| Our lab screens porous crystals for storing natural gas. Propose new candidates beyond the database. | `mofgpt` |
+| Can you simulate how polypropylene turns glassy as it cools and tell me where it becomes rigid? | `polyjarvis` |
+| There is a folder of 300 PDFs on high-entropy alloys; I want a clean table of strengths and temperatures. | `material-database-agent` |
+| My GNN potential works on 5k atoms but runs out of memory at 500k. What are my options? | `distmlip` |
+| Find a pore pattern in a carbon sheet that lets water through but keeps salt out. | `graphene-rl` |
+
+Tasks that need several tools, such as generating MOFs and then ranking them, are on the Workflows page. Each skill page lists example requests.
 
 ## Skills
 

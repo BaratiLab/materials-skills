@@ -24,6 +24,13 @@ All-atom MD of amorphous polymers end to end: repeat-unit SMILES to an EMC-built
 
 Use this when the user wants polymer density, Tg or bulk modulus from MD.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Can you simulate how polypropylene turns glassy as it cools and tell me where it becomes rigid?"
+- "Run all-atom MD on amorphous polystyrene and report density, Tg and bulk modulus."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1886 MB of files) into `~/.cache/materials-skills/polyjarvis` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

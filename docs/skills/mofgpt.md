@@ -20,6 +20,13 @@ Pipeline that fine-tunes a generative model on MOF data, generates candidates, t
 
 Use this when the user wants to generate MOFs with a targeted property.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Our lab screens porous crystals for storing natural gas. Propose new candidates beyond the database."
+- "Generate new MOFs that target high methane adsorption using reinforcement learning on a pretrained generative model."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 627 MB of files) into `~/.cache/materials-skills/mofgpt` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. By default it also downloads the pretrained MOFGPT model (382 MB, Hugging Face (srivathsanb14/MOFGPT, revision 1a6503d)). Add `--no-weights` to skip.

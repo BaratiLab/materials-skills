@@ -21,6 +21,13 @@ Transformer encoder that predicts alloy properties, such as elastic modulus and 
 
 Use this when the user wants alloy property predictions from text descriptions.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Teach a model to guess steel hardness from a sentence describing its recipe."
+- "Predict the Young's modulus of a multi-principal-element alloy from a text description of its composition."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 3 MB of files) into `~/.cache/materials-skills/alloybert` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

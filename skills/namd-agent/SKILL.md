@@ -24,6 +24,13 @@ MCP server for building, running and analyzing molecular-dynamics workflows with
 
 Use this when the user wants an agent to set up and analyze NAMD3 biomolecular MD.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I want to hand an LLM a protein structure and have it set up a ligand-bound simulation."
+- "Set up and run NAMD3 for a protein in water with an agent, then analyze the trajectory."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 0 MB of files) into `~/.cache/materials-skills/namd-agent` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

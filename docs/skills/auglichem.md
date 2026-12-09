@@ -21,6 +21,13 @@ Augmentation library for crystalline and molecular systems. It also downloads th
 
 Use this when the user trains a crystal or molecule property model and wants augmentations that come from the published library.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "Flip, rotate or perturb crystal graphs to expand a small training set."
+- "Add augmentations to my crystal property model's training data using a published augmentation library."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 1 MB of files) into `~/.cache/materials-skills/auglichem` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 

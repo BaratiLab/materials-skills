@@ -21,6 +21,13 @@ Denoise pretraining of invariant and equivariant GNN potentials on non-equilibri
 
 Use this when the user wants a pretrained neural potential or wants to pretrain one with limited labels.
 
+## Example requests
+
+Describe the task in plain language; you do not need to name the skill.
+
+- "I have a few DFT labels for organic molecules and want a neural force field without starting from scratch."
+- "Pretrain a neural interatomic potential with denoising when I have few DFT labels."
+
 ## Get the tool
 
 Run `scripts/setup.sh` from this skill's folder (the folder that contains this `SKILL.md`). It clones the authors' repository (about 37 MB of files) into `~/.cache/materials-skills/denoise-pretrain-potential` (or `$MATERIALS_SKILLS_HOME`), checks out the pinned commit and prints the path. It installs no packages. 
