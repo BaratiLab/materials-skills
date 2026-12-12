@@ -36,6 +36,16 @@ Install once (above), then describe the task in your own words. You do not need 
 4. **It follows the tool's README**: setup, then a light check where the README documents one, then the run. If something cannot run in your environment (GPU, license, checkpoints), it is instructed to say so and give you the commands.
 5. **You check** the output against the paper and your own data before relying on it.
 
+What you may still need to do. Installing is the only step you take yourself; after that the agent does the work, but a first run can stop on:
+
+- **Approvals.** `setup.sh` needs network access and writes to `~/.cache/materials-skills`. Your client may ask before running shell commands or downloading, and a sandbox may block them until you allow it.
+- **Hardware and licenses.** Some tools need a GPU, a Thermo-Calc license, NAMD3, EMC and LAMMPS, or an API key. The skill's Also needed section lists them, and the agent is instructed to tell you what is missing.
+- **Large downloads.** Model weights can be hundreds of megabytes. Datasets are opt-in (`--with-data`) and can be several gigabytes.
+- **MCP servers.** `catalyst-agent`, `namd-agent`, `polymer-agent` and `alloy-evaluation-agents` expose MCP servers that must be registered with your client, which may mean a config edit and a restart. The routing guide lists the usual forms.
+- **A new session.** Some clients only load newly installed skills in a new session.
+
+These skills have not been tested end to end in a specific client such as Claude Code or Codex. The routing check is described in `tools/routing_eval/README.md`.
+
 Requests and the skill each is meant to reach:
 
 | You ask | Skill |
