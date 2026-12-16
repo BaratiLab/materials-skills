@@ -1,11 +1,6 @@
 #!/bin/sh
-# Fetches the published tool for this skill at the commit the skill was written against,
-# plus the public model files and data the tool's README points to. It installs no packages
-# and runs nothing from the tool.
-#
-# Options:
-#   --no-weights   skip the model downloads
-#   --with-data    also download the datasets (can be large)
+# Fetches the published tool for this skill at the commit the skill was written against.
+# It installs no packages and runs nothing from the tool.
 set -eu
 
 NAME="pretrain-roost"
@@ -13,12 +8,10 @@ REPO_URL="https://github.com/hongshuh/PretrainRoost.git"
 COMMIT="07b4581a2e56d8a8fff807b9ea97689afd3ee522"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
 
-WEIGHTS=1
-DATA=0
 for arg in "$@"; do
   case "$arg" in
-    --no-weights) WEIGHTS=0 ;;
-    --with-data) DATA=1 ;;
+    --no-weights) ;;  # no model downloads for this tool
+    --with-data) ;;  # no dataset downloads for this tool
     *) echo "unknown option: $arg (use --no-weights or --with-data)" >&2; exit 2 ;;
   esac
 done

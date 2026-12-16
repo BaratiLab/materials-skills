@@ -4,7 +4,6 @@
 # and runs nothing from the tool.
 #
 # Options:
-#   --no-weights   skip the model downloads
 #   --with-data    also download the datasets (can be large)
 set -eu
 
@@ -13,11 +12,10 @@ REPO_URL="https://github.com/yuyangw/MolCLR.git"
 COMMIT="3d3bc1912be27b0c97435fd9134f4d4c73d4c5ab"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
 
-WEIGHTS=1
 DATA=0
 for arg in "$@"; do
   case "$arg" in
-    --no-weights) WEIGHTS=0 ;;
+    --no-weights) ;;  # no model downloads for this tool
     --with-data) DATA=1 ;;
     *) echo "unknown option: $arg (use --no-weights or --with-data)" >&2; exit 2 ;;
   esac

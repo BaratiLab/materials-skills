@@ -1,6 +1,6 @@
 # Contributing
 
-A skill here is a pointer to a tool that is already published. Do not add scientific code, datasets or tools written for this repository. The only script a skill carries is `scripts/setup.sh`, which downloads the authors' repository and the public model files its README points to.
+A skill here is a pointer to a tool that is already published. Do not add scientific code, datasets or tools written for this repository. Every skill carries `scripts/setup.sh`, which downloads the authors' repository and the public model files its README points to.
 
 ## Criteria
 

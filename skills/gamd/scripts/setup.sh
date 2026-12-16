@@ -4,7 +4,6 @@
 # and runs nothing from the tool.
 #
 # Options:
-#   --no-weights   skip the model downloads
 #   --with-data    also download the datasets (can be large)
 set -eu
 
@@ -13,11 +12,10 @@ REPO_URL="https://github.com/BaratiLab/GAMD.git"
 COMMIT="7de91526f1c8c06ea005920e6a55c3cf031c26b2"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
 
-WEIGHTS=1
 DATA=0
 for arg in "$@"; do
   case "$arg" in
-    --no-weights) WEIGHTS=0 ;;
+    --no-weights) ;;  # no model downloads for this tool
     --with-data) DATA=1 ;;
     *) echo "unknown option: $arg (use --no-weights or --with-data)" >&2; exit 2 ;;
   esac

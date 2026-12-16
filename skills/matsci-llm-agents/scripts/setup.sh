@@ -5,7 +5,6 @@
 #
 # Options:
 #   --no-weights   skip the model downloads
-#   --with-data    also download the datasets (can be large)
 set -eu
 
 NAME="matsci-llm-agents"
@@ -14,11 +13,10 @@ COMMIT="cb43dcc234cd69f26d4aabaffc118c9ed09fdf9c"
 DEST="${MATERIALS_SKILLS_HOME:-$HOME/.cache/materials-skills}/$NAME"
 
 WEIGHTS=1
-DATA=0
 for arg in "$@"; do
   case "$arg" in
     --no-weights) WEIGHTS=0 ;;
-    --with-data) DATA=1 ;;
+    --with-data) ;;  # no dataset downloads for this tool
     *) echo "unknown option: $arg (use --no-weights or --with-data)" >&2; exit 2 ;;
   esac
 done
