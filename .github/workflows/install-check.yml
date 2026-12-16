@@ -1,0 +1,66 @@
+name: Install check
+
+# Installs each tool on Linux with CPU packages. It has no GPU, so it shows installability, not results.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/install-check.yml
+      - tools/install_check/**
+      - skills/*/scripts/**
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      skills: ${{ steps.list.outputs.skills }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "skills=$(python3 tools/install_check/check.py --list)" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: ${{ fromJSON(needs.list.outputs.skills) }}
+    name: ${{ matrix.skill }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: conda-incubator/setup-miniconda@v3
+        if: contains(fromJSON('["matinformer","pretrain-roost","ionnet","namd-agent","meltpoolnet"]'), matrix.skill)
+        with:
+          miniforge-version: latest
+          auto-activate-base: false
+      - name: Free disk space for CUDA packages
+        if: contains(fromJSON('["catalyst-agent","polymer-agent"]'), matrix.skill)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Install and import
+        run: python3 tools/install_check/check.py ${{ matrix.skill }}
+        env:
+          INSTALL_CHECK_DIR: ${{ runner.temp }}/install-check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.skill }}
+          path: ${{ runner.temp }}/install-check/result.json
+          if-no-files-found: ignore
+
+  summary:
+    needs: install
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - run: python3 tools/install_check/summarize.py results | tee -a "$GITHUB_STEP_SUMMARY"
